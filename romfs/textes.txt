@@ -1,0 +1,401 @@
+# Angel and the Last Sense - dialogues et mise en scene. Jeu et univers : DidiKaria
+# ---------------------------------------------------------------- prologue : cinq assiettes vides
+[debut]
+@|cam angel
+Angel|Cinq assiettes.
+Angel|Un an, et je compte encore à chaque fois.
+@|regarde elior angel
+~|0.5
+@|cam elior
+Elior|C'est presque prêt. Tu mets la table ?
+@|hoche angel
+~|0.6
+[elior]
+@|regarde elior angel
+Elior|Tu as gardé ton manteau.
+Angel|Il fait froid.
+Elior|Il fait vingt et un degrés.
+Angel|Il fait froid ailleurs.
+@|face elior 2
+~|0.7
+Elior|Va poser ces assiettes, toi.
+[duo]
+@|regarde blue angel
+@|regarde niko angel
+@|cam niko
+Niko|Madame Angel ! Je peux aider ?
+Angel|Angel. Juste Angel.
+Niko|Oui, madame.
+@|cam blue
+@|face blue 2
+Blue|Ça fait un an. Il n'y arrivera jamais.
+@|regarde niko blue
+@|cam niko
+@|face niko 3
+Niko|Je t'aime quand même.
+@|cam blue
+Blue|Il le dit tous les jours, maintenant.
+@|regarde blue niko
+~|0.6
+Blue|Ça va.
+@|face niko 0
+@|face blue 0
+[cinq]
+@|regarde cinq angel
+@|cam cinq
+Angel|{nom} ?
+~|1.1
+*|Elle ne répond pas.
+Angel|Tu n'as rien dit de la journée.
+@|regarde cinq elior
+@|tourne cinq 0 1
+~|0.9
+*|Elle regarde vers le couloir.
+@|cam angel
+@|face angel 2
+Angel|Il y a quelque chose dehors ?
+@|cam cinq
+@|regarde cinq angel
+~|1.2
+*|Elle secoue la tête. Pas dehors.
+@|face angel 0
+[diner]
+@|assis niko -1.02 13.75 1
+@|assis blue -1.02 14.8 1
+@|assis elior 1.02 13.75 -1
+@|assis angel 1.02 14.8 -1
+@|assis cinq 0 15.72 2
+@|vue 0.0 2.5 11.6 0.0 0.75 14.9
+~|1.6
+@|cam niko
+@|face niko 3
+Niko|Bon appétit !
+@|face niko 0
+@|vue -0.9 1.75 13.1 0.1 0.72 15.6
+~|1.0
+@|cam angel
+Angel|Tu ne manges pas ?
+@|cam cinq
+~|1.0
+@|cam blue
+Blue|D'habitude, elle finit même la mienne.
+@|son choc
+~|0.7
+@|peur niko 1.6
+@|cam niko
+@|face niko 2
+Niko|C'est rien, c'est le vent.
+Niko|Hein que c'est le vent ?
+@|gresille 1.6
+@|son ampoule
+~|1.5
+@|son coupure
+@|lumiere 0
+@|vue 0.0 1.75 12.2 0.0 0.95 15.4
+~|1.6
+@|cam cinq
+Cinq|Chut.
+@|cam niko
+Niko|(tout bas) C'est pas le vent.
+[bruit]
+@|vue 0.0 1.75 12.2 0.0 0.95 15.4
+@|peur niko 2
+Niko|(tout bas) Qui a fait ce bruit ?
+@|cam elior
+Elior|Il n'a pas ralenti.
+@|cam cinq
+~|0.8
+Cinq|Il n'entend pas. Pas encore.
+@|vue 0.0 2.1 11.9 0.0 0.95 14.9
+~|1.0
+@|cam elior
+Elior|Quelqu'un marche. Un pas, un mur, un demi-tour.
+@|cam blue
+Blue|Comme s'il cherchait une porte.
+@|cam niko
+Niko|Une porte, ça se voit, quand même !
+@|cam cinq
+~|0.9
+Cinq|Pas pour lui.
+@|debout angel -0.55 11.7
+@|debout elior 1.75 12.6
+@|debout blue -2.1 14.4
+@|debout niko -2.6 13.7
+@|debout cinq 0 16.6
+@|cam angel
+@|face angel 2
+Angel|Restez derrière moi.
+@|face angel 0
+[apres]
+@|vue 0.0 2.1 11.9 0.0 0.95 14.9
+~|1.0
+@|cam elior
+Elior|Quelqu'un marche. Un pas, un mur, un demi-tour.
+@|cam blue
+Blue|Comme s'il cherchait une porte.
+@|cam niko
+Niko|Une porte, ça se voit, quand même !
+@|cam cinq
+~|0.9
+Cinq|Pas pour lui.
+@|debout angel -0.55 11.7
+@|debout elior 1.75 12.6
+@|debout blue -2.1 14.4
+@|debout niko -2.6 13.7
+@|debout cinq 0 16.6
+@|cam angel
+@|face angel 2
+Angel|Restez derrière moi.
+@|face angel 0
+[couloir]
+@|place angel 0.35 6.5
+@|tourne angel 0 0
+@|vue 0.95 1.62 8.1 -0.1 1.25 1.2
+~|1.8
+@|son choc
+~|1.1
+@|cam angel
+@|face angel 2
+Angel|...
+@|vue 0.0 1.55 4.1 0.0 1.75 1.0
+~|1.6
+@|tourne vide 0 9
+~|1.7
+*|Il n'a pas de visage.
+@|cam angel
+Angel|Il est juste en face de moi.
+Angel|Et il ne me voit pas.
+@|face angel 0
+[entree]
+@|la angel 0.3 2.2
+@|la elior -1.5 2.9
+@|la niko 1.6 3.6
+@|la blue 0.9 4.3
+@|la cinq -0.7 4.6
+@|vue -1.9 1.9 6.3 0.3 1.05 1.0
+~|0.9
+@|cam elior
+Elior|La voiture est devant. On part, on réfléchira après.
+@|cam niko
+@|face niko 2
+Niko|J'approuve. J'approuve très fort.
+@|son choc
+~|0.5
+@|peur niko 1.2
+@|cam blue
+Blue|Il est dans le couloir. Vite.
+@|vue 1.5 1.6 5.2 -0.2 1.3 0.0
+@|tourne angel 0 0
+~|0.5
+@|porte 1
+~|2.7
+@|vue 0.05 1.65 4.6 0.0 1.35 -4.0
+~|2.4
+@|cam angel
+@|face angel 2
+~|0.7
+Angel|Où est le jardin ?
+@|cam cinq
+~|0.8
+Cinq|Avancez. Il arrive.
+# ---------------------------------------------------------------- zone 1 : la foret aux cloches
+[foret]
+@|vue 3.4 2.5 6.6 -0.2 1.0 1.2
+~|2.2
+@|cam elior
+Elior|La porte est là.
+Elior|Mais il n'y a plus de maison derrière.
+@|vue 1.6 0.7 5.0 -1.2 3.9 9.5
+~|2.4
+@|cam blue
+Blue|Des cloches. Des centaines.
+@|cam niko
+Niko|Et pas un bruit. Il y a du vent, pourtant.
+@|regarde niko elior
+Niko|Elles n'ont pas de battant. Quelqu'un les a tous arrachés.
+@|cam angel
+Angel|Il faut trouver un passage. Je pars devant.
+@|cam elior
+Elior|Tu trembles.
+@|cam angel
+Angel|Il fait froid ailleurs.
+@|cam niko
+@|face niko 2
+Niko|Moi, j'entends les portes. Je peux... je peux y aller.
+Niko|S'il y a des portes. J'espère qu'il n'y a pas de portes.
+@|face niko 0
+@|cam blue
+@|face blue 2
+Blue|Je viens avec toi.
+@|face blue 0
+[croise]
+@|place niko 0.35 11.4
+@|place blue -0.55 10.9
+@|tourne niko 0 20
+@|tourne blue 0 20
+@|cam niko
+@|peur niko 9
+~|0.5
+Niko|(tout bas) Il est là. Il est déjà là.
+@|vue 0.9 1.5 9.6 -1.6 1.25 15.6
+@|va vide 0 14
+~|3.4
+@|va vide 4.4 17.3
+~|3.0
+@|cam blue
+Blue|Il est passé à trois mètres.
+Blue|Il ne nous entend pas. Il ne nous voit pas.
+Blue|On n'a qu'à rester calmes.
+@|cam niko
+Niko|Je suis très calme.
+@|cam blue
+Blue|Tu me casses la main.
+@|cam niko
+Niko|Calmement.
+[hameau]
+@|vue -6.6 2.4 33.6 -14.2 0.9 25.0
+~|2.4
+@|cam blue
+Blue|Un village de sonneurs de cloches.
+Blue|Regarde, une ardoise à côté de chaque porte.
+@|cam niko
+Niko|Et une ficelle, à la place de la sonnette.
+[ardoise0]
+*|« SI TU VEUX ENTRER, TIRE LA FICELLE. NE FRAPPE PAS. »
+*|En dessous, d'une autre main : « ça ne sert plus à rien. »
+[ardoise1]
+*|« Le petit ne se retourne plus quand je l'appelle. »
+*|« Marthe non plus. Moi, depuis hier. »
+[ardoise2]
+*|« Il ne fait pas de mal. Il pose juste la main. »
+*|Le reste a été effacé avec la manche.
+[porte0]
+@|ecoute 1
+~|0.8
+@|son cris
+~|4.6
+@|ecoute 0
+~|0.6
+@|cam niko
+@|face niko 2
+Niko|Des gens. Ils parlent, puis ils crient.
+Niko|De plus en plus fort. Comme s'ils ne s'entendaient plus.
+@|face niko 0
+[porte1]
+@|ecoute 1
+~|1.0
+@|son goupille
+~|0.9
+@|son goupille
+~|1.0
+@|ecoute 0
+~|0.5
+@|cam niko
+Niko|Du métal contre du métal. Un battant de cloche !
+@|cam blue
+Blue|C'est fermé à clé.
+@|cam niko
+@|face niko 3
+Niko|Enfin quelque chose de normal.
+@|face niko 0
+[porte2]
+@|ecoute 1
+~|3.2
+*|Rien du tout.
+~|1.6
+@|son choc
+@|ecoute 0
+@|peur niko 2.4
+~|0.7
+@|cam niko
+@|face niko 2
+Niko|...
+Niko|On n'ouvre pas celle-là.
+@|face niko 0
+[battant]
+@|noir 1
+@|son grince
+~|1.6
+*|Une seule pièce. Une table. Cinq assiettes.
+~|0.6
+*|Elles sont encore chaudes.
+~|0.8
+@|noir 0
+@|cam blue
+Blue|Tu as vu quelque chose ?
+@|cam niko
+@|face niko 2
+Niko|Non. Rien. On y va.
+@|face niko 0
+[puits]
+*|Le puits est plein de battants de cloche. On ne voit pas le fond.
+@|cam niko
+Niko|C'est trop profond pour mes bras. Et pour mon courage.
+[porteseule]
+@|cam niko
+Niko|Je l'ouvre, il y a des arbres. Je la referme, il y a une porte.
+[camp]
+@|cam elior
+Elior|On garde la lumière allumée. Reviens avec Blue.
+@|cam angel
+Angel|Reviens tout court.
+[camp2]
+@|cam cinq
+~|0.9
+Cinq|Il fait toujours le même chemin.
+Cinq|C'est tout ce qu'il a.
+[clochevide]
+@|cam blue
+Blue|Celle-ci est énorme. Mais elle est vide aussi.
+@|cam niko
+Niko|Il me faudrait un battant.
+[accroche]
+*|Niko accroche le battant. La corde pend dans le noir.
+[cloche]
+@|vue 8.6 1.4 33.2 12.0 1.9 37.4
+@|barriere 1
+@|son deplace
+~|4.6
+@|cam blue
+Blue|Les arbres...
+@|cam niko
+@|face niko 2
+Niko|Ils ont bougé. Dis-moi que tu les as vus bouger.
+@|cam blue
+Blue|La forêt s'est ouverte.
+@|vue 11.4 1.5 33.2 13.4 1.3 39.5
+~|1.6
+@|cam niko
+Niko|Et lui ? Il a entendu ?
+@|cam blue
+Blue|Non. Mais le sentier a changé.
+Blue|Et lui, il suit le sentier.
+@|face niko 0
+[chapelle]
+@|place niko 12.55 47.4
+@|place blue 11.35 47.1
+@|tourne niko 12 56
+@|tourne blue 12 56
+@|vue 13.0 0.9 43.4 12.1 3.9 55.0
+~|2.6
+@|cam blue
+Blue|Une chapelle. La cloche est au sommet.
+@|cam niko
+Niko|La grille n'est pas verrouillée.
+@|face niko 2
+Niko|Je n'aime pas quand c'est facile.
+~|0.9
+@|cam blue
+Blue|Niko. Écoute.
+@|cam niko
+Niko|Je n'entends rien.
+@|cam blue
+@|face blue 0
+Blue|Justement. Il marchait derrière nous.
+~|0.8
+@|la vide 11.98 45.75
+@|vue 12.05 1.45 49.55 11.95 1.55 46.0
+~|0.4
+@|son prise
+~|2.4
+@|noir 1
