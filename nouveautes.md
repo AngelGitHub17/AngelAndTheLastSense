@@ -2,6 +2,16 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.2
+
+La **zone 1 se joue maintenant jusqu'au bout**. Une partie terminée avec la 0.1 reprend directement à la chapelle.
+
+- L'intérieur de la chapelle : se cacher entre les bancs pendant que l'Incomplet fait le tour des allées.
+- Le carillon : écouter un air derrière une porte, puis le rejouer sur quatre petites cloches, au stylet ou aux boutons.
+- La grande cloche, et ce qu'elle coûte à Niko.
+- Ensuite, le jeu n'a **plus aucun son** : c'est voulu, ta console n'est pas en panne.
+- L'Incomplet entend : les pas, la course, et le micro de la console. Marche doucement, ou lance une pierre ailleurs (Y).
+
 ## 0.1
 
 Première démo jouable : le **prologue** et le début de la **zone 1, la forêt aux cloches**.

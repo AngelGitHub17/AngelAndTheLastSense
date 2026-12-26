@@ -399,3 +399,245 @@ Blue|Justement. Il marchait derrière nous.
 @|son prise
 ~|2.4
 @|noir 1
+
+[nef]
+@|place niko 0.45 1.0
+@|place blue -0.55 0.9
+@|tourne niko 0 9
+@|tourne blue 0 9
+@|vue 1.6 1.7 0.7 -0.4 1.5 5.2
+@|va vide 0 6.4
+~|1.6
+@|cam blue
+Blue|(tout bas) Il est passé entre nous deux.
+@|cam niko
+@|face niko 2
+Niko|(tout bas) Il m'a frôlé la manche.
+@|son claque
+@|peur niko 2
+@|peur blue 1.4
+~|1.2
+@|cam blue
+Blue|La porte s'est refermée.
+@|vue 0.2 1.5 12.2 0 4.0 17.0
+~|2.2
+@|cam blue
+Blue|La corde est là-haut. Elle est retenue par quelque chose.
+@|cam niko
+@|face niko 0
+Niko|On reste entre les bancs. Il ne quitte jamais les allées.
+[nef1]
+@|place niko 3.55 0.72
+@|place blue 2.2 0.8
+@|vue 2.6 1.6 1.95 4.1 1.35 1.3
+*|« CHAPELLE DES SONNEURS. ICI, ON ENTENDAIT TOUT. »
+*|Quelqu'un a rayé le dernier mot. Puis tous les autres, moins fort.
+[nef2]
+@|place niko 3.55 16.1
+@|place blue 2.6 16.4
+@|vue 2.6 1.6 14.4 4.1 1.35 15.1
+*|« LE DERNIER BRUIT QUE J'AI ENTENDU. »
+*|« Marthe : une porte. »  « Jules : son nom. »
+*|« Le petit : sa mère qui criait. »
+*|La dernière ligne est vide. La craie est posée juste en dessous.
+[banc]
+*|Au premier rang, cinq coussins.
+@|cam niko
+Niko|Toujours cinq.
+[sortie]
+@|cam niko
+Niko|Elle ne bouge plus. Même pas un grincement.
+[carillonvide]
+*|Quatre petites cloches sur un cadre en fer. Celles-là ont encore leur battant.
+@|cam blue
+Blue|Il y a une encoche sous chacune. Il faut jouer quelque chose.
+@|cam niko
+Niko|Quoi ?
+[melodie]
+@|ecoute 1
+~|1.2
+@|son fredon
+~|5.6
+@|ecoute 0
+~|0.5
+@|cam niko
+Niko|Quelqu'un chante.
+Niko|Blue, c'est toi ?
+@|cam blue
+Blue|Je n'ai rien dit.
+@|cam niko
+@|face niko 2
+Niko|C'est ton air. Celui que tu fredonnes en mettant la table.
+@|cam blue
+@|face blue 2
+~|0.7
+Blue|Je ne l'ai jamais chanté à personne.
+~|1.4
+@|cam niko
+Niko|Cinq notes. Et quatre cloches sur la table.
+@|face niko 0
+@|face blue 0
+[carillon]
+@|place niko 1.75 14.0
+@|place blue 2.75 14.1
+@|regarde niko blue
+@|regarde blue niko
+@|vue 0.9 1.7 12.9 0 3.0 16.5
+~|0.5
+@|son tac
+@|corde 1
+@|son corde
+~|1.4
+@|son choc
+~|0.8
+@|cam blue
+Blue|La corde est tombée.
+@|cam niko
+@|face niko 1
+Niko|C'était joli. Tu devrais la chanter plus souvent.
+@|cam blue
+Blue|À la maison.
+@|cam niko
+@|face niko 0
+Niko|À la maison.
+[vol]
+@|place niko 1.75 15.4
+@|tourne niko 0 12
+@|cam niko
+@|face niko 2
+@|peur niko 6
+Niko|Blue. Derrière toi.
+@|place vide 0 11.7
+@|place blue 0 14.1
+@|vue 0.62 1.75 15.35 -0.05 1.5 11.6
+@|va vide 0 12.35
+~|0.7
+@|vue 1.25 1.72 14.75 -0.12 1.52 13.5
+Blue|Quoi ? Je n'entends rien avec la cloche !
+@|vue -2.5 1.7 14.7 0.3 1.35 13.6
+@|place niko 1.7 14.3
+@|peur niko 0
+@|tend niko 1
+@|va niko 0.5 14.15
+~|0.45
+@|son choc
+@|va blue -1.5 14.35
+~|0.5
+@|va niko 0.05 13.95
+@|attends
+@|tend niko 0
+@|tourne niko 0 11
+@|tourne blue 0 13.5
+@|vue 1.75 1.72 13.75 -0.05 1.56 13.4
+@|va vide 0 13.02
+@|attends
+@|tourne vide 0 15
+@|tend vide 1
+~|1.1
+@|sourd 1
+~|2.6
+@|oreilles 1
+@|vue 0.7 1.9 13.6 0.05 4.1 16.5
+~|3.4
+@|tend vide 0
+@|vue -1.5 1.75 14.6 0.05 1.6 13.1
+@|va vide 0 12.4
+~|1.6
+@|cam niko
+Niko|Ça va, j'ai rien !
+@|tourne niko -1.5 14.35
+@|regarde blue niko
+Niko|Blue ? Pourquoi tu bouges les lèvres comme ça ?
+@|cam blue
+@|face blue 2
+@|parle blue 4
+Blue|
+@|cam niko
+@|face niko 2
+Niko|Blue. Parle plus fort.
+@|cam blue
+@|parle blue 4
+Blue|
+@|cam niko
+~|0.9
+Niko|S'il te plaît.
+@|place vide 0 11.4
+@|tourne vide 0 16
+@|vue 0.55 1.75 12.75 0 1.75 11.4
+~|1.4
+@|micro 9
+@|tourne vide 0 0
+~|0.8
+*|Dehors, le vent balance la grande cloche de la clairière.
+*|Niko ne l'entend pas. Lui, si.
+@|vue 1.3 1.6 13.3 0 1.3 6.0
+@|va vide 0 5.0
+~|4.2
+@|noir 1
+~|0.8
+[fuite]
+@|place niko 11.6 45.0
+@|place blue 12.75 43.0
+@|tourne niko 12 40
+@|tourne blue 13.2 38
+@|vue 12.55 1.7 46.7 12.35 1.3 42.6
+~|1.4
+Blue|Il est ... ... la cloche.  ... doucement ... pas courir.
+*|Quand Blue te tourne le dos, tu perds la moitié de ses mots.
+@|regarde blue niko
+~|0.7
+@|vue 12.1 1.62 44.7 12.75 1.5 43.0
+Blue|Il. Nous. Entend.
+@|vue 12.45 1.6 43.6 11.6 1.5 45.0
+@|face niko 2
+Niko|QUOI ?
+@|peur blue 1.6
+@|face blue 2
+@|vue 12.1 1.62 44.7 12.75 1.5 43.0
+~|0.5
+Blue|Chut.
+@|face niko 0
+@|face blue 0
+[retour]
+@|cache vide
+@|place niko 0.3 6.3
+@|place blue -0.7 6.1
+@|tourne niko 0 2
+@|tourne blue 0 2
+@|tourne elior 0 7
+@|tourne angel 0 7
+@|tourne cinq 0.3 7
+@|cam niko
+Niko|IL EST LOIN ?
+@|cam elior
+@|peur elior 1.6
+Elior|Niko. Moins fort.
+@|cam niko
+@|face niko 2
+Niko|POURQUOI VOUS ME REGARDEZ COMME ÇA ?
+@|cam blue
+Blue|Il m'a poussé. C'était pour ... Il n'entend ... rien.
+@|cam angel
+@|face angel 2
+@|parle angel 2.5
+Angel|
+@|cam cinq
+Cinq|Regarde ma bouche.
+Cinq|On. Est. Là.
+@|cam niko
+~|1.2
+@|face niko 3
+Niko|D'accord.
+@|la vide 0 13.4
+@|tourne vide 0 6
+@|vue 0.9 1.5 4.6 -0.1 1.5 12.6
+~|2.4
+@|cam elior
+Elior|La porte. Maintenant.
+@|vue 0.75 1.45 4.0 0 1.2 0
+@|clarte 1
+~|3.0
+*|Derrière la porte, il n'y a plus d'arbres.
+*|Il y a un couloir. Du carrelage blanc.
+@|noir 1
+~|1.0

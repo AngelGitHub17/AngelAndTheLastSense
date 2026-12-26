@@ -85,6 +85,10 @@ def lisse(an,col=PL): return loft(an,.60,"platre",col)
 t=lisse([(-.08,.150,.110,0,0),(.06,.128,.098,0,0),(.24,.150,.112,0,0),(.42,.196,.120,0,0),(.52,.176,.10,0,0),(.60,.060,.060,0,0)])
 h=lisse([(-.08,.050,.050,0,0),(.02,.058,.060,0,.004),(.07,.110,.115,0,.012),(.17,.148,.150,0,.008),(.30,.158,.168,0,0),(.42,.128,.140,0,-.006),(.48,.060,.068,0,-.006)])
 MOD["i_torse"]=t.contour(.014); MOD["i_tete"]=h.contour(.014); MOD["i_tetef"]=MOD["i_tetes"]=MOD["i_tete"]
+o=M().add(MOD["i_tete"])                                                      # après le vol : les oreilles de Niko, sur sa tête lisse
+for s_ in(-1,1):
+    e=loft([(-.055,.010,.020,0,.010),(-.030,.017,.034,0,.006),(.012,.021,.046,0,-.004),(.045,.018,.040,0,-.010),(.066,.008,.018,0,-.012)],.5,"blanc",(.93,.70,.60)); boite(.012 if s_>0 else -.024,-.024,-.022,.024 if s_>0 else -.012,.036,.020,"blanc",(.60,.34,.30),e); o.add(e.contour(.007),mat(s_*.158,.225,.0,s_*.42,1.12))
+MOD["i_tetef"]=o
 MOD["i_bras"]=lisse([(-.31,.044,.048,0,0),(-.10,.056,.060,0,0),(.0,.072,.076,0,0),(.05,.045,.05,0,0)]).contour(.012)
 MOD["i_avant"]=lisse([(-.62,.010,.026,0,.02),(-.52,.030,.050,0,.012),(-.44,.034,.044,0,.004),(-.40,.026,.030,0,0),(-.10,.044,.048,0,0),(.03,.040,.044,0,0)]).contour(.012)      # trop long, une main sans doigts
 MOD["i_cuisse"]=lisse([(-.46,.060,.066,0,0),(-.14,.082,.092,0,0),(.05,.080,.09,0,0)]).contour(.012)
@@ -217,6 +221,43 @@ for _ in range(900):
     if abs(x+.8*math.sin(z*.4))<1.75 or any((x-a)**2+(z-b)**2<1.5 for a,b in pl): continue
     pl.append((x,z)); grand_arbre(L,x,z,z>-10,(0,z))
 MOD["lisiere"]=L
+# ---------------------------------------------------------------- l'intérieur de la chapelle : x de -4,2 à 4,2, z de 0 à 18
+S=lot(); PN,PN2=(.50,.50,.56),(.44,.44,.51); NX,NZ,NH=4.2,18.,5.6; BN,BN2=(.34,.22,.16),(.27,.17,.13)
+sol_(S,-NX,0,2*NX,NZ,"carrelage",(.46,.45,.50)); plaf(S,-NX,0,2*NX,NZ,NH,"boiserie",(.22,.18,.18),2)
+mur(S,-NX,0,2*NX,(0,1),NH,("pierre",PN2),("pierre",PN)); mur(S,NX,NZ,2*NX,(0,-1),NH,("pierre",PN2),("pierre",PN)); mur(S,-NX,NZ,NZ,(1,0),NH,("pierre",PN2),("pierre",PN)); mur(S,NX,0,NZ,(-1,0),NH,("pierre",PN2),("pierre",PN))
+for i in range(11): z=2.9+i; m=M(); [m.quad((x,.012,z+.5),(x+.6,.012,z+.5),(x+.6,.012,z),(x,.012,z),"tapis",(.34,.13,.16)) for x in(-.6,0)]; [m.quad((x,.012,z+1),(x+.6,.012,z+1),(x+.6,.012,z+.5),(x,.012,z+.5),"tapis",(.34,.13,.16)) for x in(-.6,0)]; S.append((m,1,0))
+q=M()
+for z in(2.9,6.5,10.1,13.7):                                                    # piliers et poutres
+    for s_ in(-1,1): boite(min(s_*3.98,s_*4.2),0,z-.2,max(s_*3.98,s_*4.2),4.5,z+.2,"pierre",coul(PN,1.05),q,1); boite(min(s_*3.9,s_*4.2),4.5,z-.26,max(s_*3.9,s_*4.2),4.72,z+.26,"pierre",coul(PN,1.15),q)
+    boite(-4.2,4.72,z-.16,4.2,5.05,z+.16,"bois",BN2,q,1.4)
+    q.quad((-4.2,4.72,z-.16),(4.2,4.72,z-.16),(4.2,4.72,z+.16),(-4.2,4.72,z+.16),"bois",coul(BN2,.7))
+met(S,q,cont=.012)
+b_=M(); L0,L1=1.05,3.2                                                          # un banc : le dossier du côté de la porte
+boite(L0,.38,-.22,L1,.44,.24,"bois",BN,b_,1.1); boite(L0,.44,-.30,L1,.98,-.23,"bois",BN,b_,1.1); boite(L0,.98,-.33,L1,1.03,-.20,"bois",coul(BN,1.15),b_)
+for x in(L0,L1-.07): boite(x,0,-.32,x+.07,1.08,.28,"boiserie",BN2,b_)
+bg=M().add(b_,mat(-(L0+L1),0,0))
+for z in(4.0,6.1,8.2,10.3,12.4):
+    met(S,b_,0,0,z,cont=.010); met(S,bg,0,0,z,cont=.010)
+q=M()                                                                          # au premier rang : cinq coussins
+for i in range(5): boite(1.22+i*.38,.44,12.25,1.52+i*.38,.50,12.55,"tissu",((.62,.16,.20),(.55,.42,.26),(.24,.36,.58),(.24,.48,.36),(.52,.50,.58))[i],q)
+met(S,q,cont=.008)
+q=M(); boite(-.95,0,15.0,.95,.82,15.5,"pierre",coul(PN,1.15),q,.8); boite(-1.06,.82,14.92,1.06,.92,15.58,"pierre",coul(PN,1.3),q,.8)      # la table du carillon
+for x in(-.90,.86): boite(x,.92,15.23,x+.04,1.62,15.27,"metal",(.40,.36,.34),q)
+boite(-.94,1.60,15.225,.94,1.645,15.275,"metal",(.46,.42,.38),q); met(S,q,cont=.010)
+q=M()                                                                          # le bâti de la grande cloche
+for s_ in(-1,1): boite(s_*1.25-.12,3.2,16.38,s_*1.25+.12,4.75,16.62,"bois",BN2,q); boite(s_*1.25-.16,0,17.45,s_*1.25+.16,5.6,17.95,"pierre",PN2,q,1); boite(s_*1.25-.12,3.2,16.38,s_*1.25+.12,3.44,17.6,"bois",BN2,q)
+boite(-1.4,4.70,16.36,1.4,4.95,16.64,"bois",BN,q); met(S,q,cont=.012)
+met(S,porte_(1.5,2.5,(.26,.16,.14)),0,0,.01,0,.012); met(S,porte_(.95,2.05,(.20,.17,.18)),-4.19,0,15.2,math.pi/2,.012)
+for z in(1.25,15.2):                                                            # deux grandes ardoises
+    q=M(); boite(-.62,1.02,0,.62,1.98,.04,"bois",BN2,q); q.quad((-.55,1.09,.045),(.55,1.09,.045),(.55,1.91,.045),(-.55,1.91,.045),"ardoise",(1,1,1)); boite(-.4,.98,0,.4,1.02,.12,"bois",BN,q); met(S,q,4.19,0,z,-math.pi/2,.008)
+MOD["nef"]=piece(S,(-NX,0,NX,NZ),[],(1,1,1))
+q=M()                                                                          # les vitraux : hauts, étroits, sans image
+for s_ in(-1,1):
+    for z in(4.7,8.3,11.9):
+        a=[(s_*4.17,2.0,z-.38),(s_*4.17,2.0,z+.38),(s_*4.17,4.1,z+.38),(s_*4.17,4.1,z-.38)]; q.quad(*(a if s_>0 else [a[1],a[0],a[3],a[2]]),"vitre",(.42,.52,.78))
+        for x0,x1_,y0,y1 in((-.44,-.38,1.94,4.16),(.38,.44,1.94,4.16),(-.38,.38,1.94,2.0),(-.38,.38,4.1,4.16),(-.02,.02,2.0,4.1),(-.38,.38,3.0,3.04)): boite(min(s_*4.12,s_*4.2),y0,z+x0,max(s_*4.12,s_*4.2),y1,z+x1_,"blanc",(.05,.05,.07),q)
+MOD["vitraux"]=q
+q=M(); boite(-.012,-.10,-.012,.012,.0,.012,"metal",(.36,.32,.30),q); loft([(-.33,.105,.105,0,0),(-.30,.092,.092,0,0),(-.20,.070,.070,0,0),(-.12,.054,.054,0,0),(-.095,.018,.018,0,0)],.58,"metal",(.66,.54,.32),m=q,bas=False); q.contour(.007); cone(8,.090,-.325,-.14,"blanc",(.05,.045,.04),r1=.05,m=q,base=False); cone(5,.018,-.35,-.31,"metal",(.40,.34,.26),r1=.012,m=q); MOD["clochet"]=q
 # ---------------------------------------------------------------- écriture
 def ecrit(fichier,noms):
     buf=bytearray(); tab=[]; n=0
@@ -240,7 +281,7 @@ def ecrit(fichier,noms):
         f.write(buf)
     print(fichier,n//3,"triangles")
 for k in("k_x",)+tuple(k for k in list(MOD) if k[:2]=="a_")+("dehors","cles_","montre_"): MOD.pop(k,None)
-LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","chaise","lampe","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],
+LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","chaise","lampe","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],
 "m_foret.bin":["fo%d"%i for i in range(len(NB))]+["barriere","chapelle","portique","gcloche","marteau","porte_seule"]}
 ecrit("m_personnages.bin",[k for k in MOD if not any(k in v for v in LIEUX.values())])
 for f_,v in LIEUX.items(): ecrit(f_,v)

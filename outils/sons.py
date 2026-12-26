@@ -134,3 +134,14 @@ t=T_(2.6); sfx("s_prise",np.sin(2*np.pi*np.cumsum(64*np.exp(-t*.9)+22)/F)*np.exp
 t=T_(1.4); sfx("s_feuilles",filtre(rng.randn(len(t)),.5+0*t)*np.clip(np.sin(2*np.pi*3.1*t+2*np.sin(5*t)),0,1)**1.4*np.sin(np.pi*t/1.4),.4)
 t=T_(5.0); e=np.minimum(1,t/1.2)*np.exp(-np.maximum(0,t-3.2)*1.6); sfx("s_deplace",(filtre(rng.randn(len(t)),.05+0*t)*2.2+sum(np.sin(2*np.pi*np.cumsum(fr*(1+.05*np.sin(2*np.pi*.4*t+fr)))/F)*.3 for fr in(41,58,87)))*e+sum(craque_ for craque_ in [0*t]),.8)
 t=T_(.9); sfx("s_oeil",(np.sin(2*np.pi*np.cumsum(420+900*np.clip(t/.25,0,1))/F)*.25+np.sign(np.sin(2*np.pi*61*t))*.07)*np.minimum(1,t/.01)*np.exp(-t*4.5),.35)
+
+# --- la chapelle : l'air derrière la porte, les quatre petites cloches, et ce qui reste quand on n'entend plus rien
+o=np.zeros(int(6.2*F)); p=.15
+for n,d in MEL[:5]:
+    k=np.arange(int((d*.55+.16)*F))/F; fr=f(n-12); fz=fr*(1+.007*np.sin(2*np.pi*4.9*k)*np.minimum(1,k/.3)-.03*np.exp(-k*22)); w=2*np.pi*np.cumsum(fz)/F
+    pose((np.sin(w)+.30*np.sin(2*w)+.10*np.sin(3*w)+.03*rng.randn(len(k)))*np.minimum(1,k/.06)*np.minimum(1,(k[-1]-k)/.14),p,o); p+=d*.55
+r=o.copy()
+for d_,k_ in((.13,.42),(.29,.30),(.47,.20),(.71,.12)): i=int(d_*F); r[i:]+=o[:-i]*k_
+sfx("s_fredon",filtre(r,.32+0*r),.75)
+sfx("s_note",cloche(69,2.4),.62)
+t=T_(5.); sfx("s_siffle",(np.sin(2*np.pi*3140*t)+.5*np.sin(2*np.pi*3171*t))*np.minimum(1,t/.02)*np.exp(-t*.9),.30)
