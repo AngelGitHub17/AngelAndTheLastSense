@@ -145,3 +145,4 @@ for d_,k_ in((.13,.42),(.29,.30),(.47,.20),(.71,.12)): i=int(d_*F); r[i:]+=o[:-i
 sfx("s_fredon",filtre(r,.32+0*r),.75)
 sfx("s_note",cloche(69,2.4),.62)
 t=T_(5.); sfx("s_siffle",(np.sin(2*np.pi*3140*t)+.5*np.sin(2*np.pi*3171*t))*np.minimum(1,t/.02)*np.exp(-t*.9),.30)
+for n in "accroche chaise cles crayon declic murmure porcelaine prend souffle tonnerre verre voix".split(): os.remove(f"{R}/romfs/s_{n}.raw")      # restes de Stolen Voices, inutilisés ici
