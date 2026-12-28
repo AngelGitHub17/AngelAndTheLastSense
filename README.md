@@ -5,7 +5,7 @@ C'est la suite d'[Angel and the Stolen Voices](https://github.com/AngelGitHub17/
 
 Une chose sans visage vole les sens de la famille, un par un. Ce qu'ils perdent, elle le gagne.
 
-> Projet en cours de développement — **démo** : le prologue et toute la zone 1, la forêt aux cloches.
+> Projet en cours de développement — **démo** : le prologue, toute la zone 1 (la forêt aux cloches) et la première moitié de la zone 2 (le sanatorium).
 
 ![Captures de la démo](conception/apercu.png)
 
@@ -19,11 +19,11 @@ Il faut une 3DS ou 2DS avec un custom firmware (Luma3DS) : le `.cia` avec FBI, o
 | L / R (ou stick C) | Tourner la caméra |
 | A (ou écran tactile) | Agir, parler |
 | B (maintenir) | Courir |
-| Y (ou écran tactile) | L'œil d'Angel, ou lancer une pierre avec Niko |
+| Y (ou écran tactile) | L'œil d'Angel, lancer une pierre avec Niko, toucher un mur avec Blue |
 | START | Pause |
 | SELECT | Images par seconde |
 
-Le micro mesure le bruit de la pièce au lancement, puis écoute pendant le dîner, à la chapelle et pendant la fuite dans la forêt. Le son n'est jamais enregistré ni envoyé.
+Le micro mesure le bruit de la pièce au lancement, puis écoute pendant le dîner, à la chapelle, pendant la fuite dans la forêt et dans le dortoir. Le son n'est jamais enregistré ni envoyé.
 La partie se sauvegarde aux veilleuses (`sdmc:/3ds/AngelLastSense/partie.sav`).
 
 À la fin de la zone 1, le jeu devient complètement muet : c'est voulu.

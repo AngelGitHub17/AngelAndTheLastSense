@@ -258,6 +258,62 @@ for s_ in(-1,1):
         for x0,x1_,y0,y1 in((-.44,-.38,1.94,4.16),(.38,.44,1.94,4.16),(-.38,.38,1.94,2.0),(-.38,.38,4.1,4.16),(-.02,.02,2.0,4.1),(-.38,.38,3.0,3.04)): boite(min(s_*4.12,s_*4.2),y0,z+x0,max(s_*4.12,s_*4.2),y1,z+x1_,"blanc",(.05,.05,.07),q)
 MOD["vitraux"]=q
 q=M(); boite(-.012,-.10,-.012,.012,.0,.012,"metal",(.36,.32,.30),q); loft([(-.33,.105,.105,0,0),(-.30,.092,.092,0,0),(-.20,.070,.070,0,0),(-.12,.054,.054,0,0),(-.095,.018,.018,0,0)],.58,"metal",(.66,.54,.32),m=q,bas=False); q.contour(.007); cone(8,.090,-.325,-.14,"blanc",(.05,.045,.04),r1=.05,m=q,base=False); cone(5,.018,-.35,-.31,"metal",(.40,.34,.26),r1=.012,m=q); MOD["clochet"]=q
+# ---------------------------------------------------------------- le sanatorium, aujourd'hui et il y a soixante ans
+def sale(p,n):                                                                 # taches d'humidité, plus fortes en haut et dans les coins
+    k=math.sin(p[0]*1.7+p[2]*.9)*math.sin(p[1]*2.1+p[2]*1.3)+.6*math.sin(p[0]*4.1-p[1]*3.3+p[2]*2.7); g=.86-.16*max(0,k); return (g*.98,g,g*.97)
+def jour(p,n): g=.84+.10*n[1]+.05*n[0]+.03*n[2]; return (g*1.02,g,g*.94)
+def murs_s(S,x,z,h,v):
+    c=((.50,.57,.55),(.44,.46,.45)) if not v else ((.80,.94,.90),(.96,.92,.82))
+    for o in((-x,0,2*x,(0,1)),(x,z,2*x,(0,-1)),(-x,z,z,(1,0)),(x,0,z,(-1,0))): mur(S,o[0],o[1],o[2],o[3],h,("faience",c[0]),("neige" if v else "platre",c[1]))
+    sol_(S,-x,0,2*x,z,"carrelage",(.46,.48,.47) if not v else (.92,.92,.88)); plaf(S,-x,0,2*x,z,h,"neige" if v else "platre",(.30,.32,.32) if not v else (.96,.95,.90),2)
+def fen_s(S,x,z,v,s_):                                                         # une fenêtre : condamnée, ou grande ouverte sur le jour
+    q=M(); a=[(x,1.45,z-.55),(x,1.45,z+.55),(x,3.05,z+.55),(x,3.05,z-.55)]; a=a if s_>0 else [a[1],a[0],a[3],a[2]]
+    a=[(p_[0]-s_*.02,)+p_[1:] for p_ in a]; q.quad(*a,"blanc" if v else "vitre",(1.,.98,.86) if v else (.10,.13,.17)); S.append((q,0 if v else 1,0)); q=M(); c=(.96,.95,.92) if v else (.40,.42,.40)
+    for z0,z1,y0,y1 in((-.62,-.55,1.38,3.12),(.55,.62,1.38,3.12),(-.55,.55,1.38,1.45),(-.55,.55,3.05,3.12),(-.025,.025,1.45,3.05)): boite(min(x-s_*.07,x),y0,z+z0,max(x-s_*.07,x),y1,z+z1,"bois",c,q)
+    if not v:
+        for i,y in enumerate((1.62,2.12,2.66)): boite(min(x-s_*.10,x-s_*.06),y,z-.72+.05*i,max(x-s_*.10,x-s_*.06),y+.24,z+.70,"bois",(.28,.21,.17),q)
+    met(S,q,cont=.010)
+def fichier_(v,ouvert):
+    c=(.72,.78,.70) if v else (.30,.35,.32); q=M(); boite(-.34,0,-.46,.34,1.32,.46,"metal",c,q)
+    for i in range(4):
+        y=.08+i*.31; o=.30 if ouvert and i==2 else 0; boite(.34,y,-.42,.36+o,y+.27,.42,"metal",coul(c,1.12),q); boite(.36+o,y+.11,-.07,.39+o,y+.15,.07,"blanc",(.80,.66,.34) if v else (.34,.26,.18),q); boite(.36+o,y+.18,-.10,.365+o,y+.24,.10,"blanc",(.96,.94,.84) if v else (.50,.47,.38),q)
+    return q
+FIC=[(-5.62,3.0,1),(-5.62,5.2,1),(-5.62,9.6,1),(5.62,2.8,-1),(5.62,5.0,-1)]; CLEF=2
+for v in(0,1):
+    S=lot(); murs_s(S,6,12,4,v); bo=(.62,.42,.26) if v else (.26,.20,.17)
+    q=M(); boite(1.6,0,7.4,5.0,1.02,8.1,"boiserie",bo,q,1); boite(1.5,1.02,7.3,5.1,1.09,8.2,"bois",coul(bo,1.2),q,1); boite(2.7,1.09,7.5,3.4,1.13,7.98,"blanc",(.94,.92,.84) if v else (.56,.52,.42),q); boite(3.03,1.13,7.5,3.06,1.135,7.98,"blanc",(.3,.2,.2),q)      # le comptoir et son registre
+    cone(8,.09,1.09,1.14,"metal",(.90,.74,.34) if v else (.40,.33,.20),4.2,7.7,r1=.03,m=q); met(S,q,cont=.012)
+    for s_ in(-1,1): q=M(); boite(-1.4,.40,-.25,1.4,.46,.25,"bois",bo,q,1); boite(-1.4,.46,-.25,1.4,1.0,-.20,"bois",bo,q,1); [boite(x,0,-.22,x+.08,.40,.22,"bois",coul(bo,.8),q) for x in(-1.3,1.22)]; met(S,q,s_*2.7,0,.42,0,.010)
+    for i,(x,z,s_) in enumerate(FIC): met(S,fichier_(v,v and i==CLEF),x,0,z,0 if s_>0 else math.pi,.010)
+    met(S,porte_(1.7,2.6,(.60,.68,.62) if v else (.28,.33,.31)),0,0,11.99,math.pi,.012); met(S,porte_(1.0,2.15,(.60,.68,.62) if v else (.28,.33,.31)),-5.99,0,7.3,math.pi/2,.012)
+    for x in(-3.2,3.2): fen_s(S,6 if x>0 else -6,10.6 if x>0 else 1.2,v,1 if x>0 else -1)
+    q=M(); cone(14,.34,0,.05,"blanc",(.95,.94,.90) if v else (.46,.46,.42),m=q); boite(-.012,.05,-.02,.012,.06,.24,"blanc",(.1,.1,.1),q); boite(-.02,.05,-.012,.17,.06,.012,"blanc",(.1,.1,.1),q); q2=M().add(q,mat(3.4,2.9,11.98,0,1,-math.pi/2)); S.append((q2,1,0))      # l'horloge, arrêtée à trois heures
+    q=M(); g=(.70,.72,.74) if v else (.30,.30,.30)                             # le fauteuil roulant
+    boite(-.24,.44,-.24,.24,.50,.24,"tissu",(.42,.30,.26) if v else (.20,.15,.14),q); boite(-.24,.50,-.27,.24,1.02,-.21,"tissu",(.42,.30,.26) if v else (.20,.15,.14),q)
+    for s_ in(-1,1): boite(s_*.30-.02,.02,-.34,s_*.30+.02,.62,.26,"barbele",g,q); boite(s_*.27-.02,.66,-.22,s_*.27+.02,.70,.22,"metal",g,q); boite(s_*.2-.03,0,.34,s_*.2+.03,.12,.44,"blanc",(.1,.1,.1),q)
+    boite(-.22,.12,.30,.22,.15,.52,"metal",g,q); met(S,q,-2.6,0,8.6,2.3 if not v else .4,.008)
+    MOD["hall_p" if v else "hall"]=cuit(S,jour if v else sale,[])
+    S=lot(); murs_s(S,4.6,27,3.7,v)
+    for i in range(6):
+        for s_ in(-1,1): fen_s(S,s_*4.6,3.7+i*4.4,v,s_)
+    met(S,porte_(1.7,2.6,(.60,.68,.62) if v else (.28,.33,.31)),0,0,.01,0,.012); met(S,porte_(1.3,2.3,(.52,.56,.58) if v else (.26,.27,.29)),0,0,26.99,math.pi,.012)
+    q=M()
+    for z in(5.9,12.5,19.1): cone(8,.24,3.05,3.22,"metal",(.92,.92,.86) if v else (.30,.31,.30),0,z,r1=.06,m=q); boite(-.012,3.2,z-.012,.012,3.7,z+.012,"blanc",(.12,.12,.12),q)
+    met(S,q,cont=.010); MOD["dort_p" if v else "dort"]=cuit(S,jour if v else sale,[])
+    fe=(.90,.92,.90) if v else (.44,.47,.45); q=M()                            # un lit : la tête en -x, la plaque au pied en +x
+    for x,h in((-1.0,1.12),(.96,.84)):
+        for z in(-.45,.41): boite(x,0,z,x+.04,h,z+.04,"metal",fe,q)
+        boite(x,h-.04,-.41,x+.04,h,.41,"metal",fe,q); [boite(x+.01,.44,z,x+.03,h-.04,z+.02,"blanc",fe,q) for z in(-.23,-.01,.21)]
+    boite(-.96,.36,-.44,.96,.42,.44,"metal",coul(fe,.8),q); boite(-.95,.42,-.42,.95,.56,.42,"tissu",(.95,.94,.90) if v else (.50,.47,.41),q); boite(1.0,.62,-.16,1.012,.76,.16,"metal",(.92,.86,.62) if v else (.44,.40,.32),q)
+    boite(-.93,.56,-.30,-.55,.66,.30,"tissu",(1,1,.97) if v else (.56,.54,.48),q)
+    if v: boite(-.40,.56,-.45,.95,.60,.45,"tissu",(.44,.62,.78),q)
+    MOD["lit_p" if v else "lit"]=q.contour(.010)
+    c=(.90,.94,.96) if v else (.47,.48,.47); q=M(); boite(-.52,.0,-.27,-.05,.20,.27,"tissu",c,q); boite(-.05,0,-.24,.55,.15,.24,"tissu",c,q); boite(.55,0,-.20,.90,.21,.20,"tissu",c,q); MOD["corps_p" if v else "corps"]=q.contour(.010)      # posé à y = 0,56 : il respire
+pe=(.80,.79,.75); q=loft([(-.135,.050,.060,0,.03),(-.105,.078,.090,0,.018),(-.03,.104,.112,0,.004),(.06,.112,.118,0,-.004),(.135,.096,.100,0,-.012),(.165,.050,.055,0,-.02)],.55,"blanc",pe)      # la tête, debout, puis couchée le visage au plafond
+loft([(.02,.116,.075,0,-.055),(.10,.119,.110,0,-.030),(.165,.082,.085,0,-.022),(.182,.040,.045,0,-.022)],.55,"cheveux",(.50,.49,.49),m=q)
+for s_ in(-1,1): boite(s_*.047-.030,-.012,.098,s_*.047+.030,.036,.116,"blanc",(.24,.19,.20),q); boite(s_*.047-.022,-.004,.112,s_*.047+.022,.028,.122,"blanc",(1,1,1),q)
+boite(-.012,-.045,.105,.012,-.005,.128,"blanc",coul(pe,.92),q); boite(-.036,-.086,.092,.036,-.066,.106,"blanc",(.16,.07,.08),q)
+q.contour(.008); A_=np.eye(4); A_[:3,:3]=np.array([[0,-1,0],[0,0,1],[-1,0,0]]); MOD["mtete"]=M().add(q,A_)
 # ---------------------------------------------------------------- écriture
 def ecrit(fichier,noms):
     buf=bytearray(); tab=[]; n=0
@@ -281,7 +337,7 @@ def ecrit(fichier,noms):
         f.write(buf)
     print(fichier,n//3,"triangles")
 for k in("k_x",)+tuple(k for k in list(MOD) if k[:2]=="a_")+("dehors","cles_","montre_"): MOD.pop(k,None)
-LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","chaise","lampe","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],
+LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","chaise","lampe","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],"m_sana.bin":["hall","hall_p","dort","dort_p","lit","lit_p","corps","corps_p","mtete"],
 "m_foret.bin":["fo%d"%i for i in range(len(NB))]+["barriere","chapelle","portique","gcloche","marteau","porte_seule"]}
 ecrit("m_personnages.bin",[k for k in MOD if not any(k in v for v in LIEUX.values())])
 for f_,v in LIEUX.items(): ecrit(f_,v)

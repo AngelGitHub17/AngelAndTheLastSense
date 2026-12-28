@@ -2,6 +2,16 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.3
+
+La **zone 2 commence : le sanatorium**. Une partie terminée avec la 0.2 reprend directement là.
+
+- On joue Blue, et le son revient. En touchant un mur (Y), il voit la pièce telle qu'elle était il y a soixante ans. Pendant ce temps, il ne voit pas ce qui s'approche.
+- Le dortoir : les malades murmurent et couvrent tes pas. Quand ils se taisent, ne bouge plus. Et ne parle pas : le micro écoute toujours.
+- On peut se cacher sous les lits vides.
+- Une traversée du dortoir avec Niko, sans aucun son.
+- Une énigme entre les deux époques : un seul lit a changé de place.
+
 ## 0.2.1
 
 - La **sauvegarde ne fait plus ramer le jeu** : elle s'écrit en arrière-plan pendant que tu joues.

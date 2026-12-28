@@ -641,3 +641,251 @@ Elior|La porte. Maintenant.
 *|Il y a un couloir. Du carrelage blanc.
 @|noir 1
 ~|1.0
+
+[hall]
+@|vue -1.6 1.9 7.2 0.3 1.15 1.4
+~|1.6
+*|Le carrelage est froid. Derrière eux, il n'y a plus de porte.
+@|cam niko
+@|face niko 2
+Niko|C'EST UN HÔPITAL ?
+@|cam elior
+@|regarde elior niko
+Elior|Un sanatorium. Et moins fort, Niko.
+@|cam angel
+Angel|Il lui a pris l'ouïe. Elle est quelque part. On va la chercher.
+@|cam cinq
+~|0.6
+Cinq|Il est déjà venu ici.
+@|cam blue
+Blue|Comment tu le sais ?
+@|cam cinq
+Cinq|Ça sent l'attente.
+~|0.8
+@|cam niko
+@|regarde niko blue
+@|face niko 0
+Niko|TIENS. PRENDS LA LAMPE. MOI, J'AI MÊME PLUS PEUR.
+@|son choc
+@|peur niko 1.6
+~|0.4
+@|lampe blue
+~|1.0
+@|cam blue
+@|regarde blue niko
+Blue|Merci.
+@|tourne blue 0 8
+Blue|Je peux voir ce qu'il y avait ici, avant. Il me faut juste un mur.
+[registre]
+@|cam elior
+Elior|Dix-neuf lits. Dix-neuf noms.
+@|cam blue
+Blue|Tu as l'air embêté.
+@|cam elior
+Elior|Le dernier nom a été gratté.
+[angelporte]
+@|cam angel
+Angel|C'est fermé à clé. Et ils sont juste derrière.
+@|cam blue
+Blue|Qui ?
+@|cam angel
+Angel|Écoute. Ça chuchote sans jamais s'arrêter.
+[cinqhall]
+@|cam cinq
+Cinq|Quand ils se taisent, tais-toi aussi.
+@|cam blue
+Blue|Pourquoi ils se tairaient ?
+@|cam cinq
+Cinq|Pour écouter.
+[nikohall]
+@|cam blue
+Blue|Ça va aller.
+@|cam niko
+@|face niko 2
+Niko|TU DIS QUOI ?
+~|0.8
+*|Blue lui serre la main. Niko serre la sienne.
+@|face niko 1
+~|1.0
+@|face niko 0
+[fichier]
+*|Vide. Le tiroir a hurlé sur ses rails.
+@|murmure 0
+@|cam angel
+~|0.6
+@|peur angel 1.4
+*|Derrière la porte, les murmures s'arrêtent.
+~|2.6
+@|murmure 1
+~|0.8
+*|Puis ils reprennent.
+[fichier2]
+*|Vide. Le tiroir hurle encore.
+@|murmure 0
+~|2.2
+@|murmure 1
+~|0.5
+[cle]
+*|Une clé, accrochée au fond du tiroir. L'étiquette dit « DORTOIR ».
+@|cam blue
+Blue|Exactement là où elle l'avait rangée.
+[examen]
+*|« SALLE D'EXAMEN. » La poignée tourne, mais la porte ne s'ouvre pas.
+*|Quelque chose est assis contre elle, de l'autre côté.
+[verrou]
+*|Fermée à clé. De l'autre côté, on chuchote.
+[dortoir]
+@|vue 0.5 2.5 2.9 0 0.9 11.0
+~|2.4
+*|Dans chaque lit, il y a quelqu'un.
+@|vue -3.15 1.55 3.05 -4.0 0.80 2.55
+~|1.8
+*|Les yeux ouverts. Blancs. Ils respirent.
+@|cam blue
+Blue|Le registre s'arrête il y a soixante ans.
+@|cam elior
+Elior|Et eux ?
+@|cam blue
+Blue|Ils sont dans le registre.
+~|0.6
+@|face blue 2
+Blue|Je les écoute depuis tout à l'heure. Ils respirent, mais aucun cœur ne bat.
+@|cam angel
+Angel|Il y a une porte, au fond.
+@|cam niko
+@|face niko 0
+Niko|J'Y VAIS ! MOI, JE FAIS PAS DE BRUIT.
+@|cam elior
+@|peur elior 1.4
+Elior|Niko, non.
+@|vue 0.6 2.2 0.7 0 1.0 7.0
+@|va niko 0 9
+~|2.4
+@|noir 1
+@|sourd 1
+~|1.6
+@|place niko 0 25.6
+@|tourne niko 0 27
+@|tend blue 2
+@|tend elior 2
+@|tend angel 2
+@|vue 1.1 1.75 23.6 0 1.3 26.4
+@|noir 0
+~|1.0
+Niko|PAS DE POIGNÉE.
+@|vue 1.0 1.8 26.4 0.15 1.35 12.0
+@|tourne niko 0 0
+~|1.4
+Niko|TIENS, ILS ME FONT COUCOU.
+[niko2]
+@|tend blue 0
+@|tend elior 0
+@|tend angel 0
+@|place niko 0.2 2.6
+@|tourne niko -0.7 1.7
+@|place blue -0.5 1.9
+@|tourne blue 0.2 2.6
+@|cam niko
+@|face niko 0
+Niko|VOUS ÊTES TOUS B...
+@|son choc
+@|vue 1.5 1.65 1.6 -0.2 1.45 2.4
+@|tend blue 1
+*|Blue lui met la main sur la bouche.
+@|la vide 0.1 7.2
+@|tourne vide 0 0
+@|vue 0.9 1.6 1.2 0 1.3 6.6
+~|2.6
+@|entend 1
+@|murmure 1
+~|1.6
+*|Les murmures reviennent. Il penche la tête. Il n'entend plus qu'eux.
+@|va vide 0.1 9.4
+~|1.6
+@|noir 1
+~|0.5
+@|assis vide -1.75 11.4 -1
+@|tend blue 0
+@|vue 1.6 1.5 8.6 -2.0 0.95 11.4
+@|noir 0
+~|1.4
+*|Puis il va s'asseoir au pied d'un lit, comme une visite.
+~|0.8
+@|cam niko
+@|face niko 2
+Niko|J'AI... (plus bas) j'ai fait du bruit ?
+@|cam elior
+@|hoche elior
+~|1.4
+@|cam angel
+Angel|On ne passera pas à cinq.
+@|cam blue
+@|face blue 0
+Blue|J'y vais seul. Il y a quelque chose qui n'est pas à sa place, ici.
+@|cam niko
+~|0.8
+*|Niko lui rend la main qu'il tenait encore.
+@|noir 1
+~|0.6
+[lits]
+@|vue -0.2 1.7 3.4 0.1 1.15 9.0
+@|tourne vide 0 27
+~|1.4
+*|Tant qu'ils murmurent, tes pas se perdent dans leurs voix.
+*|Quand ils se taisent, ne bouge plus.
+[plaque0]
+*|« MARTHE. Vue : perdue. Respire. »
+[plaque1]
+*|« INCONNU N° 12. Vue : perdue. Respire encore. »
+[plaque2]
+*|« SŒUR ODILE. Ne dort jamais. Respire. »
+[plaque3]
+*|« PAULIN. A demandé l'heure, hier. »
+*|La date est effacée.
+[plaque4]
+*|« AMBROISE. Dit qu'on lui tient la main, la nuit. »
+[plaqueV]
+*|Un lit vide. Le drap est encore creux.
+[plaqueB]
+*|La plaque est neuve. C'est la seule.
+~|0.8
+*|« BLUE. »
+@|cam blue
+@|face blue 2
+~|1.6
+Blue|Ça va.
+~|0.6
+Blue|Ce lit n'était pas là, avant. Il venait d'où ?
+@|face blue 0
+[lit]
+@|cache vide
+@|place blue -1.5 9.2
+@|tourne blue -4 9.2
+@|son tac
+~|0.7
+@|son ouvre
+*|Sous le sol, un verrou tourne.
+@|vue 0.9 1.7 21.0 0 1.2 27.0
+@|sousol 1
+@|son grince
+~|2.2
+*|Au fond du dortoir, une porte s'est ouverte sur un escalier.
+@|cam blue
+~|0.6
+@|murmure 0
+~|2.4
+Blue|Ils se sont tus.
+@|tetes 1
+@|vue -3.0 1.45 9.75 -4.1 0.78 11.4
+~|2.6
+@|vue 2.9 1.5 8.2 4.1 0.75 9.4
+~|1.6
+@|vue 0.6 1.9 9.4 -0.3 0.8 15.5
+~|2.6
+*|Depuis le début, ils murmuraient tous le même prénom.
+@|cam blue
+@|face blue 2
+~|1.8
+*|Le sien.
+@|noir 1
+~|1.4

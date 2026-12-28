@@ -145,4 +145,17 @@ for d_,k_ in((.13,.42),(.29,.30),(.47,.20),(.71,.12)): i=int(d_*F); r[i:]+=o[:-i
 sfx("s_fredon",filtre(r,.32+0*r),.75)
 sfx("s_note",cloche(69,2.4),.62)
 t=T_(5.); sfx("s_siffle",(np.sin(2*np.pi*3140*t)+.5*np.sin(2*np.pi*3171*t))*np.minimum(1,t/.02)*np.exp(-t*.9),.30)
+
+# --- le sanatorium : ils murmurent dans leur sommeil (boucle de 9 s), et le lit qu'on pousse
+Lm=9; nm=Lm*F; mg=np.zeros(nm); md=np.zeros(nm); rm=np.random.RandomState(1906); VO=((560,1050),(330,1500),(480,900),(620,1500),(300,2000),(700,1200))
+for qui in range(11):
+    pan=rm.rand(); fo=rm.uniform(.35,1.); hau=rm.uniform(.86,1.2); p=rm.uniform(0,1)
+    while p<Lm:
+        for _ in range(rm.randint(3,8)):                                       # une phrase : des syllabes soufflées
+            d=rm.uniform(.10,.21); k=np.arange(int(d*F)); e=np.sin(np.pi*k/len(k))**.8; a,b_=VO[rm.randint(len(VO))]; src=rm.randn(len(k))*e
+            sy=bande(src,0*k+a*hau,.16)+.8*bande(src,0*k+b_*hau,.13)+.10*src; sy=sy/np.abs(sy).max()*fo*rm.uniform(.5,1); i=(int(p*F)+k)%nm; mg[i]+=sy*(1-pan)**.5; md[i]+=sy*pan**.5; p+=d*rm.uniform(.8,1.1)
+        p+=rm.uniform(.25,1.3)
+mm=max(np.abs(mg).max(),np.abs(md).max()); (np.stack([mg,md],1)/mm*.85*32767).astype('<i2').tofile(R+"/romfs/murmure.raw")
+t=T_(.62); fz=210+70*np.sin(2*np.pi*3.1*t)+40*t; w=2*np.pi*np.cumsum(fz)/F
+sfx("s_roule",(sum(np.sin(w*k)/k**.8 for k in(1,2.03,3.1,5.2))*(.5+.5*np.sin(2*np.pi*31*t))*.55+filtre(rng.randn(len(t)),.10+0*t)*1.5)*np.sin(np.pi*t/t[-1])**.5,.55)
 for n in "accroche chaise cles crayon declic murmure porcelaine prend souffle tonnerre verre voix".split(): os.remove(f"{R}/romfs/s_{n}.raw")      # restes de Stolen Voices, inutilisés ici
