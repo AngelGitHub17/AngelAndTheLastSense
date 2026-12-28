@@ -89,6 +89,12 @@ o=M().add(MOD["i_tete"])                                                      # 
 for s_ in(-1,1):
     e=loft([(-.055,.010,.020,0,.010),(-.030,.017,.034,0,.006),(.012,.021,.046,0,-.004),(.045,.018,.040,0,-.010),(.066,.008,.018,0,-.012)],.5,"blanc",(.93,.70,.60)); boite(.012 if s_>0 else -.024,-.024,-.022,.024 if s_>0 else -.012,.036,.020,"blanc",(.60,.34,.30),e); o.add(e.contour(.007),mat(s_*.158,.225,.0,s_*.42,1.12))
 MOD["i_tetef"]=o
+def yeux_(base,c):                                                             # des yeux volés : trop grands, et qui ne regardent pas ensemble
+    o=M().add(base)
+    for s_,y,dx,dy in((-1,.262,.010,.006),(1,.238,-.013,-.009)):
+        q=M(); boite(-.040,-.026,-.02,.040,.026,.010,"blanc",(.30,.24,.25),q); boite(-.034,-.021,-.01,.034,.021,.016,"blanc",(1,1,1),q); boite(-.015+dx,-.017+dy,0,.015+dx,.015+dy,.020,"blanc",c,q); boite(-.006+dx,-.007+dy,0,.006+dx,.006+dy,.023,"blanc",(.03,.03,.05),q); o.add(q,mat(s_*.060,y,.142,s_*.16))
+    return o
+MOD["i_tetes"]=yeux_(MOD["i_tetef"],(.36,.66,.92)); MOD["i_tetey"]=yeux_(MOD["i_tete"],(.44,.36,.26))
 MOD["i_bras"]=lisse([(-.31,.044,.048,0,0),(-.10,.056,.060,0,0),(.0,.072,.076,0,0),(.05,.045,.05,0,0)]).contour(.012)
 MOD["i_avant"]=lisse([(-.62,.010,.026,0,.02),(-.52,.030,.050,0,.012),(-.44,.034,.044,0,.004),(-.40,.026,.030,0,0),(-.10,.044,.048,0,0),(.03,.040,.044,0,0)]).contour(.012)      # trop long, une main sans doigts
 MOD["i_cuisse"]=lisse([(-.46,.060,.066,0,0),(-.14,.082,.092,0,0),(.05,.080,.09,0,0)]).contour(.012)
@@ -314,6 +320,57 @@ loft([(.02,.116,.075,0,-.055),(.10,.119,.110,0,-.030),(.165,.082,.085,0,-.022),(
 for s_ in(-1,1): boite(s_*.047-.030,-.012,.098,s_*.047+.030,.036,.116,"blanc",(.24,.19,.20),q); boite(s_*.047-.022,-.004,.112,s_*.047+.022,.028,.122,"blanc",(1,1,1),q)
 boite(-.012,-.045,.105,.012,-.005,.128,"blanc",coul(pe,.92),q); boite(-.036,-.086,.092,.036,-.066,.106,"blanc",(.16,.07,.08),q)
 q.contour(.008); A_=np.eye(4); A_[:3,:3]=np.array([[0,-1,0],[0,0,1],[-1,0,0]]); MOD["mtete"]=M().add(q,A_)
+# ---------------------------------------------------------------- les sous-sols et la salle d'examen
+RAY=[(-6,-2.4,3.6),(-.8,3.6,3.6),(-3.8,1.0,6.8),(2.6,6,6.8),(-6,-1.2,10),(.6,4.0,10),(-4.2,2.2,13.2),(3.8,6,13.2),(-6,-3.0,16.4),(-1.4,6,16.4)]
+TAB=[(-5.98,5.2,1),(5.98,8.4,-1),(-5.98,11.6,1)]; VER=[(-1.4,5.1,.85),(3.4,5.5,.7),(-1.9,8.2,.8),(2.2,8.6,.75),(.2,11.4,.9),(-3.2,11.9,.6),(-2.3,14.8,.85),(1.6,15.0,.7),(-.4,18.4,.9)]
+rr=random.Random(505)
+def rayon_(L,v):                                                               # une étagère d'archives, de 0 à L
+    q=M(); c=(.62,.66,.60) if v else (.27,.30,.28)
+    for x in(0,L-.05): [boite(x,0,z,x+.05,2.05,z+.05,"metal",c,q) for z in(-.24,.19)]
+    for y in(.18,.78,1.38,2.0): boite(0,y,-.24,L,y+.04,.24,"metal",c,q)
+    for y in(.22,.82,1.42):
+        x=.10
+        while x<L-.3:
+            w=rr.uniform(.22,.55); h=rr.uniform(.26,.48)
+            if v or rr.random()<.62: boite(x,y,-.19,min(x+w,L-.08),y+h,.19,"papier" if "papier" in T else "tissu",((.86,.74,.52),(.70,.78,.80),(.88,.84,.72))[rr.randrange(3)] if v else ((.36,.30,.23),(.30,.31,.30),(.33,.27,.24))[rr.randrange(3)],q)
+            x+=w+rr.uniform(.03,.3)
+    return q
+def romain(n):
+    q=M()
+    for i in range(n): boite(-.05*n+.10*i+.02,0,0,-.05*n+.10*i+.05,.20,.01,"blanc",(.92,.92,.88),q)
+    return q
+for v in(0,1):
+    S=lot(); c=((.38,.42,.41),(.33,.34,.34)) if not v else ((.80,.92,.88),(.92,.90,.82)); X,Zf,Hh=6,20,2.8
+    for o_ in((-X,0,2*X,(0,1)),(X,Zf,2*X,(0,-1)),(-X,Zf,Zf,(1,0)),(X,0,Zf,(-1,0))): mur(S,o_[0],o_[1],o_[2],o_[3],Hh,("pierre",c[0]),("neige" if v else "pierre",c[1]))
+    sol_(S,-X,0,2*X,Zf,"pierre" if not v else "carrelage",(.34,.36,.36) if not v else (.88,.88,.84)); plaf(S,-X,0,2*X,Zf,Hh,"pierre" if not v else "neige",(.24,.25,.26) if not v else (.92,.90,.84),2)
+    for x0,x1_,z in RAY: met(S,rayon_(x1_-x0-.02,v),x0+.01,0,z,0,.010)
+    q=M()
+    for x,y in((-4.6,2.55),(-4.3,2.62),(4.9,2.52)): boite(x-.06,y-.06,0,x+.06,y+.06,Zf,"metal",(.44,.33,.25) if not v else (.80,.80,.76),q,1)
+    met(S,q,cont=.010)
+    for i,(x,z,s_) in enumerate(TAB):                                          # trois tableaux noirs : le numéro reste, le chiffre s'est effacé
+        q=M(); boite(-.62,1.0,0,.62,1.95,.04,"bois",(.50,.34,.22) if v else (.24,.18,.14),q); q.quad((-.55,1.07,.045),(.55,1.07,.045),(.55,1.88,.045),(-.55,1.88,.045),"ardoise",(1,1,1)); q.add(romain(i+1),mat(-.36,1.62,.046)); met(S,q,x,0,z,math.pi/2 if s_>0 else -math.pi/2,.008)
+    q=M(); boite(-.75,0,-.02,-.62,2.3,.10,"metal",(.30,.28,.26),q); boite(.62,0,-.02,.75,2.3,.10,"metal",(.30,.28,.26),q); boite(-.75,2.2,-.02,.75,2.34,.10,"metal",(.30,.28,.26),q); [boite(x-.018,0,.02,x+.018,2.2,.056,"metal",(.46,.42,.38),q) for x in np.linspace(-.52,.52,7)]; boite(-.62,1.0,.01,.62,1.07,.066,"metal",(.46,.42,.38),q)
+    q.quad((-.62,0,0),(.62,0,0),(.62,2.2,0),(-.62,2.2,0),"blanc",(.02,.02,.03)); boite(.95,1.10,0,1.25,1.42,.12,"metal",(.60,.48,.26),q); [boite(1.0+.075*i,1.2,.12,1.055+.075*i,1.32,.14,"blanc",(.90,.88,.80),q) for i in range(3)]
+    met(S,q,3.0,0,19.96,math.pi,.010)
+    q=M(); q.quad((-.8,0,.02),(.8,0,.02),(.8,2.4,.02),(-.8,2.4,.02),"blanc",(.03,.03,.04)); [boite(-.8,0,-.0,.8,.17*(3-i),.02+.26*(i+1)-.26*0,"pierre",(.40,.42,.42),q,1) for i in range(1)]; boite(-.9,0,0,-.8,2.5,.08,"bois",(.26,.20,.16),q); boite(.8,0,0,.9,2.5,.08,"bois",(.26,.20,.16),q); boite(-.9,2.4,0,.9,2.5,.08,"bois",(.26,.20,.16),q); met(S,q,0,0,.0,0,.010)
+    MOD["sous_p" if v else "sous"]=cuit(S,jour if v else sale,[])
+    S=lot(); X,Zf,Hh=2.8,6.4,3.1
+    c=((.50,.57,.55),(.44,.46,.45)) if not v else ((.80,.94,.90),(.96,.92,.82))
+    for o_ in((-X,0,2*X,(0,1)),(X,Zf,2*X,(0,-1)),(-X,Zf,Zf,(1,0)),(X,0,Zf,(-1,0))): mur(S,o_[0],o_[1],o_[2],o_[3],Hh,("faience",c[0]),("neige" if v else "platre",c[1]))
+    sol_(S,-X,0,2*X,Zf,"carrelage",(.46,.48,.47) if not v else (.92,.92,.88)); plaf(S,-X,0,2*X,Zf,Hh,"neige" if v else "platre",(.30,.32,.32) if not v else (.96,.95,.90),2)
+    met(S,porte_(1.0,2.15,(.60,.68,.62) if v else (.28,.33,.31)),0,0,.01,0,.012); met(S,porte_(.95,2.1,(.52,.56,.58) if v else (.26,.27,.29)),-2.79,0,1.6,math.pi/2,.012)
+    fen_s(S,2.8,1.5,v,1)
+    q=M(); boite(-.62,1.0,0,.62,2.35,.07,"metal",(.80,.78,.72) if v else (.40,.40,.38),q); q.quad((-.55,1.07,.075),(.55,1.07,.075),(.55,2.28,.075),(-.55,2.28,.075),"blanc",(1,.98,.90) if v else (.78,.76,.66))
+    for i in range(6):
+        h=.20*.74**i; y=2.18-sum(.20*.74**k*1.25 for k in range(i+1)); n_=i+1
+        for k in range(n_): x=(k-(n_-1)/2)*h*1.7; boite(x-h*.42,y,.076,x-h*.22,y+h,.080,"blanc",(.10,.10,.12),q); boite(x-h*.42,y+h*.78,.076,x+h*.42,y+h,.080,"blanc",(.10,.10,.12),q); boite(x-h*.42,y+h*.36,.076,x+h*.25,y+h*.56,.080,"blanc",(.10,.10,.12),q)
+    met(S,q,0,0,6.39,math.pi,.008)
+    q=M(); boite(-.27,.44,-.25,.27,.52,.27,"tissu",(.42,.22,.18) if v else (.24,.15,.13),q); boite(-.25,.52,-.30,.25,1.25,-.22,"tissu",(.42,.22,.18) if v else (.24,.15,.13),q); boite(-.05,.08,-.05,.05,.44,.05,"metal",(.7,.7,.7) if v else (.32,.32,.32),q); cone(10,.30,0,.08,"metal",(.7,.7,.7) if v else (.32,.32,.32),r1=.10,m=q)
+    for s_ in(-1,1): boite(s_*.30-.03,.68,-.22,s_*.30+.03,.73,.24,"tissu",(.42,.22,.18) if v else (.24,.15,.13),q)
+    met(S,q,0,0,3.0,0,.010)
+    q=M(); cone(8,.20,0,.05,"metal",(.62,.62,.60) if v else (.34,.34,.33),m=q); boite(-.02,.05,-.02,.02,1.7,.02,"metal",(.62,.62,.60) if v else (.34,.34,.33),q); boite(-.02,1.66,-.02,.34,1.70,.02,"metal",(.62,.62,.60) if v else (.34,.34,.33),q); cone(10,.17,1.42,1.62,"metal",(.86,.86,.82) if v else (.46,.46,.44),.36,0,r1=.06,m=q); met(S,q,-1.2,0,4.6,-.4,.008)      # la lampe d'examen
+    MOD["exam_p" if v else "exam"]=cuit(S,jour if v else sale,[])
+q=loft([(0,.36,.40,0,.10),(.30,.35,.42,0,.10),(.50,.33,.40,0,.08),(.60,.28,.26,0,-.02),(.95,.27,.21,0,-.08),(1.14,.20,.17,0,-.08),(1.20,.13,.13,0,-.04),(1.36,.13,.14,0,-.02),(1.47,.07,.08,0,-.03)],.5,"tissu",(.60,.60,.56)); MOD["assis_drap"]=q.contour(.012)      # quelqu'un, assis, sous un drap
 # ---------------------------------------------------------------- écriture
 def ecrit(fichier,noms):
     buf=bytearray(); tab=[]; n=0
@@ -337,7 +394,7 @@ def ecrit(fichier,noms):
         f.write(buf)
     print(fichier,n//3,"triangles")
 for k in("k_x",)+tuple(k for k in list(MOD) if k[:2]=="a_")+("dehors","cles_","montre_"): MOD.pop(k,None)
-LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","chaise","lampe","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],"m_sana.bin":["hall","hall_p","dort","dort_p","lit","lit_p","corps","corps_p","mtete"],
+LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","chaise","lampe","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],"m_sana.bin":["hall","hall_p","dort","dort_p","lit","lit_p","corps","corps_p","mtete"],"m_sous.bin":["sous","sous_p","exam","exam_p","assis_drap"],
 "m_foret.bin":["fo%d"%i for i in range(len(NB))]+["barriere","chapelle","portique","gcloche","marteau","porte_seule"]}
 ecrit("m_personnages.bin",[k for k in MOD if not any(k in v for v in LIEUX.values())])
 for f_,v in LIEUX.items(): ecrit(f_,v)

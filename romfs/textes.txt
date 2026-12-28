@@ -889,3 +889,244 @@ Blue|Ils se sont tus.
 *|Le sien.
 @|noir 1
 ~|1.4
+
+[sous]
+@|vue 1.7 1.9 3.1 -0.1 1.15 0.9
+~|1.4
+*|Vingt-deux marches. En haut, la porte du dortoir se referme.
+@|son claque
+@|peur blue 1
+~|0.8
+@|cam blue
+Blue|(tout bas) Angel ? Niko ?
+~|1.4
+@|face blue 2
+Blue|Ça va.
+@|face blue 0
+@|vue -1.2 1.3 3.9 -1.5 0.0 5.3
+~|1.2
+*|Il y a du verre par terre. Et ici, personne ne murmure pour couvrir tes pas.
+@|vue 1.6 1.6 11.0 3.2 1.4 14.2
+@|la vide 4.4 14.9
+@|va vide 1.0 14.9
+~|3.2
+*|Il est descendu avant toi.
+[tab0]
+*|« I. » Le reste a été effacé, il y a longtemps.
+[tab1]
+*|« II. » Le reste a été effacé, il y a longtemps.
+[tab2]
+*|« III. » Le reste a été effacé, il y a longtemps.
+[escalier]
+*|En haut, la porte ne s'ouvre plus de ce côté.
+[grille]
+*|Trois déclics. La grille s'ouvre sur un escalier étroit.
+@|cam blue
+Blue|(tout bas) Ça remonte vers le hall.
+[exam]
+@|vue 2.3 2.2 0.7 -0.3 0.8 4.6
+~|1.6
+*|La salle d'examen. Un fauteuil, un tableau, un lit vide.
+@|vue 1.2 1.6 2.4 0 0.8 0.4
+~|1.6
+*|Et quelqu'un, assis contre la porte du hall, sous un drap.
+@|cam blue
+@|peur blue 1.2
+Blue|Il respire aussi.
+[drap]
+@|vue 0.9 1.5 2.1 0 1.0 0.5
+~|0.8
+*|Un très vieil homme. Il respire. Au poignet, un numéro : 19.
+*|C'est lui, le nom gratté.
+[lampexam]
+*|Une lampe d'examen. L'ampoule est encore tiède.
+[chaise]
+@|assis blue 0 3.0 0
+@|vue 0.75 1.5 5.4 0 1.05 3.0
+~|0.8
+*|Le fauteuil grince. Le tableau s'allume tout seul.
+@|son focus
+~|0.8
+*|Une voix usée sort du haut-parleur. « Installez-vous. Lisez, s'il vous plaît. »
+[examfin]
+@|place blue 0 3.7
+@|tourne blue 0 0
+@|vue 0.9 1.6 1.7 0 1.45 3.7
+@|peur blue 2
+~|1.2
+*|Le tableau s'est éteint.
+@|cam blue
+Blue|C'était qui ?
+~|1.0
+Blue|Ça va. Il reste un mur. Celui du lit.
+@|tourne blue 2.8 4.8
+[vue]
+@|place blue 2.25 4.62
+@|tourne blue 4 4.62
+@|jadis 1
+@|vue -1.9 1.9 1.3 1.5 0.8 4.0
+~|2.0
+*|Il est encore assis là. Il l'a veillé pendant des années.
+@|vue 0.35 1.45 2.7 1.1 1.22 4.42
+~|1.6
+*|Et il a des yeux.
+@|cam blue
+Blue|Ceux du malade.
+@|vue 0.9 1.5 5.3 2.0 0.65 3.3
+~|0.9
+*|Le drap se soulève. Une fois.
+@|mort 1
+~|1.9
+*|Puis plus.
+@|vue 0.35 1.45 2.7 1.1 1.22 4.42
+~|0.9
+@|sil 0
+@|son focus
+~|1.4
+*|Ses yeux s'effacent, comme de la craie.
+@|cam blue
+@|face blue 2
+Blue|Il les a perdus. Alors il est parti en chercher d'autres.
+@|vue 0.15 1.5 3.1 1.45 1.25 4.5
+~|1.0
+*|Dans un souvenir, personne ne peut te voir.
+~|0.7
+@|regard 1
+~|2.0
+*|Il tourne la tête vers toi.
+@|main 1
+~|1.5
+@|son prise
+@|nuit 1
+~|3.6
+@|noir 1
+@|jadis 0
+@|drape 1
+@|yeux 1
+@|lampe niko
+@|la vide 1.0 4.6
+@|tourne vide 2.3 4.6
+@|la niko -0.9 1.3
+@|tourne niko 1 4.6
+@|place blue 2.2 4.75
+@|tourne blue 0 4.6
+@|nuit 0
+~|1.6
+@|noir 0
+@|vue 0.2 1.6 2.9 1.25 1.65 4.7
+@|tourne vide 0.2 2.9
+~|1.8
+*|Il ouvre un œil. Puis l'autre.
+~|0.8
+@|son claque
+@|vue -2.2 1.8 0.8 0.8 1.2 4.4
+@|va vide -1.9 5.4
+@|va niko 0.8 4.95
+~|2.2
+@|cam niko
+@|face niko 2
+@|regarde niko blue
+Niko|REGARDE-MOI. BLUE, REGARDE-MOI.
+@|cam blue
+@|tourne blue 0.1 5.6
+Blue|Je te regarde.
+~|0.9
+*|Ses yeux sont tournés un peu trop à gauche.
+Blue|Ça va.
+@|cam niko
+~|1.0
+*|Niko lit sur ses lèvres. Il ne sourit pas.
+@|vue -0.7 1.6 3.2 -1.9 1.45 5.4
+@|tourne vide -0.7 3.2
+~|1.0
+@|son choc
+*|Derrière eux, l'Incomplet baisse les yeux. Il regarde ses mains.
+@|cam niko
+@|peur niko 1.4
+Niko|IL VA NOUS VOIR. JE L'EMMÈNE LOIN. TOI, VA VERS L'ENTRÉE. DOUCEMENT.
+@|cam blue
+Blue|Niko, non.
+@|va niko -0.9 1.2
+~|0.9
+@|noir 1
+~|0.8
+[aveugle]
+~|1.4
+*|Il fait noir, les yeux ouverts.
+~|0.6
+*|Mais les murs, eux, se souviennent encore de la lumière.
+~|0.4
+[main1]
+@|noir 1
+@|cache vide
+@|nuit 0
+@|lampe niko
+@|place blue -0.45 1.2
+@|la niko 0.45 1.2
+@|regarde niko blue
+@|tourne blue 0.6 2.0
+@|la angel 1.7 1.0
+@|la elior -1.9 1.0
+@|la cinq 2.4 1.4
+~|1.4
+*|Une main attrape la tienne.
+@|noir 0
+@|cam niko
+@|face niko 0
+Niko|C'est moi.
+~|0.5
+*|Il a posé deux doigts sur sa gorge, pour sentir s'il parle trop fort.
+Niko|Je ne t'entends plus. Tu ne me vois plus. Alors on fait autrement.
+Niko|Serre ma main. Une fois, c'est oui. Deux fois, c'est non.
+[main_oui]
+@|cam niko
+~|0.8
+*|Niko regarde ses yeux.
+Niko|Menteur.
+*|Il ne lâche pas sa main.
+[main_non]
+@|cam niko
+@|face niko 2
+~|1.2
+Niko|D'accord.
+~|0.6
+Niko|Alors je regarderai pour nous deux.
+[main_peuroui]
+@|cam niko
+Niko|Moi aussi. Tout le temps.
+[main_peurnon]
+@|cam niko
+Niko|Moi, si. Alors tiens-moi bien.
+[main_rien]
+@|cam niko
+~|0.6
+Niko|Ça, on n'a pas encore décidé ce que ça veut dire.
+[main3]
+@|vue -1.7 1.5 3.0 0.15 1.02 1.2
+~|0.8
+*|Niko serre à son tour. Une fois.
+@|son coeur
+~|0.7
+*|Deux fois.
+@|son coeur
+~|0.7
+*|Trois fois.
+@|son coeur
+~|1.0
+@|cam blue
+@|face blue 1
+~|1.2
+*|Blue ne demande pas ce que ça veut dire.
+@|cam angel
+Angel|La porte est revenue. J'ai pris la lampe d'examen. On s'en va.
+@|cam cinq
+@|tourne cinq 0 8
+Cinq|Il a des yeux.
+~|0.7
+Cinq|Éteignez la lampe.
+~|0.6
+@|son ampoule
+@|lampe personne
+~|1.6
+@|noir 1
+~|1.0

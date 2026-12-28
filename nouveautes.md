@@ -2,6 +2,16 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.4
+
+La **zone 2 se joue maintenant jusqu'au bout**. Une partie terminée avec la 0.3 reprend directement dans les sous-sols.
+
+- Les sous-sols : Blue y est seul, et personne ne murmure plus pour couvrir ses pas. Il y a du verre par terre, et une grille à trois chiffres. Le code change à chaque partie.
+- La salle d'examen, avec la **caméra intérieure** de la console. L'image reste dans ta console : elle n'est jamais envoyée. Une photo est gardée sur la carte SD, à côté de la sauvegarde (`photo.bin`). Sans caméra, la scène marche quand même.
+- Ce que l'Incomplet prend à Blue, et comment ça s'est passé la première fois.
+- Traverser le hall sans rien voir d'autre que le passé.
+- Quand on ne peut plus ni s'entendre ni se voir, il faut parler autrement.
+
 ## 0.3
 
 La **zone 2 commence : le sanatorium**. Une partie terminée avec la 0.2 reprend directement là.

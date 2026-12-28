@@ -158,4 +158,4 @@ for qui in range(11):
 mm=max(np.abs(mg).max(),np.abs(md).max()); (np.stack([mg,md],1)/mm*.85*32767).astype('<i2').tofile(R+"/romfs/murmure.raw")
 t=T_(.62); fz=210+70*np.sin(2*np.pi*3.1*t)+40*t; w=2*np.pi*np.cumsum(fz)/F
 sfx("s_roule",(sum(np.sin(w*k)/k**.8 for k in(1,2.03,3.1,5.2))*(.5+.5*np.sin(2*np.pi*31*t))*.55+filtre(rng.randn(len(t)),.10+0*t)*1.5)*np.sin(np.pi*t/t[-1])**.5,.55)
-for n in "accroche chaise cles crayon declic murmure porcelaine prend souffle tonnerre verre voix".split(): os.remove(f"{R}/romfs/s_{n}.raw")      # restes de Stolen Voices, inutilisés ici
+for n in "accroche chaise cles crayon declic murmure porcelaine prend souffle tonnerre voix".split(): os.remove(f"{R}/romfs/s_{n}.raw")      # restes de Stolen Voices, inutilisés ici
