@@ -2,6 +2,11 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.2.1
+
+- La **sauvegarde ne fait plus ramer le jeu** : elle s'écrit en arrière-plan pendant que tu joues.
+- Si la console s'éteint pendant une sauvegarde, la partie précédente n'est plus perdue.
+
 ## 0.2
 
 La **zone 1 se joue maintenant jusqu'au bout**. Une partie terminée avec la 0.1 reprend directement à la chapelle.

@@ -183,9 +183,33 @@ static struct{float x,z;int etape;}rep_;                            // où l'on 
 typedef struct{char m[4];int ver,scene,etape,vus,sonne,huile[2],prises,fini;float t,seuil,x,z;char nom[28];}Sauv;static Sauv sv;static bool svOK;
 #define DOS "sdmc:/3ds/AngelLastSense"
 #define SAUV DOS "/partie.sav"
-static void litSauv(void){svOK=false;FILE*f=fopen(SAUV,"rb");if(!f)return;memset(&sv,0,sizeof sv);int n=fread(&sv,1,sizeof sv,f);fclose(f);svOK=n==(int)sizeof sv&&!memcmp(sv.m,"ALS1",4)&&sv.ver==n;sv.nom[27]=0;}
-static void sauve(bool fini){memset(&sv,0,sizeof sv);memcpy(sv.m,"ALS1",4);sv.ver=sizeof sv;sv.scene=scene;sv.etape=etape;sv.vus=vus;sv.sonne=sonne;sv.huile[0]=huile[0];sv.huile[1]=huile[1];sv.prises=prises;sv.fini=fini;sv.t=tJeu;sv.seuil=micSeuil;sv.x=ac[H].x;sv.z=ac[H].z;strcpy(sv.nom,nomC);mkdir("sdmc:/3ds",0777);mkdir(DOS,0777);
-	FILE*f=fopen(SAUV,"wb");bool ok=f&&fwrite(&sv,sizeof sv,1,f)==1;if(f)ok=!fclose(f)&&ok;svOK=ok;toast=ok?2.6f:-2.6f;J("sauvegarde %d etape %d",ok,etape);}
+#define TMP DOS "/partie.tmp"
+// La carte SD peut mettre près d'une seconde à répondre : un second fil écrit pendant que le jeu continue. On écrit à côté, puis on remplace, pour ne jamais perdre l'ancienne partie.
+#ifdef AUTOTEST
+static int mesN;static float mesM;
+#endif
+static Sauv svE;static Thread svT;static LightEvent svDit,svFait;static LightLock svL;static volatile bool svFin,svAtt,svRes,svNeuf;
+static bool ecritSauv(const Sauv*q){
+#ifdef LENT
+	svcSleepThread(900000000LL);
+#endif
+	FILE*f=fopen(TMP,"wb");bool ok=f&&fwrite(q,sizeof*q,1,f)==1;if(f)ok=!fclose(f)&&ok;if(ok){remove(SAUV);ok=!rename(TMP,SAUV);}return ok;}
+static void filSauv(void*a){(void)a;for(;;){LightEvent_Wait(&svDit);for(;;){LightLock_Lock(&svL);bool b=svAtt;Sauv q=svE;svAtt=false;if(!b)LightEvent_Signal(&svFait);LightLock_Unlock(&svL);if(!b)break;bool ok=ecritSauv(&q);svRes=ok;svNeuf=true;}if(svFin)return;}}
+static void sauvInit(void){mkdir("sdmc:/3ds",0777);mkdir(DOS,0777);LightLock_Init(&svL);LightEvent_Init(&svDit,RESET_ONESHOT);LightEvent_Init(&svFait,RESET_STICKY);LightEvent_Signal(&svFait);s32 p=0x30;svcGetThreadPriority(&p,CUR_THREAD_HANDLE);
+#ifndef SYNC
+	svT=threadCreate(filSauv,NULL,16*1024,p+1,-2,false);
+#endif
+	if(!svT)J("PAS DE FIL pour la sauvegarde");}
+static void sauvAttend(void){if(svT)LightEvent_Wait(&svFait);}      // avant de relire la partie, ou de quitter
+static void sauvMaj(void){if(svNeuf){svNeuf=false;svOK=svRes;toast=svRes?2.6f:-2.6f;J("sauvegarde %d etape %d",svRes,sv.etape);}}
+static void sauvFerme(void){if(!svT)return;sauvAttend();svFin=true;LightEvent_Signal(&svDit);threadJoin(svT,U64_MAX);threadFree(svT);svT=NULL;}
+static void litSauv(void){sauvAttend();sauvMaj();svOK=false;for(int k=0;k<2&&!svOK;k++){FILE*f=fopen(k?TMP:SAUV,"rb");if(!f)continue;memset(&sv,0,sizeof sv);int n=fread(&sv,1,sizeof sv,f);fclose(f);svOK=n==(int)sizeof sv&&!memcmp(sv.m,"ALS1",4)&&sv.ver==n;}sv.nom[27]=0;}
+static void sauve(bool fini){memset(&sv,0,sizeof sv);memcpy(sv.m,"ALS1",4);sv.ver=sizeof sv;sv.scene=scene;sv.etape=etape;sv.vus=vus;sv.sonne=sonne;sv.huile[0]=huile[0];sv.huile[1]=huile[1];sv.prises=prises;sv.fini=fini;sv.t=tJeu;sv.seuil=micSeuil;sv.x=ac[H].x;sv.z=ac[H].z;strcpy(sv.nom,nomC);
+#ifdef AUTOTEST
+	mesN=60;mesM=0;
+#endif
+	if(!svT){svRes=ecritSauv(&sv);svNeuf=true;return;}
+	LightLock_Lock(&svL);svE=sv;svAtt=true;LightEvent_Clear(&svFait);LightLock_Unlock(&svL);LightEvent_Signal(&svDit);}
 static void va(int e){etat=e;tEtat=0;}
 static void met(int i,float x,float z,float a){Acteur*q=&ac[i];memset(q,0,sizeof*q);q->la=true;q->x=x;q->z=z;q->a=a;q->cible=-1;q->clin=2+i*.7f;}
 
@@ -368,7 +392,7 @@ static void installe(int e){etape=e;memset(ac,0,sizeof ac);snprintf(plan,16,"aut
 	if(scene==MAISON){nAss=5;static const float P[4][3]={{-2.6f,13.7f,PI},{-2.1f,14.4f,PI},{1.75f,12.6f,PI},{0,16.6f,PI}};static const int Q[4]={NIKO,BLUE,ELIOR,CINQ};for(int i=0;i<4;i++)met(Q[i],P[i][0],P[i][1],P[i][2]);met(ANGEL,0,11.9f,PI);met(VIDE,0,1.25f,PI);if(e==E_COULOIR)trajet(R0,7,1,false);derriere();return;}
 	if(scene==ENTREE){met(ANGEL,.3f,2.2f,PI);dlg("entree",finEntree);return;}
 	if(scene==CHAPELLE){lampeN=suit=true;rep_.x=-1.5f;rep_.z=1.2f;met(NIKO,-1.5f,1.2f,PI/2);met(BLUE,-.9f,.8f,0);placeV();if(e==C_NEF&&!(vus&65536)){vus|=65536;W.on=false;met(VIDE,0,3.2f,0);dlg("nef",finNef);return;}derriere();return;}
-	if(e==V_FUITE){campe();lampeN=suit=true;sonne|=3;rep_.x=12;rep_.z=47.4f;met(NIKO,12,47.4f,PI);met(BLUE,11.2f,46.9f,PI);placeV();if(!(vus&131072)){vus|=131072;huile[0]=huile[1]=2;W.on=false;dlg("fuite",finFuite);return;}derriere();return;}
+	if(e==V_FUITE){micDebut();Ch.mic=3;campe();lampeN=suit=true;sonne|=3;rep_.x=12;rep_.z=47.4f;met(NIKO,12,47.4f,PI);met(BLUE,11.2f,46.9f,PI);placeV();if(!(vus&131072)){vus|=131072;huile[0]=huile[1]=2;W.on=false;dlg("fuite",finFuite);return;}derriere();return;}
 	campe();met(NIKO,.35f,1.6f,0);met(BLUE,-.45f,1.7f,0);if(e==F_DEP){dlg("foret",finForet);return;}
 	suit=lampeN=true;if(e==F_PORTE)porte=5;met(VIDE,-2,38,0);if(ouverte){met(VIDE,0,14,0);trajet(R2,6,1,true);}else trajet(R1,8,5,false);}
 static void reprend(void){vus=sv.vus;sonne=sv.sonne;huile[0]=sv.huile[0];huile[1]=sv.huile[1];prises=sv.prises;tJeu=sv.t;micSeuil=sv.seuil;strcpy(nomC,sv.nom);bool dep=sv.etape==F_DEP;if(sv.fini){installe(C_NEF);return;}      // partie finie avec la 0.1 : on entre dans la chapelle
@@ -671,10 +695,14 @@ int main(void){
 	{char p[256];police=C2D_FontLoad(majChemin("pixel.bcfnt",p,sizeof p));titreF=C2D_FontLoad(majChemin("cinzel.bcfnt",p,sizeof p));}tbuf=C2D_TextBufNew(4096);for(int i=0;i<2;i++)dyn[i]=linearAlloc(DYNMAX*sizeof(Som));
 	for(int i=0;i<NA;i++)co[i]=corps(i);mCles=M("cles");mMontre=M("montre");mTorchon=M("torchon");mBatt=M("battant");mBal=M("balancier");mCiel=M("ciel");mDedans=M("dedans");mDrap=M("drap");mLis=M("lisiere");mCuisine=M("cuisine");mAss=M("assiette");mPile=M("pile");mVerre=M("verre");mCouv=M("couvert");mBout=M("bouteille");mLampe=M("lampe");mRepas=M("repas");mTarte=M("tarte");
 	mFo=M("fo0");mBarr=M("barriere");mChap=M("chapelle");mPort=M("portique");mCloche=M("gcloche");mMart=M("marteau");mPorteS=M("porte_seule");mVeil=M("veilleuse");mFlam=M("flamme");mNef=M("nef");mVit=M("vitraux");mClo=M("clochet");
-	lieux();noeuds();sonInit();J("charge, son %d, lineaire libre %lu Ko",sonOK,(unsigned long)linearSpaceFree()/1024);litSauv();menu();
+	lieux();noeuds();sonInit();J("charge, son %d, lineaire libre %lu Ko",sonOK,(unsigned long)linearSpaceFree()/1024);sauvInit();litSauv();menu();
 	u64 av=svcGetSystemTick();float micS=0;int micN=0;
 	while(aptMainLoop()){
-		u64 n=svcGetSystemTick();float dt=(n-av)/(float)SYSCLOCK_ARM11;av=n;ips=lerp(ips,1/fmaxf(dt,.001f),.08f);dt=clampf(dt,.001f,.05f);entrees();if(hidKeysDown()&KEY_SELECT&&etat==JEU)perf=!perf;
+		u64 n=svcGetSystemTick();float dt=(n-av)/(float)SYSCLOCK_ARM11;av=n;sauvMaj();
+#ifdef AUTOTEST
+		if(mesN>0){mesM=fmaxf(mesM,dt);if(!--mesN)J("sauvegarde : image la plus longue %.0f ms",mesM*1000);}
+#endif
+		ips=lerp(ips,1/fmaxf(dt,.001f),.08f);dt=clampf(dt,.001f,.05f);entrees();if(hidKeysDown()&KEY_SELECT&&etat==JEU)perf=!perf;
 #ifdef AUTOTEST
 		dt=1/30.f;robot();{static int im;if(++im%90==0)J("im %d etat %d etape %d h %.1f %.1f vide %.1f %.1f d %.1f tri %d ips %.0f",im,etat,etape,ac[H].x,ac[H].z,ac[VIDE].x,ac[VIDE].z,dVide(),nTri,ips);}
 #endif
@@ -719,4 +747,4 @@ int main(void){
 		nTri=0;C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
 		for(int o=0;o<(sl>0?2:1);o++){C3D_RenderTarget*c=o?tD:tG;C3D_RenderTargetClear(c,C3D_CLEAR_ALL,scene==MAISON?0x0E1724FF:0x0E141CFF,0);C3D_FrameDrawOn(c);if(etat!=NOIR&&etat!=FIN&&etat!=TITRE&&etat!=NOMME&&!noir&&!(etat==PRIS&&tEtat>1.3f))scene3D(o?iod:-iod);C2D_Prepare();C2D_SceneTarget(c);haut2D();C2D_Flush();}
 		C2D_Prepare();C3D_AlphaBlend(GPU_BLEND_ADD,GPU_BLEND_ADD,GPU_SRC_ALPHA,GPU_ONE_MINUS_SRC_ALPHA,GPU_SRC_ALPHA,GPU_ONE_MINUS_SRC_ALPHA);bas2D();C3D_FrameEnd(0);}
-	micFin();if(sonOK)ndspExit();irrstExit();C2D_Fini();C3D_Fini();romfsExit();gfxExit();return 0;}
+	sauvFerme();micFin();if(sonOK)ndspExit();irrstExit();C2D_Fini();C3D_Fini();romfsExit();gfxExit();return 0;}
