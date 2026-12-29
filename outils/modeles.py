@@ -371,6 +371,112 @@ for v in(0,1):
     q=M(); cone(8,.20,0,.05,"metal",(.62,.62,.60) if v else (.34,.34,.33),m=q); boite(-.02,.05,-.02,.02,1.7,.02,"metal",(.62,.62,.60) if v else (.34,.34,.33),q); boite(-.02,1.66,-.02,.34,1.70,.02,"metal",(.62,.62,.60) if v else (.34,.34,.33),q); cone(10,.17,1.42,1.62,"metal",(.86,.86,.82) if v else (.46,.46,.44),.36,0,r1=.06,m=q); met(S,q,-1.2,0,4.6,-.4,.008)      # la lampe d'examen
     MOD["exam_p" if v else "exam"]=cuit(S,jour if v else sale,[])
 q=loft([(0,.36,.40,0,.10),(.30,.35,.42,0,.10),(.50,.33,.40,0,.08),(.60,.28,.26,0,-.02),(.95,.27,.21,0,-.08),(1.14,.20,.17,0,-.08),(1.20,.13,.13,0,-.04),(1.36,.13,.14,0,-.02),(1.47,.07,.08,0,-.03)],.5,"tissu",(.60,.60,.56)); MOD["assis_drap"]=q.contour(.012)      # quelqu'un, assis, sous un drap
+# ---------------------------------------------------------------- le grand hôtel : la réception, le troisième étage, une chambre et la cabine d'ascenseur
+def chic(p,n):                                                                 # tout est propre : un seul dégradé, plus sombre vers le plafond
+    g=.80+.10*n[1]+.05*n[0]+.04*n[2]-.05*max(0,p[1]-1.6); return (g*1.02,g*.99,g*.96)
+HB,HP,HT,HO,HN=(.40,.23,.15),(.30,.42,.38),(.56,.12,.15),(.82,.64,.32),(.28,.16,.11)      # boiserie, papier, tapis, laiton, bois sombre
+SEG=(0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x07,0x7f,0x6f)
+def numero(n,q=None,c=(.10,.08,.06)):                                           # un numéro en relief, lisible de près
+    q=q or M(); P=((0,.045,1),(.022,.022,0),(.022,-.022,0),(0,-.045,1),(-.022,-.022,0),(-.022,.022,0),(0,0,1))
+    for i,ch in enumerate(str(n)):
+        for k,(x,y,h) in enumerate(P):
+            if SEG[int(ch)]>>k&1: x+=(i-(len(str(n))-1)/2)*.068; boite(x-(.022 if h else .005),y-(.005 if h else .022),0,x+(.022 if h else .005),y+(.005 if h else .022),.008,"blanc",c,q)
+    return q
+def tapis_(S,x0,x1_,z0,z1_,c=HT,y=.012):
+    n=max(1,round((z1_-z0)/1.)); d=(z1_-z0)/n; m=M()
+    for i in range(n):
+        for a,b in((x0,(x0+x1_)/2),((x0+x1_)/2,x1_)): m.quad((a,y,z0+d*(i+1)),(b,y,z0+d*(i+1)),(b,y,z0+d*i),(a,y,z0+d*i),"tapis",c)
+    for x in(x0,x1_-.05): m.quad((x,y+.004,z1_),(x+.05,y+.004,z1_),(x+.05,y+.004,z0),(x,y+.004,z0),"blanc",HO)
+    S.append((m,1,0))
+def fleurs(h=.0,g=5):                                                          # un vase, des fleurs fraîches
+    q=loft([(h,.05,.05,0,0),(h+.10,.085,.085,0,0),(h+.22,.045,.045,0,0),(h+.26,.055,.055,0,0)],.5,"blanc",(.80,.84,.88))
+    for i in range(g): a=i*2.4; x,z=.09*math.sin(a),.09*math.cos(a); pointe(q,(0,h+.24,0),(x*1.4,.24+.03*(i%3),z*1.4),.012,(.22,.40,.24),"blanc"); boite(x*1.4-.045,h+.44+.03*(i%3),z*1.4-.045,x*1.4+.045,h+.53+.03*(i%3),z*1.4+.045,"blanc",((.94,.92,.88),(.80,.20,.26))[i%2],q)
+    return q
+def applique():                                                                # éteinte
+    q=boite(-.04,1.72,0,.04,1.95,.05,"metal",HO); cone(6,.05,1.90,2.08,"tissu",(.80,.74,.60),0,.11,r1=.09,m=q); boite(-.012,1.86,.03,.012,1.90,.12,"metal",HO,q); return q
+def fen_h(S,x,z,s_,y1=2.4,l=.55):                                              # la nuit, et de longs rideaux
+    a=[(x-s_*.02,.8,z-l),(x-s_*.02,.8,z+l),(x-s_*.02,y1,z+l),(x-s_*.02,y1,z-l)]; a=a if s_>0 else [a[1],a[0],a[3],a[2]]; q=M(); q.quad(*a,"vitre",(.34,.44,.66)); S.append((q,0,0)); q=M()
+    for z0,z1_,y0,y2 in((-l-.06,-l,.74,y1+.06),(l,l+.06,.74,y1+.06),(-l,l,.74,.80),(-l,l,y1,y1+.06),(-.02,.02,.8,y1),(-l,l,1.58,1.62)): boite(min(x-s_*.06,x),y0,z+z0,max(x-s_*.06,x),y2,z+z1_,"bois",(.86,.82,.74),q)
+    for s in(-1,1):
+        for k in range(3): z0=z+s*(l+.02+k*.12); boite(min(x-s_*(.10+.03*(k%2)),x-s_*.02),.02,z0-.06,max(x-s_*(.10+.03*(k%2)),x-s_*.02),y1+.16,z0+.06,"tissu",coul((.46,.12,.16),1-.16*(k%2)),q)
+    boite(min(x-s_*.12,x),y1+.14,z-l-.36,max(x-s_*.12,x),y1+.20,z+l+.36,"metal",HO,q); met(S,q,cont=.008)
+# --- la réception : x de -6 à 6, z de 0 à 13
+S=lot(); X,Z_,H_=6,13,4.
+mur(S,-X,0,2*X,(0,1),H_,("boiserie",HB),("papier",HP)); mur(S,X,Z_,2*X,(0,-1),H_,("boiserie",HB),("papier",HP),[(7,9,0,2.5),(1.5,3.5,0,3)]); mur(S,-X,Z_,Z_,(1,0),H_,("boiserie",HB),("papier",HP)); mur(S,X,0,Z_,(-1,0),H_,("boiserie",HB),("papier",HP))
+sol_(S,-X,0,2*X,Z_,"carrelage",(.72,.70,.66)); plaf(S,-X,0,2*X,Z_,H_,"neige",(.44,.42,.38),2)
+tapis_(S,-.8,.8,.4,9.6); tapis_(S,2.6,5.2,3.2,7.2,(.20,.30,.44))
+met(S,porte_(1.9,2.7,(.30,.17,.12)),0,0,.01,0,.012)
+q=M(); boite(-4.3,0,5,-3.6,1.04,9,"boiserie",HB,q,1); boite(-4.4,1.04,4.9,-3.5,1.10,9.1,"bois",coul(HN,1.3),q,1); boite(-3.62,.06,5,-3.58,.10,9,"metal",HO,q)      # le comptoir
+boite(-4.1,1.10,8.05,-3.6,1.15,8.65,"blanc",(.92,.88,.78),q); boite(-3.86,1.15,8.05,-3.84,1.156,8.65,"blanc",(.3,.2,.2),q); cone(8,.08,1.10,1.12,"metal",HO,-3.8,5.6,r1=.08,m=q); cone(8,.065,1.12,1.18,"metal",HO,-3.8,5.6,r1=.02,m=q); met(S,q,cont=.012); met(S,fleurs(1.10),-3.95,0,7.4,0,.008)
+q=M(); boite(-5.98,1.2,5.4,-5.86,2.7,8.6,"bois",HN,q)                          # le tableau des clés : tous les crochets sont vides, sauf cinq
+for j in range(3):
+    for i in range(8): z=5.62+i*.39; boite(-5.86,1.30+j*.46,z-.15,-5.845,1.68+j*.46,z+.15,"blanc",(.12,.07,.05),q); boite(-5.86,1.62+j*.46,z-.012,-5.80,1.64+j*.46,z+.012,"metal",HO,q)
+for i in range(5):
+    z=5.62+(i+1)*.39; c=HO if i<4 else (.46,.24,.13); boite(-5.81,1.94,z-.012,-5.80,2.08,z+.012,"metal",c,q); boite(-5.81,1.94,z-.012,-5.80,1.97,z+.035,"metal",c,q); boite(-5.812,1.80,z-.05,-5.80,1.93,z+.05,"blanc",(.92,.88,.78) if i<4 else (.52,.40,.30),q); [boite(-5.80,1.84+.035*k,z-.03,-5.796,1.852+.035*k,z+.03-.012*k,"blanc",(.16,.12,.10),q) for k in range(2)]
+met(S,q,cont=.008)
+for x,z,a in((3.1,4.0,.9),(4.7,6.4,-2.3),(3.0,6.3,2.2)):                        # les fauteuils : personne ne s'y est assis
+    q=boite(-.40,.10,-.36,.40,.44,.40,"tissu",(.34,.10,.14)); boite(-.40,.44,-.42,.40,1.02,-.24,"tissu",(.38,.12,.16),q); [boite(min(s*.32,s*.46),.10,-.36,max(s*.32,s*.46),.66,.40,"tissu",(.30,.09,.12),q) for s in(-1,1)]; met(S,q,x,0,z,a,.012)
+q=M(); cone(10,.42,.46,.50,"bois",coul(HN,1.3),r1=.42,m=q); boite(-.04,0,-.04,.04,.46,.04,"bois",HN,q); met(S,q,3.9,0,5.2,0,.010); met(S,fleurs(.50),3.9,0,5.2,0,.008)
+q=boite(-.30,0,-.30,.30,.78,.30,"boiserie",HB); boite(-.24,.78,-.24,.24,.92,.24,"bois",coul(HN,1.4),q); cone(10,.19,.92,.935,"blanc",(.08,.07,.08),r1=.19,m=q); cone(9,.05,1.0,1.42,"metal",HO,-.10,-.16,r1=.30,m=q,base=False); cone(9,.29,1.41,1.12,"blanc",(.16,.10,.05),-.10,-.16,r1=.05,m=q,base=False); boite(.14,.94,-.02,.18,1.02,.18,"metal",HO,q); met(S,q,5.45,0,8.8,-1.2,.010)      # le gramophone
+for x in(-2.0,2.0):
+    for z in(3.5,9.5): q=loft([(0,.30,.30,0,0),(.22,.30,.30,0,0),(.24,.21,.21,0,0),(3.5,.19,.19,0,0),(3.52,.29,.29,0,0),(3.75,.32,.32,0,0)],.5,"neige",(.78,.74,.68)); met(S,q,x,0,z,0,.012)
+    for z in(1.2,11.8): q=boite(-.22,0,-.22,.22,.80,.22,"boiserie",HB); q.add(fleurs(.80,7)); met(S,q,x*2.6 if x<0 or z<5 else 1.6,0,z,0,.010)
+for z in(2.0,8.0): fen_h(S,6,z+(3 if z>5 else 0),1,3.0,.7)
+fen_h(S,-6,2.4,-1,3.0,.7)
+q=M(); boite(-.015,3.0,-.015,.015,4.,.015,"metal",HO,q); cone(10,.62,2.94,3.02,"metal",HO,r1=.62,m=q)
+for i in range(10): a=i*.628; cone(5,.03,3.02,3.16,"blanc",(.92,.90,.84),.58*math.sin(a),.58*math.cos(a),r1=.03,m=q); boite(.44*math.sin(a)-.02,2.72,.44*math.cos(a)-.02,.44*math.sin(a)+.02,2.92,.44*math.cos(a)+.02,"vitre",(.90,.94,1.),q)
+met(S,q,0,0,6.4,0,.008)
+q=M()                                                                          # l'escalier, qui monte dans le noir
+for i in range(10): y=(i+1)*.24; z=13+i*.28; q.quad((2.5,y-.24,z),(2.5,y,z),(4.5,y,z),(4.5,y-.24,z),"bois",coul(HN,1.1)); q.quad((2.5,y,z+.28),(4.5,y,z+.28),(4.5,y,z),(2.5,y,z),"tapis",HT)
+q.t=[t if (t[3][2]<-.5 or t[3][1]>.5) else [t[0],t[2],t[1],-t[3],t[4]] for t in q.t]
+S.append((q,1,0)); mur(S,2.5,15.8,2.8,(1,0),5,("boiserie",HB),("papier",coul(HP,.7))); mur(S,4.5,13,2.8,(-1,0),5,("boiserie",HB),("papier",coul(HP,.7))); q=M(); q.quad((4.5,0,15.8),(2.5,0,15.8),(2.5,5,15.8),(4.5,5,15.8),"blanc",(.01,.01,.02)); S.append((q,0,0))
+q=M()
+for a,b,h in((-3,-1,2.5),(2.5,4.5,3.)): boite(a-.14,0,12.90,a,h+.14,13.02,"metal" if h<3 else "bois",HO if h<3 else HN,q); boite(b,0,12.90,b+.14,h+.14,13.02,"metal" if h<3 else "bois",HO if h<3 else HN,q); boite(a,h,12.90,b,h+.14,13.02,"metal" if h<3 else "bois",HO if h<3 else HN,q)
+boite(-.80,1.05,12.94,-.62,1.35,13.0,"metal",HO,q); met(S,q,cont=.010); met(S,applique(),-3.6,0,12.99,math.pi,.008); met(S,applique(),.4,0,12.99,math.pi,.008)
+MOD["recep"]=cuit(S,chic,[((0,2.9,6.4),(.10,.08,.05),7)])
+# --- le troisième étage : un couloir droit, x de -1,5 à 1,5, z de 0 à 33 ; quatre chambres de chaque côté
+CH=[5,12.5,20,27.5]; PD=[(3,4),(10.5,11.5),(18,19),(25.5,26.5)]; PG=[(6,7),(13.5,14.5),(21,22),(28.5,29.5)]; ZF=33.
+for b in range(4):                                                             # quatre tronçons, pour ne dessiner que ce qu'on voit
+    z0=b*8.; z1_=ZF if b==3 else z0+8; L_=z1_-z0; S=lot()
+    mur(S,1.5,z0,L_,(-1,0),3,("boiserie",HB),("papier",HP),[(a-z0,c-z0,0,2.0+.5) for a,c in PD]); mur(S,-1.5,z1_,L_,(1,0),3,("boiserie",HB),("papier",HP),[(z1_-c,z1_-a,0,2.5) for a,c in PG])
+    sol_(S,-1.5,z0,3,L_,"parquet",(.50,.32,.22)); plaf(S,-1.5,z0,3,L_,3,"neige",(.36,.35,.32),1.5); tapis_(S,-.85,.85,z0,z1_)
+    for s_,PP_ in((1,PD),(-1,PG)):
+        for i,(a,c) in enumerate(PP_):
+            if not z0<=a<z1_: continue
+            zm=(a+c)/2; q=M()
+            for u0,u1,y0,y1 in((-.62,-.5,0,2.6),(.5,.62,0,2.6),(-.5,.5,2.5,2.62)): boite(u0,y0,-.03,u1,y1,.05,"bois",HN,q)
+            boite(.70,1.42,0,1.04,1.60,.02,"metal",HO,q); q.add(numero(301+2*i+(0 if s_>0 else 1)),mat(.87,1.51,.02)); boite(.74,.98,0,1.0,1.34,.012,"blanc",(.93,.90,.80),q); [boite(.78,1.08+.05*k,.012,.96-.04*(k%2),1.09+.05*k,.015,"blanc",(.25,.20,.18),q) for k in range(4)]
+            met(S,q,s_*1.5,0,zm,-math.pi/2 if s_>0 else math.pi/2,.008)
+    for i in range(2): z=z0+1.4+i*4.1; [met(S,applique(),s_*1.49,0,z+(0 if s_>0 else 1.0),-math.pi/2 if s_>0 else math.pi/2,.008) for s_ in(-1,1)]
+    if b<3: q=boite(-.18,0,-.18,.18,.72,.18,"boiserie",HB); q.add(fleurs(.72,5)); met(S,q,1.28,0,z0+8.6-.2,0,.010)
+    if b==0: mur(S,-1.5,0,3,(0,1),3,("boiserie",HB),("papier",HP)); met(S,porte_(1.1,2.2,(.34,.20,.14)),0,0,.01,0,.012)
+    if b==3:
+        mur(S,1.5,ZF,3,(0,-1),3,("boiserie",HB),("papier",HP),[(.5,2.5,0,2.5)]); q=M(); boite(-1.12,0,ZF-.10,-1,2.62,ZF+.02,"metal",HO,q); boite(1,0,ZF-.10,1.12,2.62,ZF+.02,"metal",HO,q); boite(-1,2.5,ZF-.10,1,2.62,ZF+.02,"metal",HO,q); boite(1.18,1.05,ZF-.06,1.34,1.35,ZF,"metal",HO,q); met(S,q,cont=.010)
+    MOD["etage%d"%b]=cuit(S,chic,[])
+# --- une chambre : x de 0 (le couloir) à 4,5, z de -2,5 à 2,5 ; la porte en z = -1,5, l'armoire au fond en +z, le miroir en face
+S=lot(); CPA=(.42,.32,.36)
+mur(S,4.5,-2.5,5,(-1,0),3,("boiserie",HB),("papier",CPA)); mur(S,0,-2.5,4.5,(0,1),3,("boiserie",HB),("papier",CPA),[(1.5,3,.5,2.)]); mur(S,4.5,2.5,4.5,(0,-1),3,("boiserie",HB),("papier",CPA)); mur(S,0,2.5,5,(1,0),3,("boiserie",HB),("papier",CPA),[(3.5,4.5,0,2.5)])
+sol_(S,0,-2.5,4.5,5,"parquet",(.50,.32,.22)); plaf(S,0,-2.5,4.5,5,3,"neige",(.36,.35,.33),1.5); tapis_(S,.5,2.2,-.9,1.5,(.24,.28,.40))
+q=M(); [boite(*k,"bois",HN,q) for k in((-.02,0,-2.1,.05,2.6,-2.0),(-.02,0,-1.0,.05,2.6,-.9),(-.02,2.5,-2.,.05,2.62,-1.))]; met(S,q,cont=.008)
+q=boite(0,0,0,1.0,2.45,.05,"bois",(.36,.21,.14)); [boite(.14,y0,.05,.86,y1,.07,"boiserie",(.42,.25,.17),q) for y0,y1 in((.12,1.0),(1.15,2.3))]; boite(.88,1.0,.05,.94,1.14,.12,"metal",HO,q); met(S,q,.05,0,-2.06,.06,.010)      # la porte, restée ouverte
+q=boite(4.30,.0,-.90,4.45,1.25,.70,"bois",HN); boite(2.45,.16,-.85,4.30,.36,.65,"bois",coul(HN,1.2),q); boite(2.42,.36,-.86,4.32,.58,.66,"tissu",(.92,.90,.86),q); boite(2.40,.30,-.89,3.75,.61,.69,"tissu",(.42,.14,.18),q); [boite(3.88,.58,z,4.28,.70,z+.62,"tissu",(.97,.96,.93),q) for z in(-.78,-.06)]; [boite(x,0,z,x+.08,.16,z+.08,"bois",HN,q) for x in(2.5,4.2) for z in(-.84,.56)]; met(S,q,cont=.012)
+q=boite(4.02,0,.86,4.44,.58,1.26,"boiserie",HB); cone(6,.07,.58,.62,"metal",HO,4.23,1.06,r1=.02,m=q); boite(4.22,.6,1.05,4.24,.82,1.07,"metal",HO,q); cone(8,.13,.80,.98,"tissu",(.84,.76,.60),4.23,1.06,r1=.08,m=q); met(S,q,cont=.010)
+fen_h(S,4.5,-1.7,1,2.3,.42)
+q=M()                                                                          # le cadre du grand miroir
+for u0,u1,y0,y1 in((1.40,1.52,.40,2.10),(2.98,3.10,.40,2.10),(1.52,2.98,.40,.52),(1.52,2.98,1.98,2.10)): boite(u0,y0,-2.50,u1,y1,-2.43,"metal",HO,q)
+met(S,q,cont=.008); MOD["chambre"]=cuit(S,chic,[])
+q=M(); [boite(*k,"boiserie",HB,q,1) for k in((-.72,0,-.02,-.66,2.1,.64),(.66,0,-.02,.72,2.1,.64),(-.66,0,.58,.66,2.1,.64),(-.66,0,-.02,.66,.10,.62))]; boite(-.78,2.1,-.08,.78,2.22,.66,"bois",coul(HN,1.2),q); MOD["armoire"]=q.contour(.012)
+q=boite(0,.10,-.04,.655,2.1,0,"bois",(.38,.22,.15)); [boite(.08,y0,-.055,.575,y1,-.04,"boiserie",(.44,.26,.18),q) for y0,y1 in((.20,.98),(1.10,2.0))]; boite(.57,1.0,-.10,.61,1.10,-.04,"metal",HO,q); MOD["arporte"]=q.contour(.010)
+q=boite(-.655,.10,-.04,0,2.1,0,"bois",(.38,.22,.15)); [boite(-.575,y0,-.055,-.08,y1,-.04,"boiserie",(.44,.26,.18),q) for y0,y1 in((.20,.98),(1.10,2.0))]; boite(-.61,1.0,-.10,-.57,1.10,-.04,"metal",HO,q); MOD["arported"]=q.contour(.010)
+q=boite(-.42,.72,-.28,.42,.76,.28,"metal",(.80,.80,.82)); [boite(x,0,z,x+.03,.72,z+.03,"metal",(.62,.62,.64),q) for x in(-.40,.37) for z in(-.26,.23)]; boite(-.42,.26,-.28,.42,.28,.28,"metal",(.70,.70,.72),q)      # le petit déjeuner : cinq tasses
+for i in range(5): x,z=-.30+.15*i,.12 if i%2 else -.02; cone(8,.055,.76,.77,"blanc",(.95,.94,.90),x,z,r1=.055,m=q); cone(8,.026,.77,.83,"blanc",(.95,.94,.90),x,z,r1=.038,m=q); cone(8,.034,.822,.824,"blanc",(.16,.09,.05),x,z,r1=.0,m=q)
+loft([(.76,.05,.05,.28,-.18),(.86,.065,.065,.28,-.18),(.98,.03,.03,.28,-.18)],.5,"metal",(.84,.84,.86),m=q); MOD["chariot"]=q.contour(.007)
+q=boite(-.012,-.10,-.006,.012,.06,.006,"metal",HO); boite(-.012,-.10,-.006,.045,-.075,.006,"metal",HO,q); boite(-.012,-.055,-.006,.035,-.035,.006,"metal",HO,q); cone(8,.035,-.007,.007,"metal",HO,r1=.035,m=(c_:=M())); q.add(c_,mat(0,.085,0,0,1,math.pi/2)); boite(-.05,-.26,-.01,.05,-.13,.01,"blanc",(.70,.12,.14),q); MOD["cleasc"]=q.contour(.005)
+S=lot(); a=1.; mur(S,-a,1.7,1.7,(1,0),2.5,("boiserie",HB),("glace",(.60,.58,.54))); mur(S,a,0,1.7,(-1,0),2.5,("boiserie",HB),("glace",(.60,.58,.54))); mur(S,a,1.7,2,(0,-1),2.5,("boiserie",HB),("glace",(.60,.58,.54))); sol_(S,-a,0,2,1.7,"tapis",HT); plaf(S,-a,0,2,1.7,2.5,"boiserie",(.40,.30,.22))
+q=boite(-.17,.95,0,.17,1.80,.03,"metal",HO)
+for i in range(5): y=1.05+.15*i; cone(8,.045,0,.02,"blanc",(.90,.86,.74),r1=.045,m=(c_:=M())); q.add(c_,mat(-.06,y,.03,0,1,math.pi/2)); q.add(numero(i),mat(.07,y,.03,0,.8))
+met(S,q,-.99,0,.55,math.pi/2,.006); q=M(); q.quad((-.5,2.49,1.3),(.5,2.49,1.3),(.5,2.49,.4),(-.5,2.49,.4),"blanc",(1,.92,.74)); q.t=[[t[0],t[2],t[1],-t[3],t[4]] if t[3][1]>0 else t for t in q.t]; S.append((q,0,0)); MOD["cabine"]=cuit(S,chic,[((0,2.4,.85),(.42,.34,.22),3)])
+q=boite(0,0,-.03,1.0,2.5,.0,"metal",(.62,.50,.30)); [boite(.08+.30*k,.10,-.045,.12+.30*k,2.4,-.03,"metal",HO,q) for k in range(4)]; boite(0,1.2,-.045,1.0,1.26,-.03,"metal",HO,q); MOD["asporte"]=q.contour(.008)
 # ---------------------------------------------------------------- écriture
 def ecrit(fichier,noms):
     buf=bytearray(); tab=[]; n=0
@@ -394,7 +500,7 @@ def ecrit(fichier,noms):
         f.write(buf)
     print(fichier,n//3,"triangles")
 for k in("k_x",)+tuple(k for k in list(MOD) if k[:2]=="a_")+("dehors","cles_","montre_"): MOD.pop(k,None)
-LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","chaise","lampe","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],"m_sana.bin":["hall","hall_p","dort","dort_p","lit","lit_p","corps","corps_p","mtete"],"m_sous.bin":["sous","sous_p","exam","exam_p","assis_drap"],
+LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],"m_sana.bin":["hall","hall_p","dort","dort_p","lit","lit_p","corps","corps_p","mtete"],"m_sous.bin":["sous","sous_p","exam","exam_p","assis_drap"],"m_hotel.bin":["recep","etage0","etage1","etage2","etage3","chambre","armoire","arporte","arported","chariot","cleasc","cabine","asporte"],
 "m_foret.bin":["fo%d"%i for i in range(len(NB))]+["barriere","chapelle","portique","gcloche","marteau","porte_seule"]}
 ecrit("m_personnages.bin",[k for k in MOD if not any(k in v for v in LIEUX.values())])
 for f_,v in LIEUX.items(): ecrit(f_,v)

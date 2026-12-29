@@ -1130,3 +1130,253 @@ Cinq|Éteignez la lampe.
 ~|1.6
 @|noir 1
 ~|1.0
+
+[recep]
+@|la angel .75 1.5
+@|la niko -.8 1.5
+@|la blue -1.5 1.1
+@|la cinq 1.5 1.0
+@|regarde niko blue
+@|lampe elior
+@|vue 1.5 1.75 7.4 -0.2 1.2 1.6
+~|2.4
+*|Derrière la porte du sanatorium, il y a un hall d'hôtel. Quelqu'un a mis un disque.
+@|cam angel
+Angel|Les fleurs sont fraîches.
+@|cam elior
+~|0.8
+Elior|Ça sent le propre. Rien d'autre. Même pas nous.
+@|cam cinq
+Cinq|Ils ont fait le ménage.
+~|0.6
+Cinq|Ils savaient qu'on venait.
+@|cam niko
+@|peur niko 1.2
+Niko|IL Y A QUELQU'UN ?
+@|cam blue
+~|0.6
+*|Blue pose deux doigts sur la gorge de Niko. Moins fort.
+@|cam niko
+@|face niko 1
+Niko|(tout bas) Il y a quelqu'un ?
+@|vue -1.2 1.7 3.6 -4.4 1.35 7.2
+~|1.6
+*|Personne derrière le comptoir. Une sonnette, un registre, et des clés.
+[rangel]
+@|regarde angel elior
+@|cam angel
+Angel|Tu devrais te reposer.
+@|cam elior
+Elior|Tu dis ça depuis la forêt.
+@|cam angel
+Angel|Et tu ne le fais pas depuis la forêt.
+@|cam elior
+Elior|Je me reposerai quand tu dormiras.
+@|cam angel
+~|0.8
+Angel|Alors on est mal partis.
+[rniko]
+@|regarde niko elior
+@|cam niko
+Niko|(trop fort) Cet endroit est trop bien rangé !
+@|cam elior
+*|Elior lui montre ses propres lèvres, et articule.
+Elior|C'est. Rien.
+@|cam niko
+~|0.6
+Niko|Tu mens avec tes sourcils, aussi. Je suis sourd, pas distrait.
+[rblue]
+@|cam blue
+*|Blue a la main à plat sur le mur.
+Blue|Il y a du monde. Ils attendent l'ascenseur, avec leurs valises.
+Elior|Depuis combien de temps ?
+~|0.8
+Blue|Ils ne parlent pas. Ils regardent tous le même étage s'allumer.
+Elior|Lequel ?
+@|cam blue
+Blue|Je ne sais pas. Il n'est pas sur le cadran.
+[rcinq]
+@|regarde cinq elior
+@|cam cinq
+Cinq|C'est la première fois que j'ai une clé.
+~|0.6
+Cinq|Je ne la veux pas.
+[rcles]
+@|vue -3.3 1.75 6.8 -5.9 1.9 6.55
+~|1.0
+*|Vingt-quatre crochets. Cinq clés, toutes de la même chambre : 505.
+*|Sur les étiquettes, il y a cinq prénoms. Elior. Angel. Niko. Blue.
+~|0.6
+*|La dernière est rouillée. « {nom}. » L'encre est encore fraîche.
+@|cam elior
+Elior|L'hôtel n'a que quatre étages.
+[rreg]
+*|Le registre s'arrête il y a longtemps. Tous les clients sont partis la même nuit.
+*|Dans la colonne « Raison du départ », ils ont tous écrit la même chose.
+~|0.5
+*|« Quelqu'un attendait dans notre chambre. »
+[rdisq]
+*|Une valse. Le disque tourne, mais l'aiguille n'est pas posée dessus.
+[rascf]
+*|Les portes sont fermées. Il faut appeler quelqu'un.
+[resc]
+@|cam elior
+Elior|Pas sans savoir où je vais.
+[rsonn]
+@|tourne elior -5 5.6
+@|son sonnette
+~|1.4
+@|valse
+~|0.9
+*|La musique s'arrête.
+@|cam elior
+~|1.6
+@|son ding
+@|tourne elior -2 13
+@|vue -0.6 1.7 6.6 -2.0 1.4 13
+@|asc 1
+@|son armoire
+~|2.6
+*|L'ascenseur est vide.
+@|cam elior
+~|0.8
+Elior|Du camphre.
+@|cam angel
+Angel|Je ne sens rien.
+@|cam elior
+Elior|Moi, si. Il est monté. Il n'y a pas longtemps.
+[rasc]
+@|place elior -2 13.6
+@|tourne elior -3 13.65
+@|vue -1.25 1.6 14.4 -2.8 1.4 13.6
+~|1.0
+*|Quatre étages, et une serrure de cuivre. Un mot est coincé dessous.
+*|« Le liftier est absent. J'ai laissé ma clé au troisième, chez celui qui vous attend. »
+@|tourne elior -1.6 11
+@|vue -1.45 1.62 12.0 -2.05 1.50 13.6
+~|0.8
+Elior|Qui nous attend ?
+@|cam cinq
+@|regarde cinq elior
+Cinq|Quelqu'un qui a le temps.
+[rmonte]
+@|la angel 2.4 10.9
+@|regarde angel elior
+@|regarde elior angel
+@|cam angel
+Angel|Je viens avec toi.
+@|cam elior
+Elior|À deux, on fait deux fois plus de bruit. Reste avec eux. Ils ont besoin de tes yeux et de tes oreilles.
+@|cam angel
+Angel|Et toi ?
+@|cam elior
+@|face elior 0
+Elior|Moi, je le sens venir.
+@|cam angel
+~|0.9
+*|Angel rattache le bracelet de sa montre. Il n'était pas défait.
+Angel|Dix minutes.
+@|cam elior
+Elior|Cinq.
+[etage]
+@|vue 0.55 1.75 2.6 -0.15 1.35 0.7
+~|1.2
+*|Troisième étage. En bas, le disque s'est remis à tourner.
+@|vue 0 1.6 2.0 0 1.35 14
+@|la vide 0 24
+@|tourne vide 0 1
+~|2.6
+@|va vide -0.0 31
+~|2.6
+@|cam elior
+Elior|(tout bas) Il voit, maintenant. Donc pas de lampe.
+*|Les portes sont ouvertes. À côté de chacune, une carte pour commander le petit déjeuner.
+[carte0]
+*|« Chambre {ch}. Petit déjeuner pour cinq personnes. »
+~|0.4
+*|« Heure : quand ils arriveront. »
+[carte1]
+*|« Chambre {ch}. Café noir, deux croissants. 7 h. Merci de ne pas frapper. »
+[carte2]
+*|« Chambre {ch}. Thé au citron. 8 h 30. Le monsieur du couloir n'a pas répondu à notre bonjour. »
+[carte3]
+*|« Chambre {ch}. Un chocolat pour la petite. Elle ne veut plus dormir près de l'armoire. »
+[carte4]
+*|« Chambre {ch}. Rien, merci. Nous partons ce soir. »
+[carte5]
+*|« Chambre {ch}. Café au lait. 6 h. Mon mari entend marcher, et ça s'arrête toujours devant chez nous. »
+[carte6]
+*|« Chambre {ch}. Deux œufs. 7 h 30. Prière de couvrir le miroir. »
+[carte7]
+*|« Chambre {ch}. Confiture de fraises. 8 h. » En dessous, une autre écriture : « Trop tard. »
+[tesc]
+@|cam elior
+Elior|Pas sans la clé.
+[tliftf]
+*|La serrure de cuivre attend la clé du liftier.
+[tcle]
+@|lampe personne
+~|0.4
+*|Cinq tasses sont servies. Le café est encore chaud.
+*|Sous la dernière, il y a la clé du liftier.
+@|cam elior
+@|odeur 1
+@|son pas
+~|0.9
+Elior|(tout bas) Du camphre.
+@|peur elior 2
+*|Il est dans le couloir.
+[ruse]
+@|ruse
+~|2.6
+*|Il est toujours là, contre l'armoire vide.
+*|Il n'est jamais sorti. Il a appris à faire semblant.
+~|0.8
+[tlift]
+@|lampe personne
+@|asc 1
+@|son ding
+@|cache vide
+~|1.8
+@|place elior 0 34.0
+@|tourne elior 0 20
+@|lampe elior
+@|son armoire
+@|etage 3
+@|vue 0.72 1.72 34.62 -0.05 1.42 31.5
+@|la vide 0 25
+@|tourne vide 0 33
+~|1.6
+*|Au bout du couloir, deux yeux se tournent vers la lumière. L'un après l'autre.
+@|va vide 0 31.6
+@|asc 0
+~|3.4
+@|cache vide
+@|son choc
+@|vue 0.72 1.6 33.45 -0.25 1.45 34.2
+~|1.0
+Elior|Rez-de-chaussée.
+@|son bip
+~|0.8
+@|son ascenseur
+~|2.4
+@|etage 4
+@|place elior -0.1 34.4
+@|vue 0.42 1.66 33.30 -0.12 1.52 34.4
+@|peur elior 9
+~|1.2
+Elior|Non. En bas.
+~|1.6
+@|etage 5
+@|son ding
+~|1.4
+*|Il n'y a pas de bouton cinq.
+~|0.8
+*|Les portes ne s'ouvrent pas.
+Elior|(tout bas) Du camphre.
+~|0.9
+@|son ampoule
+@|lampe personne
+*|Ça ne vient pas de derrière la porte.
+@|noir 1
+~|1.4

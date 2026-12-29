@@ -2,6 +2,17 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.5
+
+La **zone 3 commence : le grand hôtel fermé**. Une partie terminée avec la 0.4 reprend directement là.
+
+- On joue Elior. Il saute d'un endroit à l'autre, même à travers un mur : maintiens Y pour viser, lâche pour partir.
+- L'Incomplet **voit**. Ta lampe se repère de très loin : éteins-la avec X.
+- On peut se cacher dans les armoires, et sauter de l'une à l'autre. S'il t'a vu entrer, ça ne sert à rien.
+- Elior sent le camphre quand il approche. Fie-toi à son nez plus qu'à tes yeux.
+- Huit chambres, une seule vous attend. Elle change à chaque partie.
+- Le jeu ne charge plus que la zone où tu joues, ce qui laisse de la place en mémoire pour la suite.
+
 ## 0.4
 
 La **zone 2 se joue maintenant jusqu'au bout**. Une partie terminée avec la 0.3 reprend directement dans les sous-sols.

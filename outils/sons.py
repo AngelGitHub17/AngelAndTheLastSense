@@ -158,4 +158,20 @@ for qui in range(11):
 mm=max(np.abs(mg).max(),np.abs(md).max()); (np.stack([mg,md],1)/mm*.85*32767).astype('<i2').tofile(R+"/romfs/murmure.raw")
 t=T_(.62); fz=210+70*np.sin(2*np.pi*3.1*t)+40*t; w=2*np.pi*np.cumsum(fz)/F
 sfx("s_roule",(sum(np.sin(w*k)/k**.8 for k in(1,2.03,3.1,5.2))*(.5+.5*np.sin(2*np.pi*31*t))*.55+filtre(rng.randn(len(t)),.10+0*t)*1.5)*np.sin(np.pi*t/t[-1])**.5,.55)
+# --- le grand hôtel : une valse originale sur un vieux disque (boucle de 21,6 s), l'ascenseur, la sonnette, le saut d'Elior
+MES=1.35; ev=[]; ACC=((38,(57,62,65)),(38,(57,62,65)),(43,(58,62,67)),(43,(58,62,67)),(45,(57,61,64)),(45,(57,61,67)),(38,(57,62,65)),(38,(57,60,65)),(43,(58,62,67)),(36,(58,60,64)),(41,(57,60,65)),(34,(58,62,65)),(40,(55,58,62)),(45,(57,61,64)),(38,(57,62,65)),(45,(57,61,67)))
+for i,(b_,ac_) in enumerate(ACC):
+    ev.append((i*MES,piano(b_,.7,.55),.45)); [ev.append((i*MES+MES/3*k+.012*k,piano(n,.30,.20),.55)) for k in(1,2) for n in ac_]
+VAL=((0,2,74),(2,1,77),(3,3,76),(6,2,70),(8,1,74),(9,3,72.),(12,1,69),(13,1,73),(14,1,76),(15,2,79),(17,1,77),(18,3,77),(21,3,74),(24,2,79),(26,1,82),(27,2,76),(29,1,79),(30,3,77),(33,2,74),(35,1,70),(36,1,79),(37,1,77),(38,1,76),(39,2,73),(41,1,76),(42,4.5,74))
+for t0,d,n in VAL: ev.append((t0*MES/3,cordes(int(n),d*MES/3*.86,.30,.10),.4)); ev.append((t0*MES/3,piano(int(n)+12,d*MES/3,.16),.6))
+vb=boucle(16*MES,ev,1.8,.30); nv=vb.shape[1]; tv=np.arange(nv)/F; pos=(np.arange(nv)+.0009*F*np.sin(2*np.pi*tv*28/(16*MES))+.0022*F*np.sin(2*np.pi*tv*9/(16*MES)))%nv
+vb=np.array([np.interp(pos,np.arange(nv+1),np.append(c,c[0])) for c in vb]).mean(0); S_=np.fft.rfft(vb); q_=np.fft.rfftfreq(nv,1/F); S_*=1/(1+(260/(q_+1))**4)/(1+(q_/2300)**4); vb=np.fft.irfft(S_,nv); vb/=np.abs(vb).max()
+rk=np.random.RandomState(78); cr=np.zeros(nv)
+for _ in range(210): i=rk.randint(nv-60); cr[i:i+40]+=rk.randn(40)*np.exp(-np.arange(40)/7)*rk.uniform(.05,.45)
+cr+=.012*rk.randn(nv); (np.stack([vb*.8+cr*.22,vb*.8+cr*.22],1)*.8*32767).astype('<i2').tofile(R+"/romfs/valse.raw")
+t=T_(1.9); sfx("s_ding",sum(a*np.sin(2*np.pi*1174.7*k*t)*np.exp(-t*d) for k,a,d in((1,1,2.2),(2.0,.35,3.4),(2.76,.30,5),(5.4,.12,9)))*np.minimum(1,t/.002),.5)
+t=T_(2.2); sfx("s_sonnette",sum(a*np.sin(2*np.pi*2093*k*t)*np.exp(-t*d) for k,a,d in((1,1,3.2),(1.006,.6,3.0),(2.32,.35,6),(3.9,.15,10)))*np.minimum(1,t/.001)+rng.randn(len(t))*.3*np.exp(-t*260),.5)
+t=T_(4.6); e=np.minimum(1,t/.5)*np.minimum(1,(t[-1]-t)/.7); sfx("s_ascenseur",(sum(a*np.sin(2*np.pi*fr*t+2*np.sin(2*np.pi*.9*t)) for fr,a in((49,1),(98,.5),(147,.35),(196,.16)))+filtre(rng.randn(len(t)),.10+0*t)*1.2+.5*(np.sin(2*np.pi*2.6*t)>.97)*rng.randn(len(t)))*e,.62)
+t=T_(.75); e=np.where(t<.16,(t/.16)**2,np.exp(-(t-.16)*7)); sfx("s_saut",bande(rng.randn(len(t))*e,np.where(t<.16,500+9000*t,1900*np.exp(-(t-.16)*4)+160),.35)+.5*np.sin(2*np.pi*np.cumsum(np.where(t<.16,60,92*np.exp(-(t-.16)*5)+30))/F)*np.exp(-np.maximum(0,t-.16)*6)*(t>.16)*np.abs(1),.75)
+t=T_(.7); w=2*np.pi*np.cumsum(150+55*np.sin(2*np.pi*1.4*t))/F; sfx("s_armoire",np.clip(np.sin(w*.21),0,1)**3*np.sin(w)*np.sin(np.pi*t/.7)**.8*.7+np.sin(2*np.pi*84*np.maximum(0,t-.52))*np.exp(-np.maximum(0,t-.52)*24)*(t>.52),.5)
 for n in "accroche chaise cles crayon declic murmure porcelaine prend souffle tonnerre voix".split(): os.remove(f"{R}/romfs/s_{n}.raw")      # restes de Stolen Voices, inutilisés ici
