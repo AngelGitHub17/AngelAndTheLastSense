@@ -379,6 +379,7 @@ SEG=(0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x07,0x7f,0x6f)
 def numero(n,q=None,c=(.10,.08,.06)):                                           # un numéro en relief, lisible de près
     q=q or M(); P=((0,.045,1),(.022,.022,0),(.022,-.022,0),(0,-.045,1),(-.022,-.022,0),(-.022,.022,0),(0,0,1))
     for i,ch in enumerate(str(n)):
+        if ch=='_': continue
         for k,(x,y,h) in enumerate(P):
             if SEG[int(ch)]>>k&1: x+=(i-(len(str(n))-1)/2)*.068; boite(x-(.022 if h else .005),y-(.005 if h else .022),0,x+(.022 if h else .005),y+(.005 if h else .022),.008,"blanc",c,q)
     return q
@@ -445,7 +446,7 @@ for b in range(4):                                                             #
             if not z0<=a<z1_: continue
             zm=(a+c)/2; q=M()
             for u0,u1,y0,y1 in((-.62,-.5,0,2.6),(.5,.62,0,2.6),(-.5,.5,2.5,2.62)): boite(u0,y0,-.03,u1,y1,.05,"bois",HN,q)
-            boite(.70,1.42,0,1.04,1.60,.02,"metal",HO,q); q.add(numero(301+2*i+(0 if s_>0 else 1)),mat(.87,1.51,.02)); boite(.74,.98,0,1.0,1.34,.012,"blanc",(.93,.90,.80),q); [boite(.78,1.08+.05*k,.012,.96-.04*(k%2),1.09+.05*k,.015,"blanc",(.25,.20,.18),q) for k in range(4)]
+            boite(.70,1.42,0,1.04,1.60,.02,"metal",HO,q); q.add(numero('_0%d'%(1+2*i+(0 if s_>0 else 1))),mat(.87,1.51,.02)); boite(.74,.98,0,1.0,1.34,.012,"blanc",(.93,.90,.80),q); [boite(.78,1.08+.05*k,.012,.96-.04*(k%2),1.09+.05*k,.015,"blanc",(.25,.20,.18),q) for k in range(4)]
             met(S,q,s_*1.5,0,zm,-math.pi/2 if s_>0 else math.pi/2,.008)
     for i in range(2): z=z0+1.4+i*4.1; [met(S,applique(),s_*1.49,0,z+(0 if s_>0 else 1.0),-math.pi/2 if s_>0 else math.pi/2,.008) for s_ in(-1,1)]
     if b<3: q=boite(-.18,0,-.18,.18,.72,.18,"boiserie",HB); q.add(fleurs(.72,5)); met(S,q,1.28,0,z0+8.6-.2,0,.010)
@@ -472,6 +473,7 @@ q=boite(-.42,.72,-.28,.42,.76,.28,"metal",(.80,.80,.82)); [boite(x,0,z,x+.03,.72
 for i in range(5): x,z=-.30+.15*i,.12 if i%2 else -.02; cone(8,.055,.76,.77,"blanc",(.95,.94,.90),x,z,r1=.055,m=q); cone(8,.026,.77,.83,"blanc",(.95,.94,.90),x,z,r1=.038,m=q); cone(8,.034,.822,.824,"blanc",(.16,.09,.05),x,z,r1=.0,m=q)
 loft([(.76,.05,.05,.28,-.18),(.86,.065,.065,.28,-.18),(.98,.03,.03,.28,-.18)],.5,"metal",(.84,.84,.86),m=q); MOD["chariot"]=q.contour(.007)
 q=boite(-.012,-.10,-.006,.012,.06,.006,"metal",HO); boite(-.012,-.10,-.006,.045,-.075,.006,"metal",HO,q); boite(-.012,-.055,-.006,.035,-.035,.006,"metal",HO,q); cone(8,.035,-.007,.007,"metal",HO,r1=.035,m=(c_:=M())); q.add(c_,mat(0,.085,0,0,1,math.pi/2)); boite(-.05,-.26,-.01,.05,-.13,.01,"blanc",(.70,.12,.14),q); MOD["cleasc"]=q.contour(.005)
+for i in(1,2,3): MOD["chf%d"%i]=numero("%d__"%i).contour(.002)      # le premier chiffre change avec l'étage
 S=lot(); a=1.; mur(S,-a,1.7,1.7,(1,0),2.5,("boiserie",HB),("glace",(.60,.58,.54))); mur(S,a,0,1.7,(-1,0),2.5,("boiserie",HB),("glace",(.60,.58,.54))); mur(S,a,1.7,2,(0,-1),2.5,("boiserie",HB),("glace",(.60,.58,.54))); sol_(S,-a,0,2,1.7,"tapis",HT); plaf(S,-a,0,2,1.7,2.5,"boiserie",(.40,.30,.22))
 q=boite(-.17,.95,0,.17,1.80,.03,"metal",HO)
 for i in range(5): y=1.05+.15*i; cone(8,.045,0,.02,"blanc",(.90,.86,.74),r1=.045,m=(c_:=M())); q.add(c_,mat(-.06,y,.03,0,1,math.pi/2)); q.add(numero(i),mat(.07,y,.03,0,.8))
@@ -500,7 +502,7 @@ def ecrit(fichier,noms):
         f.write(buf)
     print(fichier,n//3,"triangles")
 for k in("k_x",)+tuple(k for k in list(MOD) if k[:2]=="a_")+("dehors","cles_","montre_"): MOD.pop(k,None)
-LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],"m_sana.bin":["hall","hall_p","dort","dort_p","lit","lit_p","corps","corps_p","mtete"],"m_sous.bin":["sous","sous_p","exam","exam_p","assis_drap"],"m_hotel.bin":["recep","etage0","etage1","etage2","etage3","chambre","armoire","arporte","arported","chariot","cleasc","cabine","asporte"],
+LIEUX={"m_maison.bin":["cuisine","assiette","pile","verre","couvert","bouteille","repas","tarte","restes"],"m_entree.bin":["dedans","battant","balancier","drap","lisiere"],"m_ciel.bin":["ciel"],"m_chapelle.bin":["nef","vitraux","clochet"],"m_sana.bin":["hall","hall_p","dort","dort_p","lit","lit_p","corps","corps_p","mtete"],"m_sous.bin":["sous","sous_p","exam","exam_p","assis_drap"],"m_hotel.bin":["recep","etage0","etage1","etage2","etage3","chambre","armoire","arporte","arported","chariot","cleasc","cabine","asporte","chf1","chf2","chf3"],
 "m_foret.bin":["fo%d"%i for i in range(len(NB))]+["barriere","chapelle","portique","gcloche","marteau","porte_seule"]}
 ecrit("m_personnages.bin",[k for k in MOD if not any(k in v for v in LIEUX.values())])
 for f_,v in LIEUX.items(): ecrit(f_,v)

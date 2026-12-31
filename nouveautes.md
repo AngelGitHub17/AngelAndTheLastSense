@@ -2,6 +2,15 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.6
+
+Le jeu était trop court : cette version le **rallonge**, surtout à l'hôtel. Si tu avais fini la 0.5, « Continuer » reprend au début de l'hôtel pour voir les nouveaux étages.
+
+- **Deux étages de plus à l'hôtel**, chacun avec son énigme : l'un se résout avec le nez d'Elior, l'autre avec les miroirs. Les solutions changent à chaque partie.
+- **Dix-huit choses de la maison** sont cachées dans la forêt, au sanatorium et à l'hôtel. Un petit reflet les trahit. La liste est dans la pause.
+- **Choix des zones** : Y au menu, pour rejouer une zone déjà atteinte sans perdre les choses trouvées.
+- À l'hôtel, l'Incomplet fait maintenant de vraies rondes, d'un bout à l'autre du couloir. Observe-le, puis passe derrière lui.
+
 ## 0.5
 
 La **zone 3 commence : le grand hôtel fermé**. Une partie terminée avec la 0.4 reprend directement là.

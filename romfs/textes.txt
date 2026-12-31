@@ -1281,7 +1281,7 @@ Elior|Cinq.
 [etage]
 @|vue 0.55 1.75 2.6 -0.15 1.35 0.7
 ~|1.2
-*|Troisième étage. En bas, le disque s'est remis à tourner.
+*|Troisième étage. L'escalier s'arrête ici. Il n'y a plus de grille.
 @|vue 0 1.6 2.0 0 1.35 14
 @|la vide 0 24
 @|tourne vide 0 1
@@ -1289,7 +1289,7 @@ Elior|Cinq.
 @|va vide -0.0 31
 ~|2.6
 @|cam elior
-Elior|(tout bas) Il voit, maintenant. Donc pas de lampe.
+Elior|(tout bas) La clé du liftier. Et après, je redescends.
 *|Les portes sont ouvertes. À côté de chacune, une carte pour commander le petit déjeuner.
 [carte0]
 *|« Chambre {ch}. Petit déjeuner pour cinq personnes. »
@@ -1380,3 +1380,155 @@ Elior|(tout bas) Du camphre.
 *|Ça ne vient pas de derrière la porte.
 @|noir 1
 ~|1.4
+[et1]
+@|vue 0.55 1.75 2.6 -0.15 1.35 0.7
+~|1.2
+*|Premier étage. En bas, le disque s'est remis à tourner.
+*|L'escalier continue, mais une grille le ferme. Un mot de la femme de chambre y est accroché.
+*|« J'ai rangé la clé de la grille chez Mme Aubier et son mari. Elle met de la violette. Lui, il fume. »
+@|vue 0 1.6 2.0 0 1.35 14
+@|la vide 0 24
+@|tourne vide 0 1
+~|2.4
+@|va vide 0 31
+~|2.2
+@|cam elior
+Elior|(tout bas) Il voit, maintenant. Donc pas de lampe.
+~|0.4
+Elior|(tout bas) Et moi, j'ai encore mon nez.
+[porteA]
+*|« Ne pas déranger. »
+[porteB]
+*|« Ne pas déranger. » Quelqu'un a frappé à cette porte. Souvent. Le bois est usé.
+[porteC]
+*|« Faire la chambre. » La carte est neuve. L'écriture ne l'est pas.
+[porteD]
+*|« Ne pas déranger. » Au dos : « S'il vous plaît. »
+[grille1]
+*|Une grille de cuivre, fermée. « La clé est chez Mme Aubier et son mari. Violette et tabac. »
+[grille2]
+*|Encore une grille. « La clé est sur la chaise. La chaise est dans la glace. »
+[tliftm]
+*|Le bouton s'allume. L'ascenseur passe, et ne s'arrête pas. Il y avait quelqu'un dedans.
+[tiroir0]
+*|Une bible, un bouton, un vieux ticket. Pas de clé. Le tiroir grince en se refermant.
+[tiroir1]
+*|Du papier à lettres. La même phrase, sur chaque feuille : « Nous repartons demain. »
+[tiroir2]
+*|Rien. Le fond du tiroir est griffé de l'intérieur.
+[tiroir3]
+*|Une photo de la chambre, prise depuis l'armoire.
+[et1cle]
+@|cam elior
+~|0.5
+*|Violette et tabac froid. La clé de la grille est là, sous un mouchoir brodé.
+@|son bip
+~|0.8
+*|Sur le mouchoir : « Ne reste pas près de la porte. Il écoute avant d'entrer. »
+@|peur elior 2
+@|son pas
+~|0.9
+@|son pas
+~|0.9
+*|Dans le couloir, quelqu'un marche. Du côté de l'escalier.
+[monte1]
+@|cam elior
+@|son grince
+~|0.8
+*|La grille s'ouvre.
+Elior|(tout bas) Plus haut.
+[et2]
+@|vue 0.55 1.75 2.6 -0.15 1.35 0.7
+~|1.2
+*|Deuxième étage. Le papier peint est le même. L'air est plus froid.
+*|Sur la grille, un autre mot. L'écriture tremble.
+*|« La clé est sur la chaise. La chaise n'est que dans la glace. Ne cherchez pas à comprendre. »
+@|vue 0 1.6 2.0 0 1.35 14
+@|la vide 0 20
+@|tourne vide 0 33
+~|2.6
+@|tourne vide 0 1
+~|1.8
+@|cam elior
+@|peur elior 1.4
+Elior|(tout bas) Il s'est retourné avant que je bouge.
+[et2cle]
+@|cam elior
+~|0.5
+*|Il n'y a rien, à cet endroit. Tes doigts touchent pourtant un dossier de bois.
+~|0.5
+*|Sur le siège, une petite clé froide.
+@|son bip
+~|0.7
+@|fige 1
+@|glace
+~|2.4
+*|Dans la glace, Elior n'a pas tendu la main.
+~|0.8
+*|Il te regarde.
+~|1.2
+@|son choc
+@|noir 1
+@|fige 0
+~|1.0
+@|noir 0
+@|cam elior
+@|peur elior 2
+Elior|(tout bas) Ce n'était pas moi.
+[monte2]
+@|cam elior
+@|son grince
+~|0.8
+Elior|(tout bas) Encore un.
+[chose0]
+*|Une fourchette de la maison. Niko a tordu cette dent-là en ouvrant un bocal.
+[chose1]
+*|Un couteau de table, posé bien droit dans les feuilles, la lame vers l'intérieur. Comme Angel le fait.
+[chose2]
+*|Une petite cuillère. Blue la cherche depuis l'hiver.
+[chose3]
+*|Un verre de la cuisine. Il y a une trace de lèvres. Elle est trop large.
+[chose4]
+*|Une serviette pliée en triangle. Recommencée tant de fois que le tissu est usé aux plis.
+[chose5]
+*|Une assiette de chez eux. La sixième. Ils croyaient l'avoir cassée.
+[chose6]
+*|Un gant d'Elior. Les coutures ont cédé : une main plus longue l'a essayé.
+[chose7]
+*|L'écharpe de Niko. Nouée très serré, autour de rien.
+[chose8]
+*|Le peigne d'Angel. Le cheveu pris dedans n'est à personne de la maison.
+[chose9]
+*|Une vieille paire de lunettes d'Angel. Les verres ont été retirés avec soin.
+[chose10]
+*|Un bouton du pull de Blue, recousu au fil noir sur un morceau de drap.
+[chose11]
+*|Le petit miroir de l'entrée. Quelqu'un a tracé un sourire dessus, au doigt.
+[chose12]
+*|Une photo prise devant la maison. Au bord, on a découpé une place.
+[chose13]
+*|La liste de courses de la semaine dernière. Une autre main a ajouté une ligne : « du goût ».
+[chose14]
+*|Le réveil de Niko. Il est réglé sur l'heure du dîner.
+[chose15]
+*|Un carnet. Une page de « Blue ». Une page de « Blue ». Une page de « Blue ». De mieux en mieux écrit.
+[chose16]
+*|Le double des clés de la maison. Il n'a jamais quitté le tiroir de l'entrée.
+[chose17]
+*|Un rond de serviette en bois. À la maison, il y en a cinq, avec un prénom gravé. Celui-ci attend le sien.
+[memo0]
+*|Une fourchette, un couteau, une cuillère, un verre, une serviette, une assiette.
+~|0.6
+*|Un couvert complet. Quelqu'un s'entraîne à mettre la table.
+[memo1]
+*|De quoi s'habiller comme eux. Se coiffer comme eux.
+~|0.8
+*|Sourire comme eux.
+[memo2]
+*|Une photo, une liste, un réveil, un carnet, une clé, un rond de serviette.
+~|0.8
+*|Il ne les chasse pas. Il rentre.
+[memo3]
+*|Dix-huit choses. Elles étaient toutes dans la maison.
+~|0.8
+*|Il est déjà venu. Très souvent. Et personne ne l'a senti.

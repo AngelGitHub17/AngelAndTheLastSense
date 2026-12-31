@@ -21,6 +21,7 @@ Il faut une 3DS ou 2DS avec un custom firmware (Luma3DS) : le `.cia` avec FBI, o
 | B (maintenir) | Courir |
 | Y (ou écran tactile) | L'œil d'Angel, lancer une pierre avec Niko, toucher un mur avec Blue, sauter avec Elior (maintenir, puis lâcher) |
 | X | Allumer ou éteindre la lampe (dans l'hôtel) |
+| Y au menu | Choisir une zone déjà atteinte |
 | START | Pause |
 | SELECT | Images par seconde |
 

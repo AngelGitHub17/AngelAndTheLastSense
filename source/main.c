@@ -73,7 +73,7 @@ static bool surVerre(float x,float z){for(int i=0;i<NVER;i++)if(hypotf(x-VER[i][
 static bool rayon(float x,float z,float m){for(int i=0;i<10;i++)if(dansR(x,z,RAY[i][0]-m,RAY[i][2]-.24f-m,RAY[i][1]+m,RAY[i][2]+.24f+m))return true;return false;}
 // le grand hôtel. Huit chambres : k pair à droite (x > 0), impair à gauche, tournées d'un demi-tour. lx : distance au couloir, lz : le long de la chambre
 static const float CHZ[4]={5,12.5f,20,27.5f};
-static struct{bool vise,vok,sait,mode;int act,k,arm,scn,num,vues;float vx,vz,saut,flash,vu,perd,odeur,t,cam,asc,ascB,ouv,ferme;}Et;      // vise : Elior prépare un saut ; sait : il t'a vu entrer dans l'armoire ; scn : la scène de l'armoire
+static struct{bool vise,vok,sait,mode;int act,k,arm,scn,num,vues,niv;bool fou,fige;float dans,ronde;float vx,vz,saut,flash,vu,perd,odeur,t,cam,asc,ascB,ouv,ferme;}Et;      // vise : Elior prépare un saut ; sait : il t'a vu entrer dans l'armoire ; scn : la scène de l'armoire
 static int chNum,cible;                                            // la chambre où cinq tasses attendent, différente à chaque partie
 static float chS(int k){return k&1?-1:1;}
 static void chW(int k,float lx,float lz,float*x,float*z){float q=chS(k);*x=q*(1.5f+lx);*z=CHZ[k>>1]+q*lz;}
@@ -81,7 +81,7 @@ static int chL(float x,float z,float*lx,float*lz){int i=clampf(floorf((z-1.25f)/
 static int chDe(float x,float z){float a,b;int k=chL(x,z,&a,&b);return a>0&&a<4.5f&&fabsf(b)<2.5f?k:-1;}
 static bool libreEt(float x,float z){if(z<.5f||z>32.6f)return false;if(fabsf(x)<1.27f){for(int i=0;i<3;i++)if(hypotf(x-1.28f,z-8.4f-8*i)<.42f)return false;return true;}
 	float a,b;int k=chL(x,z,&a,&b);if(a<.24f)return fabsf(b+1.5f)<.31f;
-	return a<4.25f&&fabsf(b)<2.27f&&!dansR(a,b,2.18f,-1.10f,4.6f,.90f)&&!(a>1.68f&&a<3.52f&&b>1.62f)&&!(a>3.78f&&b>.66f&&b<1.5f)&&!(a<1.1f&&b<-1.88f)&&!(k==cible&&a>3.2f&&b<-1.2f);}
+	return a<4.25f&&fabsf(b)<2.27f&&!dansR(a,b,2.18f,-1.10f,4.6f,.90f)&&!(a>1.68f&&a<3.52f&&b>1.62f)&&!(a>3.78f&&b>.66f&&b<1.5f)&&!(a<1.1f&&b<-1.88f)&&!(Et.niv==3&&k==cible&&a>3.2f&&b<-1.2f);}
 static bool ligneEt(float x,float z,float X,float Z){int n=hypotf(X-x,Z-z)/.18f+1;for(int i=1;i<n;i++){float px=x+(X-x)*i/n,pz=z+(Z-z)*i/n,a,b;if(fabsf(px)<1.5f)continue;chL(px,pz,&a,&b);if(a<.12f?fabsf(b+1.5f)>.5f:a>4.5f||fabsf(b)>2.5f||(a>1.88f&&a<3.32f&&b>1.86f))return false;}return true;}      // les murs et les armoires cachent, pas les lits
 static bool libreRe(float x,float z){static const float O[13][3]={{-2,3.5f,.5f},{-2,9.5f,.5f},{2,3.5f,.5f},{2,9.5f,.5f},{3.1f,4,.66f},{4.7f,6.4f,.66f},{3,6.3f,.66f},{3.9f,5.2f,.62f},{5.45f,8.8f,.6f},{-5.2f,1.2f,.45f},{-5.2f,11.8f,.45f},{5.2f,1.2f,.45f},{1.6f,11.8f,.45f}};
 	if(fabsf(x)>5.6f||z<.5f||z>12.55f||dansR(x,z,-4.66f,4.65f,-3.24f,9.35f))return false;for(int i=0;i<13;i++)if(hypotf(x-O[i][0],z-O[i][1])<O[i][2])return false;return true;}
@@ -169,7 +169,7 @@ typedef struct{bool la;float x,z,a,vx,vz,ph,parle,clin,hoche,voile,va,peur;int n
 static Acteur ac[NA];static int porte;static float temps,oeilK,secousse;static bool oeil,lampeN,oreilles;/* porte : 1 assiettes ; lampeN : Niko tient la lampe */
 static int lampeQ=NIKO;            // qui tient la lampe
 static int mSous[2],mExam[2],mAssis;
-static int mRecep,mEtage[4],mChambre,mArm,mArP[2],mChariot,mCleA,mCabine,mAsP;
+static int mChf[3],mRecep,mEtage[4],mChambre,mArm,mArP[2],mChariot,mCleA,mCabine,mAsP;
 static int mHall[2],mDort[2],mLitM[2],mCorps[2],mTeteM,mChaise;
 static int mCuisine,mAss,mPile,mVerre,mCouv,mBout,mLampe,mRepas,mTarte,mCles,mMontre,mTorchon,mBatt,mBal,mCiel,mDedans,mDrap,mLis,mFo,mBarr,mChap,mPort,mCloche,mMart,mPorteS,mVeil,mFlam,mNef,mVit,mClo;
 static Corps corps(int q){char b[20];Corps c;const char*p=PRE[q];
@@ -229,12 +229,18 @@ static void majActeur(int i,float dt){
 	mele(&a->p,&c,fminf(1,dt*9));a->clin-=dt;if(a->clin<-.13f)a->clin=hasard(1.8f,4.6f);a->voile=MY[i]*sinf(temps*1.7f+i)*(scene==FORET?.7f:.25f);}
 
 // ------------------------------------------------------------------ état du jeu
-enum{MENU,MICRO,NOMME,NOIR,JEU,PASSE,CROCHET,TIRE,PRIS,SILENCE,TITRE,FIN,PAUSE,CARILLON,POUSSE,CODEG,LETTRES,MAIN};static int etat=MENU;static float tEtat;
+enum{MENU,MICRO,NOMME,NOIR,JEU,PASSE,CROCHET,TIRE,PRIS,SILENCE,TITRE,FIN,PAUSE,CARILLON,POUSSE,CODEG,LETTRES,MAIN,ZONES};static int etat=MENU;static float tEtat;
+static bool souvOu(int i,float*x,float*z);
 typedef struct{float x,z,cam,camy;bool ok,court,pause,oeil;}Entree;static Entree E;static void zone3(void);
-enum{E_TABLE,E_APRES,E_COULOIR,F_DEP,F_BATTANT,F_SERRURE,F_PORTE,F_CHAPELLE,E_FINI,C_NEF,C_CARILLON,C_CORDE,V_FUITE,E_FIN1,S_HALL,S_CLE,S_NIKO,S_LITS,E_FIN2,S_SOUS,S_EXAM,S_AVEUGLE,E_FIN3,H_REC,H_ETAGE,H_CLE,E_FIN4};static int etape;      // la 0.1 s'arrêtait à E_FINI, la 0.2 à E_FIN1, la 0.3 à E_FIN2, la 0.4 à E_FIN3
+enum{E_TABLE,E_APRES,E_COULOIR,F_DEP,F_BATTANT,F_SERRURE,F_PORTE,F_CHAPELLE,E_FINI,C_NEF,C_CARILLON,C_CORDE,V_FUITE,E_FIN1,S_HALL,S_CLE,S_NIKO,S_LITS,E_FIN2,S_SOUS,S_EXAM,S_AVEUGLE,E_FIN3,H_REC,H_ETAGE,H_CLE,E_FIN4,H_ET1,H_ET2};static int etape;      // la 0.1 s'arrêtait à E_FINI, la 0.2 à E_FIN1, la 0.3 à E_FIN2, la 0.4 à E_FIN3
 static int vus,sonne,nAss,huile[2]={2,2},prises;static bool noir,suit;static float lumi=1,lumiB=1,ecoute,ecouteB,onde[4],gres,tJeu,toast,noirF,tuto,tCoeur,bruitT;static int ondeN,inter;static float cordeL,clarte,clarteB;static bool entendu,yeux;static int vus2;      // entendu : le joueur a fait du bruit devant lui
 static float vue[6];static char plan[16]="auto";static int parleur=ANGEL;
 static struct{float x,z;int etape;}rep_;                            // où l'on reprend quand il nous touche
+// Dix-huit choses de la maison, égarées là où elles n'ont rien à faire. scene, x, z ; à l'hôtel : étage, puis x et z dans la chambre
+enum{NSOUV=18};static int souv,zmax_,souvP=-1;static const char*const SNOM[NSOUV]={"La fourchette","Le couteau","La petite cuillère","Le verre","La serviette","L'assiette","Le gant","L'écharpe","Le peigne","Les lunettes","Le bouton","Le petit miroir","La photo","La liste","Le réveil","Le carnet","Le double de clés","Le rond de bois"};
+static const struct{s8 sc,k;float x,z;}SP[NSOUV]={{FORET,0,9.4f,23},{FORET,0,-2,38.8f},{FORET,0,-15.8f,25},{FORET,0,8.6f,35.2f},{FORET,0,-2.7f,14.8f},{CHAPELLE,0,3.5f,13.6f},{HALL,0,4.9f,10.8f},{DORT,0,3.9f,14.7f},{DORT,0,-3.9f,23.5f},{SOUS,0,5.2f,1.5f},{SOUS,0,-5.2f,18.5f},{EXAM,0,-2.1f,5.7f},{RECEP,0,-5.1f,9.2f},{RECEP,0,5.1f,12.1f},{ETAGE,10+6,1.f,1.6f},{ETAGE,20+1,1.f,1.8f},{ETAGE,30+7,1.f,1.6f},{ETAGE,30+0,1.f,1.6f}};
+static int zoneDe(int e){return e>=H_REC||e==E_FIN3?3:e>=S_HALL||e==E_FIN1?2:e>=F_DEP?1:0;}
+static int nSouv(int a,int b){int n=0;for(int i=a;i<b;i++)n+=souv>>i&1;return n;}
 typedef struct{char m[4];int ver,scene,etape,vus,sonne,huile[2],prises,fini;float t,seuil,x,z;char nom[28];}Sauv;static Sauv sv;static bool svOK;
 #define DOS "sdmc:/3ds/AngelLastSense"
 #define SAUV DOS "/partie.sav"
@@ -261,12 +267,13 @@ static void sauvMaj(void){if(svNeuf){svNeuf=false;svOK=svRes;toast=svRes?2.6f:-2
 static void sauvFerme(void){if(!svT)return;sauvAttend();svFin=true;LightEvent_Signal(&svDit);threadJoin(svT,U64_MAX);threadFree(svT);svT=NULL;}
 static void litSauv(void){sauvAttend();sauvMaj();svOK=false;for(int k=0;k<2&&!svOK;k++){FILE*f=fopen(k?TMP:SAUV,"rb");if(!f)continue;memset(&sv,0,sizeof sv);int n=fread(&sv,1,sizeof sv,f);fclose(f);svOK=n==(int)sizeof sv&&!memcmp(sv.m,"ALS1",4)&&sv.ver==n;}sv.nom[27]=0;}
 static void photoSauve(void);
-static void sauve(bool fini){memset(&sv,0,sizeof sv);memcpy(sv.m,"ALS1",4);sv.ver=sizeof sv;sv.scene=scene;sv.etape=etape;sv.vus=vus;sv.sonne=sonne|vus2<<8;sv.huile[0]=huile[0];sv.huile[1]=huile[1];sv.prises=prises;sv.fini=fini;sv.t=tJeu;sv.seuil=micSeuil;sv.x=ac[H].x;sv.z=ac[H].z;strcpy(sv.nom,nomC);
+static void ecritFond(void){if(!svT){svRes=ecritSauv(&sv);svNeuf=true;return;}
+	LightLock_Lock(&svL);svE=sv;svAtt=true;LightEvent_Clear(&svFait);LightLock_Unlock(&svL);LightEvent_Signal(&svDit);}
+static void sauve(bool fini){memset(&sv,0,sizeof sv);memcpy(sv.m,"ALS1",4);sv.ver=sizeof sv;sv.scene=scene;sv.etape=etape;sv.vus=vus;sv.sonne=sonne|vus2<<8;if(zoneDe(etape)>zmax_)zmax_=zoneDe(etape);sv.huile[0]=huile[0]|souv<<8;sv.huile[1]=huile[1]|zmax_<<8;sv.prises=prises;sv.fini=fini;sv.t=tJeu;sv.seuil=micSeuil;sv.x=ac[H].x;sv.z=ac[H].z;strcpy(sv.nom,nomC);
 #ifdef AUTOTEST
 	mesN=60;mesM=0;
 #endif
-	if(!svT){svRes=ecritSauv(&sv);svNeuf=true;return;}
-	LightLock_Lock(&svL);svE=sv;svAtt=true;LightEvent_Clear(&svFait);LightLock_Unlock(&svL);LightEvent_Signal(&svDit);}
+	svOK=true;ecritFond();}
 static void va(int e){etat=e;tEtat=0;}
 static void met(int i,float x,float z,float a){Acteur*q=&ac[i];memset(q,0,sizeof*q);q->la=true;q->x=x;q->z=z;q->a=a;q->cible=-1;q->clin=2+i*.7f;}
 
@@ -304,6 +311,8 @@ static void ordre(const char*l,int n){char b[80],c[16]="",a[24]="",e[24]="";floa
 	else if(!strcmp(c,"drape"))Sa.drape=true;
 	else if(!strcmp(c,"yeux"))yeux=true;
 	else if(!strcmp(c,"asc"))Et.ascB=atof(a);
+	else if(!strcmp(c,"fige"))Et.fige=a[0]=='1';
+	else if(!strcmp(c,"glace")){float X,Z;snprintf(plan,16,"vue");chW(cible,3.5f,1.25f,&vue[0],&vue[2]);vue[1]=1.55f;chW(cible,1.75f,-2.5f,&X,&Z);vue[3]=X;vue[4]=1.22f;vue[5]=Z;ac[H].tourne=true;ac[H].ta=chS(cible)>0?PI/2+.9f:-PI/2+.9f;}
 	else if(!strcmp(c,"etage"))Et.num=atoi(a);
 	else if(!strcmp(c,"valse"))Et.ferme=1;
 	else if(!strcmp(c,"ruse")){float X,Z;snprintf(plan,16,"vue");chW(cible,.75f,-1.35f,&vue[0],&vue[2]);vue[1]=1.75f;chW(cible,1.95f,1.6f,&X,&Z);vue[3]=X;vue[4]=1.25f;vue[5]=Z;}
@@ -329,7 +338,7 @@ static bool dlgLigne(void){D.plein=false;
 		if(*l=='@'){ordre(t,m);if(D.att||D.mic>0)return true;continue;}
 		if(*l=='~'){D.pause=atof(t);return true;}
 		char w[16]={0};memcpy(w,l,q>15?15:q);D.qui=*l=='*'?-1:acteur(w);int k=0;
-		for(int i=0;i<m&&k<220;){if(!strncmp(t+i,"{nom}",5)){strcpy(D.t+k,nomC);k+=strlen(nomC);i+=5;}else if(!strncmp(t+i,"{ch}",4)){k+=snprintf(D.t+k,8,"%d",301+chNum);i+=4;}else D.t[k++]=t[i++];}
+		for(int i=0;i<m&&k<220;){if(!strncmp(t+i,"{nom}",5)){strcpy(D.t+k,nomC);k+=strlen(nomC);i+=5;}else if(!strncmp(t+i,"{ch}",4)){k+=snprintf(D.t+k,12,"%d",100*Et.niv+1+chNum);i+=4;}else D.t[k++]=t[i++];}
 		D.t[k]=0;D.n=k;D.a=0;D.plein=true;if(D.qui>=0){parleur=D.qui;ac[D.qui].parle=k/30.f;}J("ligne %d %s",D.qui,D.t);return true;}
 	return false;}
 static void dlg(const char*s,void(*fin)(void)){char k[32];snprintf(k,32,"\n[%s]",s);const char*p=textes?strstr(textes,k):NULL;if(!p)J("DIALOGUE ABSENT %s",s);D.fin=fin;D.p=p?p+strlen(k):NULL;D.pause=D.mic=0;D.att=false;for(int i=0;i<2;i++)ac[i].vx=ac[i].vz=0;ac[H].vx=ac[H].vz=ac[VIDE].vx=ac[VIDE].vz=0;oeil=Sa.jadis=false;parleur=H;D.on=dlgLigne();J("dialogue %s %d",s,D.on);if(!D.on&&fin)fin();}
@@ -372,11 +381,11 @@ static bool chasseur(void){return etape==V_FUITE||scene==DORT||scene==SOUS||etap
 static void bruitA(float x,float z,float r){Acteur*a=&ac[VIDE];if(!chasseur()||!W.on||hypotf(x-a->x,z-a->z)>r)return;if(!Ch.vite)J("il entend %.1f %.1f",x,z);Ch.x=x;Ch.z=z;Ch.but=Ch.vite=true;Ch.calc=0;if(W.pause>.45f)W.pause=.45f;}
 static void chasse(float dt){Acteur*a=&ac[VIDE];
 	if(W.pause>0){W.pause-=dt;a->vx=a->vz=0;a->tourne=true;a->ta=a->a+.9f*sinf(temps*1.3f);return;}      // il écoute, la tête penchée
-	if(!Ch.but){int b=-1;float m=1e9;for(int i=0;i<NN-1;i++){float d=hypotf(ND[i][0]-a->x,ND[i][1]-a->z);if(d<2||d>13||(etape==S_NIKO&&ND[i][1]<6)||!droit(a->x,a->z,ND[i][0],ND[i][1]))continue;d=hasard(0,9)+hypotf(ND[i][0]-ac[H].x,ND[i][1]-ac[H].z)*(scene==ETAGE?Sa.cache?-.35f:.15f:.3f);if(d<m){m=d;b=i;}}if(b<0)b=4;Ch.x=ND[b][0];Ch.z=ND[b][1];Ch.but=true;Ch.vite=false;Ch.calc=0;}
+	if(!Ch.but){int b=-1;float m=1e9;for(int i=0;i<NN-1;i++){float d=hypotf(ND[i][0]-a->x,ND[i][1]-a->z);if(d<2||d>13||(etape==S_NIKO&&ND[i][1]<6)||!droit(a->x,a->z,ND[i][0],ND[i][1]))continue;d=scene==ETAGE?hasard(0,5)+fabsf(ND[i][1]-Et.ronde)*.55f-(i>=8&&i<16&&fabsf(a->x)<1&&Et.niv<3?3.2f:0):hasard(0,9)+hypotf(ND[i][0]-ac[H].x,ND[i][1]-ac[H].z)*.3f;if(d<m){m=d;b=i;}}if(b<0)b=4;Ch.x=ND[b][0];Ch.z=ND[b][1];Ch.but=true;Ch.vite=false;Ch.calc=0;}
 	if((Ch.calc-=dt)<=0){Ch.calc=.35f;Ch.tx=Ch.x;Ch.tz=Ch.z;if(!droit(a->x,a->z,Ch.x,Ch.z)){float fin[NMAX],m=1e9;int b=-1;for(int j=0;j<NN;j++)fin[j]=droit(Ch.x,Ch.z,ND[j][0],ND[j][1])?hypotf(Ch.x-ND[j][0],Ch.z-ND[j][1]):999;
 		for(int i=0;i<NN;i++){float d=hypotf(ND[i][0]-a->x,ND[i][1]-a->z);if(d<.35f||!droit(a->x,a->z,ND[i][0],ND[i][1]))continue;for(int j=0;j<NN;j++)if(fin[j]<900&&d+DN[i][j]+fin[j]<m){m=d+DN[i][j]+fin[j];b=i;}}
 		if(b<0){for(int i=0;i<NN;i++){float d=hypotf(ND[i][0]-a->x,ND[i][1]-a->z);if(d>.35f&&d<m){m=d;b=i;}}}Ch.tx=ND[b][0];Ch.tz=ND[b][1];}}
-	float dx=Ch.tx-a->x,dz=Ch.tz-a->z,d=hypotf(dx,dz),v=Ch.vite?etape==S_NIKO?2.9f:Et.mode?2.8f:2.45f:1.2f;if(hypotf(Ch.x-a->x,Ch.z-a->z)<.2f){Ch.but=false;W.pause=Ch.vite?2.8f:1.4f;Ch.vite=false;a->vx=a->vz=0;return;}if(d<.15f){Ch.calc=0;return;}
+	float dx=Ch.tx-a->x,dz=Ch.tz-a->z,d=hypotf(dx,dz),v=Ch.vite?etape==S_NIKO?2.9f:Et.mode?Et.niv==1?2.5f:2.8f:2.45f:1.2f;if(hypotf(Ch.x-a->x,Ch.z-a->z)<.2f){Ch.but=false;W.pause=Ch.vite?2.8f:1.4f;Ch.vite=false;a->vx=a->vz=0;return;}if(d<.15f){Ch.calc=0;return;}
 	a->tourne=false;a->vx=dx/d*v;a->vz=dz/d*v;float m=fminf(1,d/(v*dt));a->x+=a->vx*dt*m;a->z+=a->vz*dt*m;}
 static void majVide(float dt){Acteur*a=&ac[VIDE];if(!W.on||!a->la||D.on)return;if(chasseur()){chasse(dt);return;}
 	float dx=W.r[W.i][0]-a->x,dz=W.r[W.i][1]-a->z,d=hypotf(dx,dz);
@@ -409,17 +418,17 @@ static struct{float h[4],but[4],cran;bool bon[4],mis[4];int cur;bool tient;float
 static const float NOTE[4]={.75f,.89f,1.f,1.335f};
 static void gBouge(int i,float h){if(G.mis[i])return;h=clampf(h,0,1);float a=G.h[i];G.h[i]=h;G.cran+=fabsf(h-a);if(G.cran>.07f){G.cran=0;sonT(S_TIC,.35f,.7f+h*.7f);}bool b=fabsf(h-G.but[i])<.05f;if(b&&!G.bon[i])sonT(S_GOUPILLE,.8f,NOTE[i]);G.bon[i]=b;}
 static void gLache(int i){if(G.mis[i])return;if(G.bon[i]){G.mis[i]=true;G.h[i]=G.but[i];sonT(S_OUVRE,.4f,1.5f);J("goupille %d",i);bool t=true;for(int k=0;k<4;k++)t&=G.mis[k];if(t){G.fin=1.2f;son(S_OUVRE,.9f);}else while(G.mis[G.cur])G.cur=(G.cur+1)&3;}else{if(G.h[i]>.05f)sonT(S_TAC,.4f,.8f);G.h[i]=0;G.bon[i]=false;}}
-enum{K_ASS,K_TABLE,K_ELIOR,K_DUO,K_CINQ,K_ENTREE,I_VEIL1,I_VEIL2,I_P0,I_P1,I_P2,I_A0,I_A1,I_A2,I_PUITS,I_CLOCHE,I_GRILLE,I_PORTE,I_CAMP,I_CAMP2,N_PORTE,N_CARILLON,N_CORDE,N_ARD1,N_ARD2,N_BANC,N_SORTIE,A_ELIOR,A_ANGEL,A_CINQ,A_NIKO,A_FIC,A_FIC1,A_FIC2,A_FIC3,A_FIC4,A_EXAM,A_PORTE,A_LIT,B_TAB,B_TAB1,B_TAB2,B_GRILLE,B_ESC,X_DRAP,X_CHAISE,X_LAMPE,R_ANGEL,R_NIKO,R_BLUE,R_CINQ,R_CLES,R_SONN,R_REG,R_ASC,R_ESC,R_DISQ,T_DYN,T_CLE,T_LIFT,T_ESC,NI};
-static float iX[NI],iZ[NI];static const float iR[NI]={1.75f,2.7f,1.35f,1.5f,1.6f,.9f,1.35f,1.35f,1.15f,1.15f,1.15f,.8f,.8f,.8f,1.95f,1.5f,1.7f,1.2f,1.3f,1.3f,1.25f,1.15f,1.35f,1.1f,1.1f,1.0f,1.0f,1.3f,1.3f,1.3f,1.3f,1.2f,1.2f,1.2f,1.2f,1.2f,1.45f,1.2f,.5f,1.2f,1.2f,1.2f,1.2f,1.1f,1.2f,1.1f,1.0f,1.3f,1.3f,1.3f,1.2f,1.0f,.9f,.9f,1.3f,1.3f,1.0f,.5f,1.0f,1.3f,1.0f};
+enum{K_ASS,K_TABLE,K_ELIOR,K_DUO,K_CINQ,K_ENTREE,I_VEIL1,I_VEIL2,I_P0,I_P1,I_P2,I_A0,I_A1,I_A2,I_PUITS,I_CLOCHE,I_GRILLE,I_PORTE,I_CAMP,I_CAMP2,N_PORTE,N_CARILLON,N_CORDE,N_ARD1,N_ARD2,N_BANC,N_SORTIE,A_ELIOR,A_ANGEL,A_CINQ,A_NIKO,A_FIC,A_FIC1,A_FIC2,A_FIC3,A_FIC4,A_EXAM,A_PORTE,A_LIT,B_TAB,B_TAB1,B_TAB2,B_GRILLE,B_ESC,X_DRAP,X_CHAISE,X_LAMPE,R_ANGEL,R_NIKO,R_BLUE,R_CINQ,R_CLES,R_SONN,R_REG,R_ASC,R_ESC,R_DISQ,T_DYN,T_CLE,T_LIFT,T_ESC,T_FOU,G_SOUV,NI};
+static float iX[NI],iZ[NI];static const float iR[NI]={1.75f,2.7f,1.35f,1.5f,1.6f,.9f,1.35f,1.35f,1.15f,1.15f,1.15f,.8f,.8f,.8f,1.95f,1.5f,1.7f,1.2f,1.3f,1.3f,1.25f,1.15f,1.35f,1.1f,1.1f,1.0f,1.0f,1.3f,1.3f,1.3f,1.3f,1.2f,1.2f,1.2f,1.2f,1.2f,1.45f,1.2f,.5f,1.2f,1.2f,1.2f,1.2f,1.1f,1.2f,1.1f,1.0f,1.3f,1.3f,1.3f,1.2f,1.0f,.9f,.9f,1.3f,1.3f,1.0f,.5f,1.0f,1.3f,1.0f,.45f,1.1f};
 static void lieuxCle(void){chW(cible,3.5f,-1.55f,&iX[T_CLE],&iZ[T_CLE]);}
-static void lieux(void){static const float F[NI][2]={{0,8.45f},{0,14.2f},{-3.25f,8},{-2.7f,13.6f},{2.6f,12.6f},{0,.9f},{V1X,V1Z},{V2X,V2Z},{0,0},{0,0},{0,0},{0,0},{0,0},{0,0},{-12.6f,26.4f},{CLX-.9f,CLZ},{12,49.4f},{0,.2f},{-1.6f,3.6f},{1.8f,3.3f},{-4.1f,15.2f},{0,14.5f},{0,16.5f},{4.1f,1.25f},{4.1f,15.2f},{2.f,13.1f},{0,.3f},{3.05f,6.6f},{1.3f,10.7f},{3.3f,1.7f},{-1.7f,4.6f},{-4.95f,3},{-4.95f,5.2f},{-4.95f,9.6f},{4.95f,2.8f},{4.95f,5},{-5.7f,7.3f},{0,11.6f},{0,0},{-5.4f,5.2f},{5.4f,8.4f},{-5.4f,11.6f},{2.6f,19.4f},{0,.6f},{0,1.2f},{0,3.55f},{-1.2f,5.1f},{1.3f,10.4f},{4.6f,2.6f},{5.2f,3.4f},{-2.6f,10.1f},{-3.1f,7},{-3.1f,5.6f},{-3.1f,8.4f},{-2,12.3f},{3.5f,12.3f},{4.9f,8.5f},{0,0},{0,0},{0,32.4f},{0,.6f}};
+static void lieux(void){static const float F[NI][2]={{0,8.45f},{0,14.2f},{-3.25f,8},{-2.7f,13.6f},{2.6f,12.6f},{0,.9f},{V1X,V1Z},{V2X,V2Z},{0,0},{0,0},{0,0},{0,0},{0,0},{0,0},{-12.6f,26.4f},{CLX-.9f,CLZ},{12,49.4f},{0,.2f},{-1.6f,3.6f},{1.8f,3.3f},{-4.1f,15.2f},{0,14.5f},{0,16.5f},{4.1f,1.25f},{4.1f,15.2f},{2.f,13.1f},{0,.3f},{3.05f,6.6f},{1.3f,10.7f},{3.3f,1.7f},{-1.7f,4.6f},{-4.95f,3},{-4.95f,5.2f},{-4.95f,9.6f},{4.95f,2.8f},{4.95f,5},{-5.7f,7.3f},{0,11.6f},{0,0},{-5.4f,5.2f},{5.4f,8.4f},{-5.4f,11.6f},{2.6f,19.4f},{0,.6f},{0,1.2f},{0,3.55f},{-1.2f,5.1f},{1.3f,10.4f},{4.6f,2.6f},{5.2f,3.4f},{-2.6f,10.1f},{-3.1f,7},{-3.1f,5.6f},{-3.1f,8.4f},{-2,12.3f},{3.5f,12.3f},{4.9f,8.5f},{0,0},{0,0},{0,32.4f},{0,.6f},{0,0},{0,0}};
 	for(int i=0;i<NI;i++){iX[i]=F[i][0];iZ[i]=F[i][1];}for(int i=0;i<3;i++){float s=sinf(MAIS[i][2]),c=cosf(MAIS[i][2]);iX[I_P0+i]=MAIS[i][0]+s*2.05f;iZ[I_P0+i]=MAIS[i][1]+c*2.05f;iX[I_A0+i]=MAIS[i][0]+s*2.05f+c*1.25f;iZ[I_A0+i]=MAIS[i][1]+c*2.05f-s*1.25f;}}
-static bool dispo(int k){if((k<=K_ENTREE?MAISON:k<N_PORTE?FORET:k<A_ELIOR?CHAPELLE:k<A_LIT?HALL:k<B_TAB?DORT:k<X_DRAP?SOUS:k<R_ANGEL?EXAM:k<T_DYN?RECEP:ETAGE)!=scene||etape==S_AVEUGLE)return false;if(k>=B_TAB&&k<=B_TAB2)return !(vus2>>(8+k-B_TAB)&1);if(k>=A_FIC&&k<=A_FIC4)return etape==S_HALL&&!(vus>>(19+k-A_FIC)&1);if(k>=A_ELIOR&&k<=A_NIKO)return !(vus>>(24+k-A_ELIOR)&1);switch(k){case A_EXAM:return !(vus>>30&1);case A_LIT:return Sa.act>0;case B_ESC:return !(vus2&4)&&etape==S_SOUS;case R_ANGEL:return !(vus&2);case R_NIKO:return !(vus&4);case R_BLUE:return !(vus&8);case R_CINQ:return !(vus&16);case R_CLES:return !(vus&32);case R_REG:return !(vus&64);case R_SONN:return !(vus&128);case R_ASC:return !(vus&256);case R_DISQ:return !(vus&512)&&!(vus&128);case T_DYN:return Et.act>0;case T_CLE:return !(vus>>18&1);case T_LIFT:return !Et.scn&&!(etape==H_ETAGE&&Et.vues&256);case T_ESC:return !(Et.vues&512)&&!Et.scn;case X_DRAP:return !(vus2&8);case X_LAMPE:return !(vus2&128);case X_CHAISE:return !(vus2&2);case K_ASS:return etape==E_TABLE&&!porte;case K_TABLE:return porte==1;case K_ELIOR:return etape==E_TABLE&&!(vus&1);case K_DUO:return etape==E_TABLE&&!(vus&2);case K_CINQ:return etape==E_TABLE&&!(vus&4);
+static bool dispo(int k){if(k==G_SOUV)return souvP>=0&&!Et.scn;if((k<=K_ENTREE?MAISON:k<N_PORTE?FORET:k<A_ELIOR?CHAPELLE:k<A_LIT?HALL:k<B_TAB?DORT:k<X_DRAP?SOUS:k<R_ANGEL?EXAM:k<T_DYN?RECEP:ETAGE)!=scene||etape==S_AVEUGLE)return false;if(k>=B_TAB&&k<=B_TAB2)return !(vus2>>(8+k-B_TAB)&1);if(k>=A_FIC&&k<=A_FIC4)return etape==S_HALL&&!(vus>>(19+k-A_FIC)&1);if(k>=A_ELIOR&&k<=A_NIKO)return !(vus>>(24+k-A_ELIOR)&1);switch(k){case A_EXAM:return !(vus>>30&1);case A_LIT:return Sa.act>0;case B_ESC:return !(vus2&4)&&etape==S_SOUS;case R_ANGEL:return !(vus&2);case R_NIKO:return !(vus&4);case R_BLUE:return !(vus&8);case R_CINQ:return !(vus&16);case R_CLES:return !(vus&32);case R_REG:return !(vus&64);case R_SONN:return !(vus&128);case R_ASC:return !(vus&256);case R_DISQ:return !(vus&512)&&!(vus&128);case T_DYN:return Et.act>0;case T_FOU:return Et.fou;case T_CLE:return Et.niv==3&&!(vus>>18&1);case T_LIFT:return !Et.scn&&!(etape!=H_CLE&&Et.vues&256);case T_ESC:return (!(Et.vues&512)||(Et.niv<3&&vus>>18&1))&&!Et.scn;case X_DRAP:return !(vus2&8);case X_LAMPE:return !(vus2&128);case X_CHAISE:return !(vus2&2);case K_ASS:return etape==E_TABLE&&!porte;case K_TABLE:return porte==1;case K_ELIOR:return etape==E_TABLE&&!(vus&1);case K_DUO:return etape==E_TABLE&&!(vus&2);case K_CINQ:return etape==E_TABLE&&!(vus&4);
 	case K_ENTREE:return etape==E_COULOIR;case I_CAMP:return !(vus&8)&&etape<V_FUITE;case I_CAMP2:return !(vus&16)&&etape<V_FUITE;case I_GRILLE:return etape==F_CHAPELLE;case N_PORTE:return etape==C_NEF;case N_CARILLON:return etape==C_CARILLON||(etape==C_NEF&&!(vus&2048));case N_CORDE:return etape==C_CORDE;case N_ARD1:return !(vus&4096);case N_ARD2:return !(vus&8192);case N_BANC:return !(vus&16384);case N_SORTIE:return !(vus&32768);
 	case I_PUITS:return !(vus&32);case I_P0:return !(vus&64)&&!sourd;case I_P2:return !(vus&128)&&!sourd;case I_P1:return etape==F_BATTANT||etape==F_SERRURE;
 	case I_CLOCHE:return etape==F_PORTE||(etape<F_PORTE&&!(vus&256));case I_VEIL1:case I_VEIL2:return etape>=F_BATTANT;case I_PORTE:return !(vus&512)&&etape<V_FUITE;default:return true;}}
-static const char*nomI(int k){static char b[48];static const char*N[NI]={"Prendre les assiettes","Poser sur la table","Parler à Elior","Parler à Niko et Blue","Parler à elle","Ouvrir la porte","","","Écouter à la porte","Écouter à la porte","Écouter à la porte","Lire l'ardoise","Lire l'ardoise","Lire l'ardoise","Regarder dans le puits","Regarder la cloche","Ouvrir la grille","Regarder la porte","Parler à Angel et Elior","Parler à elle","Écouter à la porte","Regarder les petites cloches","Tirer la corde","Lire l'ardoise","Lire l'ardoise","Regarder le premier rang","Ouvrir la porte","Parler à Elior","Parler à Angel","","Parler à Niko","Ouvrir le meuble","Ouvrir le meuble","Ouvrir le meuble","Ouvrir le meuble","Ouvrir le meuble","Regarder la porte","Ouvrir la porte","","Regarder le tableau","Regarder le tableau","Regarder le tableau","Composer le code","Remonter","Soulever le drap","S'asseoir","Regarder la lampe","Parler à Angel","Parler à Niko","Parler à Blue","","Regarder les clés","Sonner","Lire le registre","Entrer dans l'ascenseur","Monter l'escalier","Regarder le disque","","Prendre la clé","Entrer dans l'ascenseur","Redescendre"};
-	if(k==A_LIT)return Sa.act==1?"Lire la plaque":Sa.act==2?"Se cacher dessous":Sa.u>0?"Reprendre le lit":"Pousser le lit";if(k==T_DYN)return Et.act==1?"Lire la carte":"Se cacher dans l'armoire";if(k==R_ASC&&!(vus&128))return "Regarder l'ascenseur";if(k==K_CINQ||k==I_CAMP2||k==A_CINQ||k==R_CINQ){snprintf(b,48,"Parler à %s",nomC);return b;}if(k==I_VEIL1||k==I_VEIL2){int h=huile[k-I_VEIL1];if(!h)return "Plus d'huile";snprintf(b,48,"Allumer la veilleuse (%d)",h);return b;}if(k==I_P1&&etape==F_SERRURE)return "Crocheter la serrure";if(k==I_CLOCHE&&etape==F_PORTE)return "Accrocher le battant";if(k==N_CARILLON&&etape==C_CARILLON)return "Jouer l'air";return N[k];}
+static const char*nomI(int k){static char b[48];static const char*N[NI]={"Prendre les assiettes","Poser sur la table","Parler à Elior","Parler à Niko et Blue","Parler à elle","Ouvrir la porte","","","Écouter à la porte","Écouter à la porte","Écouter à la porte","Lire l'ardoise","Lire l'ardoise","Lire l'ardoise","Regarder dans le puits","Regarder la cloche","Ouvrir la grille","Regarder la porte","Parler à Angel et Elior","Parler à elle","Écouter à la porte","Regarder les petites cloches","Tirer la corde","Lire l'ardoise","Lire l'ardoise","Regarder le premier rang","Ouvrir la porte","Parler à Elior","Parler à Angel","","Parler à Niko","Ouvrir le meuble","Ouvrir le meuble","Ouvrir le meuble","Ouvrir le meuble","Ouvrir le meuble","Regarder la porte","Ouvrir la porte","","Regarder le tableau","Regarder le tableau","Regarder le tableau","Composer le code","Remonter","Soulever le drap","S'asseoir","Regarder la lampe","Parler à Angel","Parler à Niko","Parler à Blue","","Regarder les clés","Sonner","Lire le registre","Entrer dans l'ascenseur","Monter l'escalier","Regarder le disque","","Prendre la clé","Entrer dans l'ascenseur","Redescendre","","Ramasser"};
+	if(k==A_LIT)return Sa.act==1?"Lire la plaque":Sa.act==2?"Se cacher dessous":Sa.u>0?"Reprendre le lit":"Pousser le lit";if(k==T_ESC&&Et.niv<3)return vus>>18&1?"Ouvrir la grille":"Regarder la grille";if(k==T_FOU)return Et.niv==1?"Ouvrir le tiroir":"Tendre la main";if(k==T_DYN)return Et.act==1?"Lire la carte":"Se cacher dans l'armoire";if(k==R_ASC&&!(vus&128))return "Regarder l'ascenseur";if(k==K_CINQ||k==I_CAMP2||k==A_CINQ||k==R_CINQ){snprintf(b,48,"Parler à %s",nomC);return b;}if(k==I_VEIL1||k==I_VEIL2){int h=huile[k-I_VEIL1];if(!h)return "Plus d'huile";snprintf(b,48,"Allumer la veilleuse (%d)",h);return b;}if(k==I_P1&&etape==F_SERRURE)return "Crocheter la serrure";if(k==I_CLOCHE&&etape==F_PORTE)return "Accrocher le battant";if(k==N_CARILLON&&etape==C_CARILLON)return "Jouer l'air";return N[k];}
 static float flamme[2];
 static void crochete(void){memset(&G,0,sizeof G);for(int i=0;i<4;i++)G.but[i]=hasard(.38f,.88f);snprintf(plan,16,"vue");float s=sinf(MAIS[1][2]),c=cosf(MAIS[1][2]),X=iX[I_P1],Z=iZ[I_P1];vue[0]=X+s*1.0f+c*.95f;vue[1]=1.55f;vue[2]=Z+c*1.0f-s*.95f;vue[3]=X-s*.6f-c*.25f;vue[4]=1.05f;vue[5]=Z-c*.6f+s*.25f;
 	Acteur*n=&ac[NIKO];n->x=X+s*.22f;n->z=Z+c*.22f;n->vx=n->vz=0;n->tourne=true;n->ta=MAIS[1][2]+PI;ac[BLUE].vx=ac[BLUE].vz=0;va(CROCHET);}
@@ -546,7 +555,8 @@ static void finRuse(void){etape=H_CLE;Et.scn=0;libreH();int k=armoireVers(cible)
 static void finEtage(void){libreH();ac[H].x=rep_.x=0;ac[H].z=rep_.z=1.6f;ac[H].a=0;derriere();placeV();Ch.mic=3;tuto=9;sauve(false);}
 static void finCarte(void){libreH();}
 static void finHotel(void){etape=E_FIN4;noir=true;va(FIN);sauve(true);J("FIN atteinte t %.0f prises %d",tJeu,prises);}
-static void guette(float dt){                                      // il voit : ta lampe de très loin, tes gestes de près, et rien derrière lui
+static void guette(float dt){if(Et.ronde<1)Et.ronde=ac[VIDE].z<16?30:3;if(fabsf(ac[VIDE].z-Et.ronde)<4)Et.ronde=Et.ronde>16?3:30;      // il fait des rondes, d'un bout à l'autre
+                                      // il voit : ta lampe de très loin, tes gestes de près, et rien derrière lui
 	Acteur*n=&ac[H],*a=&ac[VIDE];if(!W.on){Et.vu=fmaxf(0,Et.vu-dt);return;}float d=dVide(),q=hypotf(n->vx,n->vz),da=fabsf(angd(a->a,atan2f(n->x-a->x,n->z-a->z))),P=lampeN?22:Et.mode?13:q>2.3f?8:q>.3f?5.2f:3.f;
 	bool v=!Sa.cache&&d<P&&(da<1.05f||(lampeN&&d<6)||(Et.mode&&da<1.9f))&&ligneEt(a->x,a->z,n->x,n->z);
 	if(v){Et.vu=fminf(1,Et.vu+dt*lerp(3.f,.55f,d/P));Et.perd=0;}else{Et.vu=fmaxf(0,Et.vu-dt*.35f);Et.perd+=dt;}
@@ -577,6 +587,7 @@ static bool hotelMaj(float dt){Acteur*n=&ac[H];float q=hypotf(n->vx,n->vz);Et.sa
 	if(y&&Et.saut<=0){Et.vise=true;float c=sinf(camA),e=cosf(camA);Et.vok=false;for(float l=5.2f;l>1;l-=.2f){float X=n->x+c*l,Z=n->z+e*l;if(libre(X,Z)&&(!Et.scn||chDe(X,Z)==cible)){Et.vx=X;Et.vz=Z;Et.vok=true;break;}}}
 	else if(Et.vise){Et.vise=false;if(Et.vok&&Et.saut<=0){J("saut %.1f %.1f -> %.1f %.1f",n->x,n->z,Et.vx,Et.vz);son(S_SAUT,.8f);Et.flash=1;Et.saut=2.6f;n->x=Et.vx;n->z=Et.vz;n->vx=n->vz=0;tuto=0;bruitA(n->x,n->z,4.5f);if(!ligneEt(ac[VIDE].x,ac[VIDE].z,n->x,n->z)){Et.vu*=.4f;Et.perd=1;}}}
 	float a,b;int k=chL(n->x,n->z,&a,&b);Et.act=0;if(a>.3f){if(hypotf(a-2.6f,b-1.4f)<.95f){Et.act=2;Et.k=k;}}else if(!Et.scn)for(int i=0;i<8;i++){float X,Z;chW(i,-.3f,-1.5f,&X,&Z);Z+=chS(i)*.87f;if(hypotf(n->x-X,n->z-Z)<.80f){Et.act=1;Et.k=i;}}
+	Et.fou=false;if(Et.niv<3&&a>.24f&&chDe(n->x,n->z)==k){if(Et.k!=k||Et.dans<=0)Et.dans=0;Et.dans+=dt;Et.k=k;if(Et.dans>.8f&&!(vus>>(9+k)&1)){vus|=1<<(9+k);J("chambre %d vue",k);}if(!(vus>>18&1)&&(Et.niv==1?hypotf(a-3.45f,b-1.15f)<.62f:k==cible&&hypotf(a-1.0f,b-.95f)<.62f)){Et.fou=true;if(Et.act==2){if(hypotf(a-3.45f,b-1.15f)<hypotf(a-2.6f,b-1.4f))Et.act=0;else Et.fou=false;}}}else Et.dans=0;
 	if(Et.scn==1&&a<.6f){float X,Z;chW(cible,.6f,-1.5f,&X,&Z);n->x=X;n->vx=0;}      // il est dans le couloir : on ne sort pas
 	return false;}
 static void npcs(void){met(ELIOR,-3.25f,8,-PI/2);ac[ELIOR].tourne=true;ac[ELIOR].ta=-PI/2;met(NIKO,-2.9f,13.2f,.5f);met(BLUE,-2.5f,14.2f,2.6f);ac[NIKO].cible=BLUE;ac[BLUE].cible=NIKO;met(CINQ,2.6f,12.6f,PI);ac[CINQ].tourne=true;ac[CINQ].ta=-2.4f;}
@@ -592,14 +603,14 @@ static void finAveugle(void){libreH();Sa.nuit=true;Sa.nuitK=1;lampeN=false;ac[H]
 static void finNiko2(void);
 static void finLits(void){libreH();ac[H].x=rep_.x=0;ac[H].z=rep_.z=3.f;ac[H].a=0;derriere();placeV();Sa.force=0;Sa.parle=true;Sa.mt=11;tuto=9;Ch.mic=3;sauve(false);}
 static void finRecep(void){libreH();static const float Q[4][4]={{ANGEL,1.3f,10.4f,2.6f},{NIKO,4.6f,2.6f,.9f},{BLUE,5.2f,3.4f,PI/2},{CINQ,-2.6f,10.1f,-2.2f}};for(int i=0;i<4;i++){int k=Q[i][0];met(k,Q[i][1],Q[i][2],Q[i][3]);ac[k].tourne=true;ac[k].ta=Q[i][3];}ac[H].x=rep_.x;ac[H].z=rep_.z;ac[H].a=0;derriere();sauve(false);tuto=9;}
-static void installe(int e){etape=e;memset(&Sa,0,sizeof Sa);{int v=Et.vues;memset(&Et,0,sizeof Et);if(e==H_CLE)Et.vues=v;}cible=2+chiffre(1)%4;lieuxCle();lampeQ=NIKO;memset(ac,0,sizeof ac);snprintf(plan,16,"auto");W.on=false;porte=0;lampeN=suit=oeil=noir=false;ecoute=ecouteB=0;porteA=porteB=0;prises+=0;ouverte=e==F_CHAPELLE||e==V_FUITE;barr=ouverte;gres=clarte=clarteB=0;oreilles=e>=V_FUITE;yeux=e>=S_AVEUGLE;sourd=e==V_FUITE;cordeL=e>=C_CORDE;micFin();memset(&Ch,0,sizeof Ch);memset(&C,0,sizeof C);
-	scene=e==H_REC?RECEP:e==H_ETAGE||e==H_CLE?ETAGE:e<=E_COULOIR?MAISON:e==E_FINI?ENTREE:e>=C_NEF&&e<=C_CORDE?CHAPELLE:e==S_AVEUGLE?HALL:e==S_EXAM?EXAM:e==S_SOUS?SOUS:e>=S_NIKO?DORT:e>=S_HALL?HALL:FORET;H=e==S_NIKO||(scene>=FORET&&scene<HALL)?NIKO:scene>=RECEP?ELIOR:scene>=HALL?BLUE:ANGEL;charge(scene<HALL?1:scene<RECEP?2:3);noeuds(scene==ETAGE?4:scene==DORT?1:scene==SOUS?2:e==S_AVEUGLE?3:0);lumi=lumiB=e==E_TABLE?1:0;noirF=1.3f;va(JEU);J("installe etape %d scene %d",e,scene);
+static void installe(int e){etape=e;memset(&Sa,0,sizeof Sa);{int v=Et.vues;memset(&Et,0,sizeof Et);if(e==H_CLE)Et.vues=v;}Et.niv=e==H_ET1?1:e==H_ET2?2:3;cible=e==H_ET1?2+(chiffre(2)*5+chiffre(0))%6:e==H_ET2?2+(chiffre(0)*3+chiffre(1))%6:2+chiffre(1)%4;souvP=-1;lieuxCle();lampeQ=NIKO;memset(ac,0,sizeof ac);snprintf(plan,16,"auto");W.on=false;porte=0;lampeN=suit=oeil=noir=false;ecoute=ecouteB=0;porteA=porteB=0;prises+=0;ouverte=e==F_CHAPELLE||e==V_FUITE;barr=ouverte;gres=clarte=clarteB=0;oreilles=e>=V_FUITE;yeux=e>=S_AVEUGLE;sourd=e==V_FUITE;cordeL=e>=C_CORDE;micFin();memset(&Ch,0,sizeof Ch);memset(&C,0,sizeof C);
+	scene=e==H_REC?RECEP:e==H_ETAGE||e==H_CLE||e==H_ET1||e==H_ET2?ETAGE:e<=E_COULOIR?MAISON:e==E_FINI?ENTREE:e>=C_NEF&&e<=C_CORDE?CHAPELLE:e==S_AVEUGLE?HALL:e==S_EXAM?EXAM:e==S_SOUS?SOUS:e>=S_NIKO?DORT:e>=S_HALL?HALL:FORET;H=e==S_NIKO||(scene>=FORET&&scene<HALL)?NIKO:scene>=RECEP?ELIOR:scene>=HALL?BLUE:ANGEL;charge(scene<HALL?1:scene<RECEP?2:3);noeuds(scene==ETAGE?4:scene==DORT?1:scene==SOUS?2:e==S_AVEUGLE?3:0);lumi=lumiB=e==E_TABLE?1:0;noirF=1.3f;va(JEU);J("installe etape %d scene %d",e,scene);
 	if(e==E_TABLE){nAss=0;met(ANGEL,.3f,6.4f,0);npcs();dlg("debut",finDebut);return;}
 	if(scene==MAISON){nAss=5;static const float P[4][3]={{-2.6f,13.7f,PI},{-2.1f,14.4f,PI},{1.75f,12.6f,PI},{0,16.6f,PI}};static const int Q[4]={NIKO,BLUE,ELIOR,CINQ};for(int i=0;i<4;i++)met(Q[i],P[i][0],P[i][1],P[i][2]);met(ANGEL,0,11.9f,PI);met(VIDE,0,1.25f,PI);if(e==E_COULOIR)trajet(R0,7,1,false);derriere();return;}
 	if(scene==ENTREE){met(ANGEL,.3f,2.2f,PI);dlg("entree",finEntree);return;}
 	if(scene==RECEP){Sa.force=2;lampeN=true;lampeQ=ELIOR;met(ELIOR,0,2.6f,0);rep_.x=0;rep_.z=2.6f;Et.asc=Et.ascB=vus>>7&1;Et.ferme=vus>>7&1;if(!(vus&1)){vus|=1;dlg("recep",finRecep);return;}finRecep();return;}
-	if(scene==ETAGE){Sa.force=2;lampeN=false;lampeQ=ELIOR;micDebut();met(ELIOR,0,1.6f,0);if(e==H_CLE){finEtage();return;}if(!(vus>>17&1)){vus|=1<<17;dlg("etage",finEtage);return;}
-		if(vus>>18&1){finEtage();float x,z;chW(cible,2.6f,-1.6f,&x,&z);ac[H].x=rep_.x=x;ac[H].z=rep_.z=z;scareDebut();derriere();return;}finEtage();return;}
+	if(scene==ETAGE){Sa.force=2;lampeN=false;lampeQ=ELIOR;micDebut();met(ELIOR,0,1.6f,0);if(e==H_CLE){finEtage();return;}if(!(vus>>17&1)){vus|=1<<17;dlg(Et.niv==1?"et1":Et.niv==2?"et2":"etage",finEtage);return;}
+		if(Et.niv==3&&vus>>18&1){finEtage();float x,z;chW(cible,2.6f,-1.6f,&x,&z);ac[H].x=rep_.x=x;ac[H].z=rep_.z=z;scareDebut();derriere();return;}finEtage();return;}
 	if(scene==SOUS){memset(&Gr,0,sizeof Gr);lampeN=true;lampeQ=BLUE;Sa.force=2;micDebut();met(BLUE,0,1.4f,0);if(!(vus2&1)){vus2|=1;met(VIDE,3,14.2f,PI);dlg("sous",finSous);return;}finSous();return;}
 	if(scene==EXAM){lampeN=true;lampeQ=BLUE;Sa.force=2;Sa.silF=3;met(BLUE,-2.1f,1.6f,PI/2);if(!(vus2&16)){vus2|=16;dlg("exam",finExamDeb);return;}finExamDeb();return;}
 	if(e==S_AVEUGLE){Sa.force=2;Sa.nv=1;micDebut();met(BLUE,-4.9f,7.3f,PI/2);Sa.nuit=true;Sa.nuitK=1;if(!(vus2&32)){vus2|=32;dlg("aveugle",finAveugle);return;}finAveugle();return;}
@@ -610,11 +621,12 @@ static void installe(int e){etape=e;memset(&Sa,0,sizeof Sa);{int v=Et.vues;memse
 	if(e==V_FUITE){micDebut();Ch.mic=3;campe();lampeN=suit=true;sonne|=3;rep_.x=12;rep_.z=47.4f;met(NIKO,12,47.4f,PI);met(BLUE,11.2f,46.9f,PI);placeV();if(!(vus&131072)){vus|=131072;huile[0]=huile[1]=2;W.on=false;dlg("fuite",finFuite);return;}derriere();return;}
 	campe();met(NIKO,.35f,1.6f,0);met(BLUE,-.45f,1.7f,0);if(e==F_DEP){dlg("foret",finForet);return;}
 	suit=lampeN=true;if(e==F_PORTE)porte=5;met(VIDE,-2,38,0);if(ouverte){met(VIDE,0,14,0);trajet(R2,6,1,true);}else trajet(R1,8,5,false);}
-static void reprend(void){vus=sv.vus;sonne=sv.sonne&255;vus2=sv.sonne>>8;huile[0]=sv.huile[0];huile[1]=sv.huile[1];prises=sv.prises;tJeu=sv.t;micSeuil=sv.seuil;strcpy(nomC,sv.nom);bool dep=sv.etape==F_DEP;if(sv.fini){if(sv.etape==E_FIN3)zone3();else if(sv.etape==E_FIN1){etape=S_HALL;sourd=false;va(TITRE);noir=true;}else installe(sv.etape==E_FIN2?S_SOUS:C_NEF);return;}      // partie finie avec une ancienne démo : on enchaîne
+static void reprend(void){vus=sv.vus;sonne=sv.sonne&255;vus2=sv.sonne>>8;huile[0]=sv.huile[0]&255;huile[1]=sv.huile[1]&255;souv=sv.huile[0]>>8;zmax_=sv.huile[1]>>8;prises=sv.prises;tJeu=sv.t;micSeuil=sv.seuil;strcpy(nomC,sv.nom);bool dep=sv.etape==F_DEP;if(sv.fini){if(sv.etape==E_FIN3||sv.etape==E_FIN4)zone3();else if(sv.etape==E_FIN1){etape=S_HALL;sourd=false;va(TITRE);noir=true;}else installe(sv.etape==E_FIN2?S_SOUS:C_NEF);return;}      // partie finie avec une ancienne démo : on enchaîne
 	float X=sv.x,Z=sv.z;installe(dep?F_BATTANT:sv.etape);if(dep){etape=F_DEP;W.on=false;ac[VIDE].la=false;}
 	bool pos=scene<=HALL?etape!=S_AVEUGLE:scene==SOUS||scene==RECEP||(scene==ETAGE&&!Et.scn);if(pos){ac[H].x=rep_.x=X;ac[H].z=rep_.z=Z;}rep_.etape=etape;if(scene==SOUS||scene==ETAGE){placeV();derriere();sauve(false);}if(suit){ac[BLUE].x=X-.6f;ac[BLUE].z=Z-.7f;}if(scene>=HALL)return;if(scene==CHAPELLE||etape==V_FUITE)placeV();else if(scene==FORET&&!ouverte&&Z>25&&W.on){met(VIDE,-12,28.6f,0);trajet(R1,8,7,false);}W.pause=fmaxf(W.pause,3);derriere();}
-static bool peutCont(void){return svOK&&(!sv.fini||sv.etape==E_FINI||sv.etape==E_FIN1||sv.etape==E_FIN2||sv.etape==E_FIN3);}
-static int lues;static void neuf(void){entendu=false;lues=0;vus=vus2=sonne=prises=0;huile[0]=huile[1]=2;tJeu=0;}
+static bool peutCont(void){return svOK&&(!sv.fini||sv.etape==E_FINI||sv.etape==E_FIN1||sv.etape==E_FIN2||sv.etape==E_FIN3||sv.etape==E_FIN4);}
+static int zmaxS(void){int a=svOK?sv.huile[1]>>8:0,b=svOK?zoneDe(sv.etape):0;return a>b?a:b;}
+static int lues;static void neuf(void){souv=0;zmax_=svOK?zmaxS():0;entendu=false;lues=0;vus=vus2=sonne=prises=0;huile[0]=huile[1]=2;tJeu=0;}
 static void finPorte2(void){vus|=128;libreH();}static void finPorte0(void){vus|=64;libreH();}
 static void finChapelle(void){installe(C_NEF);}
 static void finMelodie(void){etape=C_CARILLON;vus|=2048;libreH();rep_.x=-3.3f;rep_.z=15.1f;sauve(false);}
@@ -627,9 +639,15 @@ static void finFic(void){libreH();Sa.force=0;}
 static void finPlaque(void){libreH();ac[H].a=-PI/2;derriere();}
 static void zone3(void){vus=0;etape=H_REC;sourd=false;noir=true;va(TITRE);}
 static void finMains(void){zone3();}
+static void commence(int z){int q=sv.huile[0]>>8;neuf();souv=q;micSeuil=sv.seuil;strcpy(nomC,sv.nom);J("zone choisie %d",z);if(!z){va(NOIR);return;}if(z==3){zone3();return;}sonne=z>1?3:0;etape=z==1?F_DEP:S_HALL;sourd=false;noir=true;va(TITRE);}      // rejouer une zone : on garde les choses trouvées
 static void finSonn(void){Et.ascB=1;libreH();sauve(false);}
 static void finCab(void){ac[H].x=-2;ac[H].z=11.6f;libreH();sauve(false);}
-static void finMonte(void){passeVers(H_ETAGE,false);}
+static void finMonte(void){vus&=511;passeVers(H_ET1,false);}
+static void finMonte2(void){vus&=511;passeVers(etape==H_ET1?H_ET2:H_ETAGE,true);}
+static void finFou(void){libreH();rep_.x=ac[H].x;rep_.z=ac[H].z;rep_.etape=etape;Et.fige=false;Et.mode=Et.sait=false;Et.vu=0;W.on=true;met(VIDE,0,etape==H_ET1&&rep_.z>9?1.8f:rep_.z<17?31:3,rep_.z<17&&etape!=H_ET1?PI:0);Ch.but=Ch.vite=false;Ch.calc=0;W.pause=2;if(etape==H_ET2)bruitA(ac[H].x,ac[H].z,60);sauve(false);}
+static void finTiroir(void){libreH();}
+static int souvG;static void finSouv2(void){libreH();}static void finSouv(void){char b[10];if(nSouv(0,NSOUV)==NSOUV){dlg("memo3",finSouv2);return;}if(nSouv(souvG*6,souvG*6+6)==6){snprintf(b,10,"memo%d",souvG);dlg(b,finSouv2);return;}libreH();}
+static void prendSouv(int i){souv|=1<<i;souvG=i/6;son(S_BIP,.6f);char b[10];snprintf(b,10,"chose%d",i);J("chose %d prise",i);if(!memcmp(sv.m,"ALS1",4)&&svOK){sv.huile[0]=(sv.huile[0]&255)|souv<<8;ecritFond();}dlg(b,finSouv);}
 static void finLift0(void){Et.vues|=256;libreH();}
 static void finLit(void){installe(S_SOUS);}
 static void finGrille(void){installe(S_EXAM);}
@@ -658,8 +676,10 @@ static void agit(int k){Acteur*n=&ac[H];n->vx=n->vz=0;n->tourne=true;n->ta=atan2
 	case X_DRAP:vus2|=8;dlg("drap",finVu);break;case X_LAMPE:vus2|=128;dlg("lampexam",finVu);break;case X_CHAISE:n->x=0;n->z=3;n->ta=0;dlg("chaise",lettresDebut);break;
 	case R_ANGEL:vus|=2;dlg("rangel",finVu);break;case R_NIKO:vus|=4;dlg("rniko",finVu);break;case R_BLUE:vus|=8;dlg("rblue",finVu);break;case R_CINQ:vus|=16;dlg("rcinq",finVu);break;case R_CLES:vus|=32;dlg("rcles",finVu);break;case R_REG:vus|=64;dlg("rreg",finVu);break;case R_DISQ:vus|=512;dlg("rdisq",finVu);break;
 	case R_SONN:vus|=128;dlg("rsonn",finSonn);break;case R_ASC:if(!(vus&128))dlg("rascf",finVu);else{vus|=256;dlg("rasc",finCab);}break;case R_ESC:if(vus&256)dlg("rmonte",finMonte);else dlg("resc",finVu);break;
-	case T_DYN:if(Et.act==1){chNum=Et.k;char b[10];snprintf(b,10,"carte%d",(Et.k-cible+8)&7);vus|=1<<(9+Et.k);dlg(b,finCarte);}else{son(S_ARMOIRE,.6f);bool vu=Et.mode&&Et.perd<1.f;entreArm(Et.k);Et.sait=vu;tuto=0;if(vu)J("il t'a vu entrer");else if(!Et.scn&&!Et.mode&&!(Et.vues>>Et.k&1)){Et.vues|=1<<Et.k;rep_.x=Sa.sx;rep_.z=Sa.sz;float x=n->x,z=n->z;n->x=Sa.sx;n->z=Sa.sz;sauve(false);n->x=x;n->z=z;}}break;
-	case T_CLE:dlg("tcle",finCleA);break;case T_ESC:Et.vues|=512;dlg("tesc",finVu);break;case T_LIFT:if(etape==H_CLE){W.on=false;micFin();dlg("tlift",finHotel);}else dlg("tliftf",finLift0);break;
+	case G_SOUV:prendSouv(souvP);break;
+	case T_FOU:chNum=Et.k;if(Et.k==cible){vus|=1<<18;Et.fou=false;W.on=false;dlg(Et.niv==1?"et1cle":"et2cle",finFou);}else{char b[10];snprintf(b,10,"tiroir%d",Et.k%4);sonT(S_ARMOIRE,.7f,1.4f);bruitT=1.2f;bruitA(n->x,n->z,9);dlg(b,finTiroir);}break;
+	case T_DYN:if(Et.act==1&&Et.niv<3){chNum=Et.k;dlg(Et.niv==1?Et.k&1?"porteA":"porteB":Et.k&1?"porteC":"porteD",finCarte);}else if(Et.act==1){chNum=Et.k;char b[10];snprintf(b,10,"carte%d",(Et.k-cible+8)&7);vus|=1<<(9+Et.k);dlg(b,finCarte);}else{son(S_ARMOIRE,.6f);bool vu=Et.mode&&Et.perd<1.f;entreArm(Et.k);Et.sait=vu;tuto=0;if(vu)J("il t'a vu entrer");else if(!Et.scn&&!Et.mode&&!(Et.vues>>Et.k&1)){Et.vues|=1<<Et.k;rep_.x=Sa.sx;rep_.z=Sa.sz;float x=n->x,z=n->z;n->x=Sa.sx;n->z=Sa.sz;sauve(false);n->x=x;n->z=z;}}break;
+	case T_CLE:dlg("tcle",finCleA);break;case T_ESC:if(Et.niv<3&&vus>>18&1){W.on=false;micFin();dlg(Et.niv==1?"monte1":"monte2",finMonte2);break;}Et.vues|=512;dlg(Et.niv==1?"grille1":Et.niv==2?"grille2":"tesc",finVu);break;case T_LIFT:if(etape==H_CLE){W.on=false;micFin();dlg("tlift",finHotel);}else dlg(Et.niv<3?"tliftm":"tliftf",finLift0);break;
 	case A_EXAM:vus|=1<<30;dlg("examen",finVu);break;case A_PORTE:if(etape==S_CLE){son(S_OUVRE,.8f);passeVers(S_NIKO,true);}else dlg("verrou",finVu);break;
 	case A_LIT:if(Sa.act==3)pousDebut();else if(Sa.act==2){Sa.cache=true;Sa.sx=n->x;Sa.sz=n->z;Sa.cam=0;n->x=litX(Sa.lit);n->z=litZ(Sa.lit);n->tourne=false;son(S_FEUILLES,.35f);tuto=0;}
 		else{lues|=1<<Sa.lit;if(Sa.lit==LB)dlg("plaqueB",finPlaque);else if(LITS[Sa.lit]=='V')dlg("plaqueV",finPlaque);else{char b[12];static int q;snprintf(b,12,"plaque%d",q++%5);dlg(b,finPlaque);}}break;
@@ -722,10 +742,11 @@ static void majLibre(float dt){
 		if(n->z<7.4f&&fabsf(n->x)<4){W.on=false;micFin();dlg("retour",finRetour);return;}}
 	if(etape>=F_BATTANT&&etape<=F_CHAPELLE&&!(vus&1024)&&hypotf(n->x+12,n->z-27)<5.8f){vus|=1024;dlg("hameau",finVu);return;}
 	if(Sa.nuit&&!Sa.jadis&&(E.x||E.z)&&hypotf(n->vx,n->vz)>.8f&&fabsf(n->x-nx0)+fabsf(n->z-nz0)<.006f&&Sa.cogne<=0){Sa.cogne=.7f;son(S_CHOC,.35f);bruitA(n->x,n->z,3.5f);}      // on se cogne sans voir quoi
+	souvP=-1;if(etape!=S_AVEUGLE&&etape!=V_FUITE&&!Sa.jadis){float m=1.2f;for(int i=0;i<NSOUV;i++){float x,z;if(!souvOu(i,&x,&z))continue;float d=hypotf(x-ac[H].x,z-ac[H].z);if(d<m){m=d;souvP=i;}}}
 	if(scene>=RECEP){if(hotelMaj(dt))return;}else if(scene>=HALL&&sanaMaj(dt))return;
 	float dv=dVide();
 	if(W.on){if(dv<.74f&&!Sa.cache){pris();return;}if(H==NIKO&&dv<4.5f)n->peur=fmaxf(n->peur,.3f);if(dv<9&&(tCoeur-=dt)<0){tCoeur=lerp(.62f,1.5f,clampf((dv-1.2f)/7,0,1));son(S_COEUR,lerp(.95f,.25f,clampf(dv/9,0,1)));}}
-	inter=0;if(Sa.jadis||Sa.cache||Et.vise)return;iX[A_LIT]=iX[T_DYN]=n->x;iZ[A_LIT]=iZ[T_DYN]=n->z;float m=9;for(int i=0;i<NI;i++)if(dispo(i)){float q=hypotf(n->x-iX[i],n->z-iZ[i]);if(q<iR[i]&&q<m){m=q;inter=i+1;}}
+	inter=0;if(Sa.jadis||Sa.cache||Et.vise)return;iX[A_LIT]=iX[T_DYN]=iX[T_FOU]=n->x;iZ[A_LIT]=iZ[T_DYN]=iZ[T_FOU]=n->z;if(souvP>=0){float x,z;souvOu(souvP,&x,&z);iX[G_SOUV]=x;iZ[G_SOUV]=z;}float m=9;for(int i=0;i<NI;i++)if(dispo(i)){float q=hypotf(n->x-iX[i],n->z-iZ[i]);if(q<iR[i]&&i==G_SOUV)q=-1;if(q<iR[i]&&q<m){m=q;inter=i+1;}}
 	if(E.ok&&inter)agit(inter-1);}
 static bool est(const char*s){return !strcmp(plan,s);}
 static void cadreC(float x,float y,float z,float lx,float ly,float lz){cam.x=x;cam.y=y;cam.z=z;cam.lx=lx;cam.ly=ly;cam.lz=lz;}
@@ -735,7 +756,7 @@ static void majCam(float dt){
 	{int k=(int)(temps/2.5f)%8;static const int Q[8]={ANGEL,ANGEL,ANGEL,CINQ,CINQ,VIDE,VIDE,ANGEL};static const float P[8][5]={{0,1.15f,1.45f,1.35f},{.2f,2.7f,1.2f,.85f},{.3f,-2.7f,1.3f,.85f},{0,1.15f,1.45f,1.35f},{.3f,2.6f,1.2f,.85f},{.2f,3.2f,1.4f,1.1f},{.1f,1.3f,2.0f,1.92f},{.3f,3.0f,1.3f,1.0f}};
 	memset(ac,0,sizeof ac);met(Q[k],0,3.4f,0);if(k==7){met(ELIOR,.75f,3.3f,0);met(NIKO,-.8f,3.3f,0);met(CINQ,-1.5f,3.2f,0);met(BLUE,1.5f,3.2f,0);}scene=FORET;H=NIKO;lumi=1;etat=JEU;D.on=true;D.plein=false;cadreC(P[k][0]*2,P[k][2],3.4f+P[k][1],0,P[k][3],3.4f);return;}
 #endif
-	if(etat==MENU||etat==MICRO||etat==NOMME){float a=sinf(temps*.11f);cadreC(-.6f+a*.35f,1.15f,6.6f+t*.0f,.5f+a*.2f,1.75f,14);return;}
+	if(etat==MENU||etat==ZONES||etat==MICRO||etat==NOMME){float a=sinf(temps*.11f);cadreC(-.6f+a*.35f,1.15f,6.6f+t*.0f,.5f+a*.2f,1.75f,14);return;}
 	if(etat==PRIS){Acteur*q=&ac[VIDE];float a=atan2f(n->x-q->x,n->z-q->z),k=clampf(t/1.1f,0,1);float y=hTete(H);cadreC(n->x+sinf(a)*(.55f-.2f*k),y+.05f,n->z+cosf(a)*(.55f-.2f*k),q->x,1.55f+.42f*k,q->z);return;}
 	if(!D.on&&etat==JEU&&Sa.cache&&scene==ETAGE){float x,z,X,Z,a=Et.cam;chW(Et.arm,2.6f,1.80f,&x,&z);chW(Et.arm,2.6f-sinf(a)*2,1.80f-cosf(a)*2,&X,&Z);float u=Et.scn==2&&!ac[VIDE].n?clampf(Et.t*1.4f,0,1):0;u=u*u*(3-2*u);cadreC(x,lerp(1.52f,1.60f,u),z,lerp(X,ac[VIDE].x,u),lerp(1.46f,1.99f,u),lerp(Z,ac[VIDE].z,u));return;}
 	if(!D.on&&etat==JEU&&Sa.cache){float X=litX(Sa.lit),Z=litZ(Sa.lit),q=X<0?1:-1;Sa.cam=clampf(Sa.cam+E.cam*dt*1.6f*1.f,-1.1f,1.1f);cadreC(X+q*.55f,.25f,Z,X+q*(.55f+cosf(Sa.cam)),.33f,Z-q*sinf(Sa.cam));return;}
@@ -780,6 +801,7 @@ static void prepDyn(void){dynB^=1;dynN=0;float a=atan2f(cam.lx-cam.x,cam.lz-cam.
 	{float f=.9f+.05f*sinf(temps*9)+.04f*sinf(temps*23);u8 q[4]={255,190,96,0};
 		if(scene==MAISON&&lumi>.05f){q[3]=74*lumi;v6(0,2.15f,8.4f,rx*1.0f,0,rz*1.0f,0,.8f,0,T_HALO,q);q[3]=66*f*lumi;v6(0,2.45f,14.2f,rx*1.3f,0,rz*1.3f,0,.8f,0,T_HALO,q);q[3]=60*lumi;v6(-.86f,2.05f,2.7f,rx*.5f,0,rz*.5f,0,.5f,0,T_HALO,q);}
 		if(lampeN&&ac[lampeQ].la&&!Sa.cache&&Sa.jk<.5f){const Acteur*l=&ac[lampeQ];float b=l->a;q[3]=90*f;v6(l->x+sinf(b)*.42f-cosf(b)*.25f,.85f,l->z+cosf(b)*.42f+sinf(b)*.25f,rx*.6f,0,rz*.6f,0,.6f,0,T_HALO,q);}
+		if(etape!=S_AVEUGLE&&etape!=V_FUITE&&Sa.jk<.5f&&!Sa.cache)for(int i=0;i<NSOUV;i++){float x,z;if(!souvOu(i,&x,&z)||hypotf(x-cam.x,z-cam.z)>13)continue;float b=powf(.5f+.5f*sinf(temps*1.7f+i*2.1f),3);u8 m[4]={214,190,130,(int)(46+150*b)};plat(x,z,0,.34f,.34f,T_HALO,m);v6(x,.10f,z,rx*(.05f+.10f*b),0,rz*(.05f+.10f*b),0,.05f+.10f*b,0,T_HALO,m);m[3]=255*b;v6(x,.10f,z,rx*.16f*b,0,rz*.16f*b,0,.006f,0,T_BLANC,m);v6(x,.10f,z,rx*.006f,0,rz*.006f,0,.16f*b,0,T_BLANC,m);}      // un petit reflet, par moments
 		if(Et.vise&&Et.vok){float b=.75f+.25f*sinf(temps*9);u8 m[4]={120,214,170,(int)(170*b)};plat(Et.vx,Et.vz,0,.55f,.55f,T_HALO,m);plat(Et.vx,Et.vz,0,.30f,.30f,T_ROND,m);m[3]=90*b;v6(Et.vx,.9f,Et.vz,rx*.26f,0,rz*.26f,0,.95f,0,T_HALO,m);}
 		if(scene>=RECEP&&Et.asc>.02f){u8 m[4]={255,206,120,(int)(90*Et.asc)};v6(scene==RECEP?-2:0,1.3f,scene==RECEP?12.9f:32.9f,1.3f,0,0,0,1.5f,0,T_HALO,m);plat(scene==RECEP?-2:0,scene==RECEP?12.2f:32.2f,0,1.3f,1.2f,T_HALO,m);}
 		if(scene==ETAGE){u8 m[4]={255,190,110,70};v6(.0f,2.72f,32.85f,.5f,0,0,0,.25f,0,T_HALO,m);}
@@ -794,21 +816,25 @@ static bool cacheB(float d){float hx=ac[H].x-cam.x,hz=ac[H].z-cam.z,l=hypotf(hx,
 static void silhouette(float x,float z,float a){                    // autrefois, il était assis là. À chaque regard, sa tête se tourne un peu plus
 	Pose p={0};p.bas=-.36f;p.lp[0]=p.lp[1]=1.42f;p.lk[0]=p.lk[1]=1.38f;p.tx=.10f;p.ap[0]=p.ap[1]=.50f;p.ae[0]=p.ae[1]=.70f;p.hz=.2f;p.hy=scene==EXAM?1.35f*Sa.tourn:clampf(angd(a,atan2f(cam.x-x,cam.z-z)),-1.5f,1.5f)*clampf((Sa.nv-1)*.34f,0,1);if(scene==EXAM){p.ap[0]=lerp(.5f,.75f,Sa.bras);p.ar[0]=1.35f*Sa.bras;p.ae[0]=lerp(.7f,.05f,Sa.bras);}C3D_Mtx m=at(x,0,z,a,1);if(scene!=HALL)dess(mChaise,&m);
 	m=at(x,0,z,a,TAILLE[VIDE]);bool s=ac[VIDE].assis;ac[VIDE].assis=true;dessPerso(VIDE,&m,&p,0,scene==EXAM?Sa.silF:0);ac[VIDE].assis=s;}
+static void teinteH(void){if(Et.niv==1)teinte(1.10f,.98f,.84f,0,0,0);else if(Et.niv==2)teinte(.86f,.94f,1.14f,0,0,0);else teinte(1,1,1,0,0,0);}
+static bool souvOu(int i,float*x,float*z){if(SP[i].sc!=scene||(souv>>i&1))return false;if(scene==ETAGE){if(SP[i].k/10!=Et.niv)return false;chW(SP[i].k%10,SP[i].x,SP[i].z,x,z);return true;}*x=SP[i].x;*z=SP[i].z;return true;}
+static int chaiseR(int k){return Et.niv!=2?0:k==cible?2:k==(cible+3)%8?3:k==(cible+5)%8?1:0;}      // au deuxième : 1 la chaise est dans la chambre, 2 dans la glace
 static void meubleH(int k,bool pers){                                // une chambre et son armoire ; pers : aussi les personnages, pour le reflet
 	float x,z,a=chS(k)>0?0:PI;chW(k,0,0,&x,&z);C3D_Mtx c=at(x,0,z,a,1),o,p;dess(mChambre,&c);o=fils(&c,2.6f,0,1.86f,0,0,0);dess(mArm,&o);bool ici=Sa.cache&&Et.arm==k;float v=ici?.05f:.0f;p=fils(&o,-.66f,0,-.02f,0,v,0);dess(mArP[0],&p);p=fils(&o,.66f,0,-.02f,0,-v,0);dess(mArP[1],&p);
-	if(k==cible){p=fils(&c,3.92f,0,-1.72f,0,PI/2,0);dess(mChariot,&p);if(!(vus>>18&1)){p=fils(&p,-.26f,.785f,.20f,PI/2,.4f,0);teinte(1.3f,1.2f,1,.05f,.04f,.02f);dess(mCleA,&p);teinte(1,1,1,0,0,0);}}
-	if(pers)for(int i=0;i<NA;i++){Acteur*q=&ac[i];if(!q->la||(i==H&&Sa.cache)||chDe(q->x,q->z)!=k)continue;c=at(q->x,0,q->z,q->a,TAILLE[i]);dessPerso(i,&c,&q->p,q->voile,i==VIDE?2:q->peur>0?2:q->clin<0?1:0);}}
+	if(chaiseR(k)>>pers&1){p=fils(&c,1.0f,0,.95f,0,2.6f,0);dess(mChaise,&p);}
+	if(Et.niv==3&&k==cible){p=fils(&c,3.92f,0,-1.72f,0,PI/2,0);dess(mChariot,&p);if(!(vus>>18&1)){p=fils(&p,-.26f,.785f,.20f,PI/2,.4f,0);teinte(1.3f,1.2f,1,.05f,.04f,.02f);dess(mCleA,&p);teinte(1,1,1,0,0,0);}}
+	if(pers)for(int i=0;i<NA;i++){Acteur*q=&ac[i];if(!q->la||(i==H&&Sa.cache)||chDe(q->x,q->z)!=k)continue;bool g=i==H&&Et.fige;c=at(q->x,0,q->z,g?atan2f(cam.x-q->x,2*mirZ-cam.z-q->z):q->a,TAILLE[i]);teinte(1,1,1,0,0,0);dessPerso(i,&c,&q->p,q->voile,i==VIDE?2:g?0:q->peur>0?2:q->clin<0?1:0);teinteH();}}
 static void lumH(bool m_){const Acteur*l=&ac[lampeQ];float f=.92f+.05f*sinf(temps*9)+.05f*sinf(temps*23),b=l->a,z=l->z+cosf(b)*.4f;bool cab=D.on&&ac[H].z>32.7f&&scene==ETAGE;
 	if(lampeN&&!Sa.cache){lum(.20f,.225f,.27f,.10f);lampe_(l->x+sinf(b)*.4f,1.25f,m_?2*mirZ-z:z,7.2f,1.5f*f,1.12f*f,.74f*f);}else{lum(.32f,.37f,.48f,.15f);lampe_(0,2.3f,33.3f,cab?4:7.5f,.55f,.42f,.24f);if(scene==RECEP)lampe_(-2,2.3f,13,6.5f,.55f*Et.asc,.42f*Et.asc,.24f*Et.asc);}}
 static void cabine_(float x,float z){C3D_Mtx c=at(x,0,z+.10f,0,1);if(Et.asc>.01f||D.on)dess(mCabine,&c);c=at(x-1-Et.asc*.97f,0,z+.08f,0,1);dess(mAsP,&c);c=at(x+Et.asc*.97f,0,z+.08f,0,1);dess(mAsP,&c);}
 static void hotel(C3D_Mtx m){
 	C3D_FVUnifSet(GPU_VERTEX_SHADER,uLdir,-.30f,.86f,-.40f,0);teinte(1,1,1,0,0,0);C3D_FVUnifSet(GPU_VERTEX_SHADER,uFog,5,scene==RECEP?1/22.f:1/24.f,1,0);lumH(false);
 	if(scene==RECEP){dess(mRecep,&m);cabine_(-2,13);}
-	else{int k=chDe(cam.x,cam.z);float av=cosf(atan2f(cam.lx-cam.x,cam.lz-cam.z));bool cab=cam.z>32.9f;
+	else{teinteH();int k=chDe(cam.x,cam.z);float av=cosf(atan2f(cam.lx-cam.x,cam.lz-cam.z));bool cab=cam.z>32.9f;
 		for(int b=0;b<4;b++){float a=b*8,e=b==3?33:a+8;if(k>=0?(cam.z<a-3||cam.z>e+3):(av>.35f&&e<cam.z-.5f)||(av<-.35f&&a>cam.z+.5f))continue;dess(mEtage[b],&m);}
 		if(cam.z>18||cab)cabine_(0,33);
-		if(k<0)for(int i=0;i<8;i++){float x,z;chW(i,0,-1.5f,&x,&z);float d=z-cam.z;if(fabsf(d)>8.5f||(av>.5f&&d<-2.6f)||(av<-.5f&&d>2.6f))continue;meubleH(i,false);}
-		else{meubleH(k,false);mirZ=CHZ[k>>1]-chS(k)*2.5f;mir=true;cullN();lumH(true);meubleH(k,true);mir=false;cullN();lumH(false);}}
+		if(k<0)for(int i=0;i<8;i++){float x,z;chW(i,0,-1.5f,&x,&z);float d=z-cam.z;if(fabsf(d)>8.5f||(av>.5f&&d<-2.6f)||(av<-.5f&&d>2.6f))continue;meubleH(i,false);C3D_Mtx q=at(chS(i)*1.5f,0,z,chS(i)>0?-PI/2:PI/2,1);q=fils(&q,.87f,1.51f,.02f,0,0,0);dess(mChf[Et.niv-1],&q);}
+		else{meubleH(k,false);mirZ=CHZ[k>>1]-chS(k)*2.5f;mir=true;cullN();lumH(true);meubleH(k,true);mir=false;cullN();lumH(false);}teinte(1,1,1,0,0,0);}
 	float f=.92f+.05f*sinf(temps*9)+.05f*sinf(temps*23);if(lampeN&&!Sa.cache){lum(.27f,.30f,.34f,.16f);C3D_FVUnifSet(GPU_VERTEX_SHADER,uLcol,.62f*f,.48f*f,.32f*f,0);}else lum(.34f,.39f,.50f,.18f);}
 static void sana(C3D_Mtx m){
 	if(scene>=RECEP){hotel(m);return;}
@@ -897,7 +923,8 @@ static void haut2D(void){
 	return;
 #endif
 	C3D_DepthTest(false,GPU_ALWAYS,GPU_WRITE_COLOR);C3D_AlphaTest(false,GPU_ALWAYS,0);C3D_AlphaBlend(GPU_BLEND_ADD,GPU_BLEND_ADD,GPU_SRC_ALPHA,GPU_ONE_MINUS_SRC_ALPHA,GPU_SRC_ALPHA,GPU_ONE_MINUS_SRC_ALPHA);
-	if(etat==MENU){bordN(.75f,CO(4,5,10,0));titre(28,clampf(tEtat-.8f,0,1));if(fmodf(temps,1.6f)<1.15f)txtO(200,188,.86f,PALE,C_,peutCont()?"A : continuer     X : nouvelle partie":"A : commencer");txtO(6,222,.6f,CO(170,176,196,255),G_,"Un jeu de DidiKaria");txtO(394,222,.6f,CO(170,176,196,255),D_,"Démo " VERSION);R_(0,0,400,240,CO(2,2,6,255*clampf(1-tEtat/1.4f,0,1)));return;}
+	if(etat==ZONES){bordN(.85f,CO(4,5,10,0));titre(28,1);int q=svOK?sv.huile[0]>>8:0,n=0;for(int i=0;i<NSOUV;i++)n+=q>>i&1;char b[48];snprintf(b,48,n==1?"1 chose de la maison sur 18":"%d choses de la maison sur 18",n);txtO(200,188,.78f,PALE,C_,"Les choses déjà trouvées restent trouvées.");txtO(200,210,.70f,OR_,C_,b);return;}
+	if(etat==MENU){bordN(.75f,CO(4,5,10,0));titre(28,clampf(tEtat-.8f,0,1));if(fmodf(temps,1.6f)<1.15f)txtO(200,188,.86f,PALE,C_,peutCont()?zmaxS()>0?"A : continuer    X : nouvelle    Y : zones":"A : continuer     X : nouvelle partie":"A : commencer");txtO(6,222,.6f,CO(170,176,196,255),G_,"Un jeu de DidiKaria");txtO(394,222,.6f,CO(170,176,196,255),D_,"Démo " VERSION);R_(0,0,400,240,CO(2,2,6,255*clampf(1-tEtat/1.4f,0,1)));return;}
 	if(etat==MICRO){R_(0,0,400,240,CO(2,2,6,150+40*clampf(tEtat,0,1)));txtO(200,84,1.05f,PALE,C_,"Ne fais aucun bruit.");txtO(200,114,.78f,CO(176,182,200,255),C_,"Le jeu écoute la pièce où tu es.");R_(0,0,400,240,CO(2,2,6,255*clampf(tEtat-3.4f,0,1)));return;}
 	if(etat==NOMME){R_(0,0,400,240,CO(2,2,6,255));float a=clampf(tEtat/.8f,0,1);txt(200,70,.86f,CO(232,226,214,255*a),C_,360,"Il y a un an, elle n'était personne.\nVous lui avez donné une chaise,\net un prénom.");txt(200,150,.86f,CO(214,170,96,255*a),C_,0,"Lequel ?");return;}
 	if(etat==NOIR){R_(0,0,400,240,CO(0,0,0,255));return;}
@@ -931,6 +958,7 @@ static void haut2D(void){
 		if(q)txt(18,164,.80f,NC[D.qui],G_,0,"%s",NOM[D.qui]);txt(q?18:200,q?182:176,.78f,q?CO(240,238,234,255):CO(184,190,208,255),q?G_:C_,364,"%.*s",n,D.t);if(D.a>=D.n&&fmodf(temps,.8f)<.5f)C2D_DrawTriangle(378,225,OR_,388,225,OR_,383,231,OR_,.5f);}
 	if(D.on&&Et.num>0&&scene==ETAGE&&ac[H].z>32.7f){cadre(172,20,56,46,CO(20,14,10,255),CO(200,156,80,255));txt(200,24,1.5f,CO(255,190,90,255),C_,0,"%d",Et.num);}
 	if(etat==JEU&&!D.on&&scene==ETAGE&&Et.vu>.03f&&!Sa.cache){float k=Et.vu;u32 c=Et.mode?CO(238,92,104,255):CO(230,214,150,255);R_(160,14,80,4,CO(20,20,30,220));R_(160,14,80*k,4,c);C2D_DrawEllipseSolid(188,20,.5f,24,12,c);C2D_DrawCircleSolid(200,26,.5f,4,CO(10,10,16,255));}
+	if(etat==JEU&&!D.on&&Et.niv==1&&scene==ETAGE&&Et.dans>.7f&&!(vus>>18&1)){static const char*const O[8]={"Violette, et tabac froid.","Violette.","Savon.","Tabac froid.","Violette, et poussière.","Tabac froid, et cire.","Lavande.","Rien. Même pas la poussière."};bool c=Et.odeur>.62f;txtO(200,34,.80f,CO(150,206,150,255*clampf(Et.dans-.7f,0,1)),C_,c?"Du camphre. Il couvre tout le reste.":O[(Et.k-cible+8)&7]);}
 	if(etat==JEU&&!D.on&&scene==ETAGE&&Sa.cache){
 		if(Et.scn==1)txtO(200,212,.72f,PALE,C_,"Il arrive.");else if(Et.scn==2)txtO(200,212,.78f,CO(238,120,120,255),C_,Et.t>.6f?"Retiens ton souffle.":"");
 		else if(Et.scn==4){if(Et.t>9)txtO(200,24,.78f,CO(134,200,140,255),C_,"L'odeur n'est pas partie.");if(Et.t>2)txtO(200,212,.72f,PALE,C_,"A : sortir     Y : sauter ailleurs");}
@@ -947,14 +975,14 @@ static void haut2D(void){
 		else if(tuto>0&&scene>=RECEP)txtO(200,212,.62f,CO(214,218,230,255*clampf(tuto,0,1)),C_,scene==RECEP?"X : allumer ou éteindre la lampe":"Il te voit, maintenant.   X : lampe   Y maintenu : sauter");
 		else if(tuto>0)txtO(200,212,.62f,CO(214,218,230,255*clampf(tuto,0,1)),C_,etape==V_FUITE?"Marche doucement.     Y : lancer une pierre":scene==DORT?etape==S_NIKO?"B : courir     L / R : regarder derrière toi":"Quand ils se taisent, ne bouge plus.":scene==SOUS?"Évite le verre.     Y contre un mur : autrefois":scene>=FORET?"L / R : tourner la caméra     B : courir":"Pad circulaire : bouger     L / R : tourner la caméra");}
 	if(toast!=0){float k=clampf(fabsf(toast)*2,0,1);txtO(392,6,.75f,CO(240,224,190,255*k),D_,toast>0?"Partie sauvegardée":"Sauvegarde impossible");}
-	if(etat==PAUSE){R_(0,0,400,240,CO(2,2,6,180));txt(200,76,1.5f,PALE,C_,0,"Pause");txt(200,126,.82f,CO(190,196,212,255),C_,0,"START : reprendre\nSELECT : revenir au début");}
+	if(etat==PAUSE){R_(0,0,400,240,CO(2,2,6,180));txt(200,76,1.5f,PALE,C_,0,"Pause");txt(200,126,.82f,CO(190,196,212,255),C_,0,"START : reprendre\nSELECT : revenir au début");if(nSouv(0,NSOUV))txt(200,196,.72f,OR_,C_,0,"Choses de la maison : %d / 18",nSouv(0,NSOUV));}
 	if(noirF>0)R_(0,0,400,240,CO(0,0,0,255*clampf(noirF,0,1)));}
 static bool perf;static float ips=60;
 static float mx(float x){return scene==RECEP?98-x*12:scene==ETAGE?98-x*8:scene==SOUS?98-x*8.4f:scene==EXAM?98-x*24:scene==DORT?98-x*6.6f:scene==FORET?97-(x+1.f)*3.42f:98-x*9.6f;}
 static float my(float z){return scene==RECEP?182-z*12.6f:scene==ETAGE?191-z*5.35f:scene==SOUS?190-z*8.6f:scene==EXAM?182-z*24:scene==DORT?191-z*6.6f:scene==FORET?190-(z+1)*3.42f:188-z*9.6f;}
 static void piece(float x0,float z0,float x1,float z1,u32 f,u32 b){cadre(mx(x1),my(z1),mx(x0)-mx(x1),my(z0)-my(z1),f,b);}
 static const char*but(void){switch(etape){case E_TABLE:return porte?"Pose les cinq assiettes sur la table.":"Mets la table.";case E_APRES:return "Va voir dans le couloir.";case E_COULOIR:return "Contourne-le et rejoins l'entrée.";
-	case F_DEP:return "Suis le sentier.";case F_BATTANT:return vus&1024?"Écoute derrière les portes.":"Trouve un battant de cloche.";case F_SERRURE:return "Crochète la serrure de la maison.";case F_PORTE:return "Accroche le battant à la cloche.";case F_CHAPELLE:return "Suis le nouveau sentier.";case C_NEF:return "Trouve comment sonner la cloche.";case C_CARILLON:return "Rejoue l'air sur les quatre cloches.";case C_CORDE:return "Tire la corde, derrière la table.";case V_FUITE:return "Rejoins la porte, sans bruit.";case S_HALL:return "Trouve la clé du dortoir.";case S_CLE:return "Ouvre la porte du dortoir.";case S_NIKO:return "Rejoins les autres.";case S_LITS:return lues>>LB&1?"Remets ce lit à sa place d'autrefois.":"Un seul lit a changé de place.";case S_SOUS:return "Trouve les trois chiffres de la grille.";case S_EXAM:return vus2&2?"Touche le mur, près du lit.":"Assieds-toi devant le tableau.";case S_AVEUGLE:return "Rejoins l'entrée du hall.";case H_REC:return vus&256?"Monte au troisième par l'escalier.":vus&128?"Entre dans l'ascenseur.":"Trouve quelqu'un à la réception.";case H_ETAGE:return Et.scn?Et.scn==1?"Cache-toi.":"...":vus>>(9+cible)&1?"Prends la clé dans cette chambre.":"Quelle chambre vous attend ?";case H_CLE:return "Rejoins l'ascenseur.";}return "...";}
+	case F_DEP:return "Suis le sentier.";case F_BATTANT:return vus&1024?"Écoute derrière les portes.":"Trouve un battant de cloche.";case F_SERRURE:return "Crochète la serrure de la maison.";case F_PORTE:return "Accroche le battant à la cloche.";case F_CHAPELLE:return "Suis le nouveau sentier.";case C_NEF:return "Trouve comment sonner la cloche.";case C_CARILLON:return "Rejoue l'air sur les quatre cloches.";case C_CORDE:return "Tire la corde, derrière la table.";case V_FUITE:return "Rejoins la porte, sans bruit.";case S_HALL:return "Trouve la clé du dortoir.";case S_CLE:return "Ouvre la porte du dortoir.";case S_NIKO:return "Rejoins les autres.";case S_LITS:return lues>>LB&1?"Remets ce lit à sa place d'autrefois.":"Un seul lit a changé de place.";case S_SOUS:return "Trouve les trois chiffres de la grille.";case S_EXAM:return vus2&2?"Touche le mur, près du lit.":"Assieds-toi devant le tableau.";case S_AVEUGLE:return "Rejoins l'entrée du hall.";case H_REC:return vus&256?"Monte par l'escalier.":vus&128?"Entre dans l'ascenseur.":"Trouve quelqu'un à la réception.";case H_ET1:return vus>>18&1?"Retourne à la grille de l'escalier.":"Violette et tabac : trouve leur chambre.";case H_ET2:return vus>>18&1?"Retourne à la grille de l'escalier.":"Trouve le miroir qui ment.";case H_ETAGE:return Et.scn?Et.scn==1?"Cache-toi.":"...":vus>>(9+cible)&1?"Prends la clé dans cette chambre.":"Quelle chambre vous attend ?";case H_CLE:return "Rejoins l'ascenseur.";}return "...";}
 static void serrure2D(void){cadre(20,24,280,184,CO(96,74,40,255),CO(214,170,96,255));R_(24,28,272,176,CO(58,44,28,255));
 	for(int i=0;i<4;i++){float x=32+i*64,y=178-G.h[i]*110;bool c=i==G.cur&&!G.mis[i];float tr=G.bon[i]&&!G.mis[i]?sinf(temps*60)*1.2f:0;R_(x+12,36,40,158,CO(28,22,18,255));
 		for(int k=0;k<9;k++){float a=38+k*(y-22-38)/9;R_(x+22+(k&1)*8,a,8,2,CO(150,150,160,255));}
@@ -969,7 +997,12 @@ static void carillon2D(void){static const float T[4]={1.2f,1.02f,.9f,.8f};R_(16,
 	else txt(160,6,.62f,CO(170,176,196,255),C_,0,"Touche une cloche.  Ou gauche / droite, puis A.");
 	cadre(12,178,186,30,K.air>0?CO(40,58,96,255):CO(16,17,30,255),NC[BLUE]);txt(105,184,.70f,PALE,C_,0,K.air>0?"Blue fredonne...":"X : réécouter l'air");cadre(208,178,100,30,CO(16,17,30,255),CO(60,64,84,255));txt(258,184,.70f,PALE,C_,0,"B : arrêter");}
 static void jauge(void){R_(202,152,102,8,CO(30,32,48,255));R_(202,152,102*clampf(fmaxf(Ch.niv,bruitT>0?1:0),0,1),8,Ch.niv>.7f||bruitT>0?CO(238,92,104,255):Ch.niv>.25f?OR_:CO(120,190,150,255));}
+static int zSel;
 static void bas2D(void){C2D_TargetClear(tB,CO(7,8,16,255));C2D_SceneBegin(tB);
+	if(etat==ZONES){static const char*const Z[4]={"Prologue.  Cinq assiettes vides","1.  La forêt aux cloches","2.  Le sanatorium","3.  Le grand hôtel fermé"};int q=svOK?sv.huile[0]>>8:0;txt(160,6,.80f,OR_,C_,0,"Choisir une zone");
+		for(int i=0;i<4;i++){bool o=i<=zmaxS(),c=i==zSel;float y=30+i*40;cadre(14,y,292,35,c?CO(40,32,20,255):CO(16,17,30,255),c?OR_:CO(60,64,84,255));txt(26,y+8,.76f,o?PALE:CO(80,84,100,255),G_,0,"%s",o?Z[i]:"...");if(o&&i){int n=0;for(int k=0;k<6;k++)n+=q>>((i-1)*6+k)&1;txt(296,y+9,.66f,OR_,D_,0,"%d / 6",n);}}
+		txt(160,194,.62f,CO(170,176,196,255),C_,300,"A ou touche : commencer.   B : retour");txt(160,212,.55f,CO(238,150,120,255),C_,0,"Ta partie en cours reprendra depuis cette zone.");return;}
+	if(etat==PAUSE&&nSouv(0,NSOUV)){txt(160,4,.76f,OR_,C_,0,"Choses de la maison");for(int i=0;i<NSOUV;i++){bool o=souv>>i&1;float x=12+(i/6)*102,y=30+(i%6)*32;cadre(x,y,98,28,CO(16,17,30,255),o?OR_:CO(44,48,66,255));txt(x+49,y+7,.52f,o?PALE:CO(80,84,100,255),C_,0,"%s",o?SNOM[i]:"...");}return;}
 	if(etat==MENU){txt(160,18,.95f,OR_,C_,0,"Commandes");static const char*T[6][2]={{"Pad circulaire","Bouger"},{"L / R","Tourner la caméra"},{"A (ou écran tactile)","Agir, parler"},{"B (maintenir)","Courir"},{"Y","Le pouvoir de chacun"},{"START","Pause"}};
 		for(int i=0;i<6;i++){float y=46+i*23;R_(16,y,288,21,i&1?CO(14,15,27,255):CO(20,21,36,255));txt(24,y+1,.74f,OR_,G_,0,"%s",T[i][0]);txt(296,y+1,.74f,PALE,D_,0,"%s",T[i][1]);}
 		txt(160,190,.62f,CO(170,176,196,255),C_,0,"Joue avec un casque, dans une pièce calme.");if(!sonOK)txt(160,214,.52f,CO(255,190,90,255),C_,0,"Pas de son : Rosalina, Miscellaneous options, Dump DSP firmware");return;}
@@ -987,7 +1020,7 @@ static void bas2D(void){C2D_TargetClear(tB,CO(7,8,16,255));C2D_SceneBegin(tB);
 	else if(scene==SOUS){piece(-6,.2f,6,20,f,t);for(int i=0;i<10;i++)piece(RAY[i][0],RAY[i][2]-.24f,RAY[i][1],RAY[i][2]+.24f,sb,t);for(int i=0;i<3;i++){bool b=vus2>>(12+i)&1;float X=mx(TAB[i][0])+(i&1?4:-24),Y=my(TAB[i][1]);R_(mx(TAB[i][0])-1,Y-5,3,10,b?OR_:t);{static const char*const N[3]={"I","II","III"};txt(X+10,Y-9,.62f,b?OR_:CO(150,156,176,255),C_,0,b?"%s %d":"%s",N[i],chiffre(i));}}R_(mx(3.7f),my(20)-1,12,3,OR_);}
 	else if(scene==EXAM){piece(-2.8f,0,2.8f,6.4f,f,t);piece(.75f,2.92f,2.75f,3.88f,sb,t);C2D_DrawCircleSolid(mx(0),my(3),.5f,6,vus2&2?t:OR_);R_(mx(.6f),my(6.4f)-1,28,3,t);if(vus2&2)R_(mx(2.8f)-1,my(4.9f),3,18,OR_);}
 	else if(scene==RECEP){piece(-6,.2f,6,13,f,t);piece(-4.3f,5,-3.6f,9,sb,t);piece(-3,13,-1,14.4f,vus&128&&!(vus&256)?CO(96,62,34,255):sb,t);piece(2.5f,13,4.5f,14.4f,vus&256?CO(96,62,34,255):sb,t);for(int i=0;i<4;i++)C2D_DrawCircleSolid(mx(i&1?2:-2),my(i&2?9.5f:3.5f),.5f,3,t);if(!(vus&128))C2D_DrawCircleSolid(mx(-3.95f),my(5.6f),.5f,3,OR_);}
-	else if(scene==ETAGE){for(int i=0;i<8;i++){float x0,z0,x1,z1;chW(i,0,-2.5f,&x0,&z0);chW(i,4.5f,2.5f,&x1,&z1);bool l=vus>>(9+i)&1,b=l&&i==cible;piece(fminf(x0,x1),fminf(z0,z1),fmaxf(x0,x1),fmaxf(z0,z1),b?CO(96,62,34,255):l?CO(40,42,58,255):f,t);txt((mx(x0)+mx(x1))/2,(my(z0)+my(z1))/2-8,.56f,b?OR_:l?t:PALE,C_,0,"%d",301+i);}
+	else if(scene==ETAGE){for(int i=0;i<8;i++){float x0,z0,x1,z1;chW(i,0,-2.5f,&x0,&z0);chW(i,4.5f,2.5f,&x1,&z1);bool l=vus>>(9+i)&1,b=l&&i==cible&&(Et.niv==3||vus>>18&1);piece(fminf(x0,x1),fminf(z0,z1),fmaxf(x0,x1),fmaxf(z0,z1),b?CO(96,62,34,255):l?CO(40,42,58,255):f,t);txt((mx(x0)+mx(x1))/2,(my(z0)+my(z1))/2-8,.56f,b?OR_:l?t:PALE,C_,0,"%d",100*Et.niv+1+i);}
 		piece(-1.5f,.2f,1.5f,33,f,t);for(int i=0;i<8;i++){float x,z;chW(i,0,-1.5f,&x,&z);R_(mx(x)-1,my(z)-2.5f,3,5,f);}piece(-1,33,1,34.6f,etape==H_CLE?CO(96,62,34,255):sb,etape==H_CLE?OR_:t);}
 	else if(scene==HALL){carte:piece(-6,.2f,6,12,f,t);piece(1.6f,7.4f,5,8.1f,sb,t);for(int i=0;i<5;i++){float X=FICH[i][0],Z=FICH[i][1];piece(X-.35f,Z-.46f,X+.35f,Z+.46f,vus>>(19+i)&1?f:sb,t);}R_(mx(.85f),my(12)-1,16,3,etape==S_CLE?OR_:t);R_(mx(-6)-3,my(7.8f),3,9,t);}
 	else if(scene==DORT){piece(-4.6f,.2f,4.6f,27,f,t);for(int i=0;i<NLIT;i++){float X=litX(i),Z=litZ(i);bool v=Sa.jk>.5f;if(v?i==LB||(LITS[i]=='.'&&i!=LC):LITS[i]=='.')continue;if(i==LB)litB(&X,&Z);piece(X-1,Z-.47f,X+1,Z+.47f,v?CO(150,176,200,255):LITS[i]=='P'?CO(66,72,82,255):sb,i==LB&&lues>>LB&1?OR_:t);}R_(mx(.65f),my(27)-1,9,3,t);}
@@ -1014,11 +1047,19 @@ static void bas2D(void){C2D_TargetClear(tB,CO(7,8,16,255));C2D_SceneBegin(tB);
 #ifdef AUTOTEST
 static bool chemin(float tx,float tz,float*ex,float*ez){            // plus court chemin sur une grille, en évitant l'Incomplet
 	enum{L=110,HH=130};static u16 d[HH][L];static u16 f[HH*L];const float P=.4f,X0=-22,Z0=-1;int cx=(tx-X0)/P,cz=(tz-Z0)/P,px=(ac[H].x-X0)/P,pz=(ac[H].z-Z0)/P,a=0,b=0;
-	static bool ok[HH][L];static int sc=-1;static int ou=-1;if(sc!=scene||ou!=ouverte){sc=scene;ou=ouverte;for(int j=0;j<HH;j++)for(int i=0;i<L;i++)ok[j][i]=libre(X0+(i+.5f)*P,Z0+(j+.5f)*P)&&!(scene==SOUS&&surVerre(X0+(i+.5f)*P,Z0+(j+.5f)*P));}
-	memset(d,0xff,sizeof d);d[cz][cx]=0;f[b++]=cz*L+cx;while(a<b){int q=f[a++],i=q%L,j=q/L;if(i==px&&j==pz)break;for(int k=0;k<4;k++){int u=i+(k==0)-(k==1),v=j+(k==2)-(k==3);if(u<0||v<0||u>=L||v>=HH||d[v][u]!=0xffff)continue;bool m=u==px&&v==pz;if(!m&&!ok[v][u])continue;if(!m&&scene>=HALL){bool g=false;for(int q=0;q<=CINQ;q++)if(q!=H&&ac[q].la&&hypotf(X0+(u+.5f)*P-ac[q].x,Z0+(v+.5f)*P-ac[q].z)<.62f)g=true;if(g)continue;}if(!m&&W.on&&hypotf(X0+(u+.5f)*P-ac[VIDE].x,Z0+(v+.5f)*P-ac[VIDE].z)<(scene==FORET?1.9f:1.7f))continue;d[v][u]=d[j][i]+1;f[b++]=v*L+u;}}
+	static bool ok[HH][L];static int sc=-1;static int ou=-1;static int ni=-1;if(sc!=scene||ou!=ouverte||ni!=etape){ni=etape;sc=scene;ou=ouverte;for(int j=0;j<HH;j++)for(int i=0;i<L;i++)ok[j][i]=libre(X0+(i+.5f)*P,Z0+(j+.5f)*P)&&!(scene==SOUS&&surVerre(X0+(i+.5f)*P,Z0+(j+.5f)*P));}
+	memset(d,0xff,sizeof d);d[cz][cx]=0;f[b++]=cz*L+cx;while(a<b){int q=f[a++],i=q%L,j=q/L;if(i==px&&j==pz)break;for(int k=0;k<4;k++){int u=i+(k==0)-(k==1),v=j+(k==2)-(k==3);if(u<0||v<0||u>=L||v>=HH||d[v][u]!=0xffff)continue;bool m=u==px&&v==pz;if(!m&&!ok[v][u])continue;if(!m&&scene>=HALL){bool g=false;for(int q=0;q<=CINQ;q++)if(q!=H&&ac[q].la&&hypotf(X0+(u+.5f)*P-ac[q].x,Z0+(v+.5f)*P-ac[q].z)<.62f)g=true;if(g)continue;}if(!m&&W.on&&(scene!=ETAGE||dVide()<5)&&hypotf(X0+(u+.5f)*P-ac[VIDE].x,Z0+(v+.5f)*P-ac[VIDE].z)<(scene==FORET?1.9f:1.7f))continue;d[v][u]=d[j][i]+1;f[b++]=v*L+u;}}
 	if(d[pz][px]==0xffff)return false;int bi=px,bj=pz;for(int n=0;n<2;n++){int m=d[bj][bi],gi=bi,gj=bj;for(int k=0;k<4;k++){int u=bi+(k==0)-(k==1),v=bj+(k==2)-(k==3);if(u>=0&&v>=0&&u<L&&v<HH&&d[v][u]<m){m=d[v][u];gi=u;gj=v;}}bi=gi;bj=gj;if(n==0&&scene>=CHAPELLE)break;}
 	*ex=X0+(bi+.5f)*P-ac[H].x;*ez=Z0+(bj+.5f)*P-ac[H].z;return true;}
-static void robot(void){static float t;t+=1/30.f;                   // joue tout seul du début à la fin
+#ifdef GLANE
+static int rate_,cur_;
+#endif
+static float ordE(int e){return e==H_ET1?23.3f:e==H_ET2?23.6f:e;}
+static void robot(void){
+#ifdef PAISIBLE
+	if(scene==ETAGE&&!Et.scn){W.on=false;ac[VIDE].x=0;ac[VIDE].z=32;Et.vu=0;Et.mode=false;}
+#endif
+	static float t;t+=1/30.f;                   // joue tout seul du début à la fin
 	if(D.on){E.ok=D.plein&&D.a>=D.n+22;return;}
 	if(etat==CROCHET){if(tEtat>1&&G.fin<=0){static float w;if(G.bon[G.cur]){if((w+=1/30.f)>.4f){w=0;gLache(G.cur);}}else gBouge(G.cur,G.h[G.cur]+.012f);}return;}
 	robA=etat==POUSSE&&Sa.parle&&Sa.mt>1;
@@ -1033,30 +1074,40 @@ static void robot(void){static float t;t+=1/30.f;                   // joue tout
 	static struct{float x,z;int a,e;}P[]={{-1.9f,6.4f,0,0},{-2.2f,8.f,K_ELIOR+1,0},{-1.6f,8.6f,K_ASS+1,0},{-2,10.2f,0,0},{0,11.1f,0,0},{2.2f,11.9f,K_CINQ+1,0},{-1.6f,12.1f,0,0},{-1.75f,12.6f,K_DUO+1,0},{0,12.2f,K_TABLE+1,0},
 		{0,11.1f,0,1},{-2.1f,10.2f,0,1},{-2.0f,7.0f,0,1},{0,6.4f,0,1},{-3.1f,6.3f,0,102},{-.6f,6.0f,0,103},{0,1.2f,K_ENTREE+1,2},
 		{0,8,0,3},{0,12,0,3},{1.3f,12.6f,I_VEIL1+1,104},{0,14,0,4},{-7,18,0,4},{-10.5f,23,0,4},{-10.4f,28,0,4},{-14.2f,28.6f,0,4},{-15.1f,27.1f,I_P0+1,4},{-13.9f,29.4f,0,4},{-14.6f,30.8f,I_P2+1,4},{-12.8f,28.6f,0,4},{-10.9f,26.6f,I_PUITS+1,4},{-11.0f,24.4f,0,4},{-13.0f,24.4f,0,4},{-14.4f,23.1f,I_P1+1,4},{-14.4f,23.1f,I_P1+1,5},{-13,24.5f,0,6},{-10.4f,27,0,6},{-9.2f,33.6f,0,6},{-2,37.6f,0,6},{6,33.4f,0,6},{6.6f,30.4f,I_VEIL2+1,6},{9.4f,30.8f,I_CLOCHE+1,6},
-		{8.5f,32,0,7},{13.6f,39.4f,0,7},{12.6f,45,0,7},{12,48.4f,I_GRILLE+1,7},{3.6f,1.25f,N_ARD1+1,9},{2.f,13.1f,N_BANC+1,9},{3.5f,15.2f,N_ARD2+1,9},{-3.5f,15.2f,N_PORTE+1,9},{0,14.42f,N_CARILLON+1,10},{1.4f,16.4f,0,11},{.8f,16.5f,N_CORDE+1,11},{0,6.5f,0,12},{5.3f,6.3f,900,14},{-1.7f,5.6f,A_NIKO+1,14},{-4.6f,3.2f,A_FIC+1,14},{-4.6f,7.3f,A_EXAM+1,14},{-4.6f,9.6f,A_FIC2+1,14},{0,11.2f,A_PORTE+1,15},{0,2.6f,0,16},{-3.7f,3.7f,900,17},{-3.4f,3.7f,A_LIT+1,17},{-1.9f,18.f,A_LIT+1,17},{-1.9f,18.f,A_LIT+1,17},{-5.2f,5.2f,B_TAB+1,19},{-5.2f,5.2f,900,19},{5.2f,8.4f,900,19},{-5.2f,11.6f,900,19},{2.6f,19.2f,B_GRILLE+1,19},{-.75f,1.4f,X_DRAP+1,20},{0,3.6f,X_CHAISE+1,20},{2.3f,4.6f,900,20},{-4.9f,9.f,900,21},{0,1.f,0,21},{-3.0f,7,R_CLES+1,23},{4.2f,2.9f,R_NIKO+1,23},{-3,5.6f,R_SONN+1,23},{-2,12.0f,R_ASC+1,23},{.9f,9.8f,R_ANGEL+1,23},{3.5f,12.2f,R_ESC+1,23},{0,0,801,24},{0,0,802,24},{0,0,803,24},{0,0,804,24},{0,32.2f,T_LIFT+1,25}};
+		{8.5f,32,0,7},{13.6f,39.4f,0,7},{12.6f,45,0,7},{12,48.4f,I_GRILLE+1,7},{3.6f,1.25f,N_ARD1+1,9},{2.f,13.1f,N_BANC+1,9},{3.5f,15.2f,N_ARD2+1,9},{-3.5f,15.2f,N_PORTE+1,9},{0,14.42f,N_CARILLON+1,10},{1.4f,16.4f,0,11},{.8f,16.5f,N_CORDE+1,11},{0,6.5f,0,12},{5.3f,6.3f,900,14},{-1.7f,5.6f,A_NIKO+1,14},{-4.6f,3.2f,A_FIC+1,14},{-4.6f,7.3f,A_EXAM+1,14},{-4.6f,9.6f,A_FIC2+1,14},{0,11.2f,A_PORTE+1,15},{0,2.6f,0,16},{-3.7f,3.7f,900,17},{-3.4f,3.7f,A_LIT+1,17},{-1.9f,18.f,A_LIT+1,17},{-1.9f,18.f,A_LIT+1,17},{-5.2f,5.2f,B_TAB+1,19},{-5.2f,5.2f,900,19},{5.2f,8.4f,900,19},{-5.2f,11.6f,900,19},{2.6f,19.2f,B_GRILLE+1,19},{-.75f,1.4f,X_DRAP+1,20},{0,3.6f,X_CHAISE+1,20},{2.3f,4.6f,900,20},{-4.9f,9.f,900,21},{0,1.f,0,21},{-3.0f,7,R_CLES+1,23},{4.2f,2.9f,R_NIKO+1,23},{-3,5.6f,R_SONN+1,23},{-2,12.0f,R_ASC+1,23},{.9f,9.8f,R_ANGEL+1,23},{3.5f,12.2f,R_ESC+1,23},{0,0,805,27},{0,1.4f,T_ESC+1,27},{0,0,807,28},{0,1.4f,T_ESC+1,28},{0,0,801,24},{0,0,802,24},{0,0,803,24},{0,0,804,24},{0,32.2f,T_LIFT+1,25}};
 	static int e;
 #ifdef DEPART
-	static bool dd;if(!dd){dd=true;while(P[e].e%100<(DEPART)||(P[e].e>=100&&P[e].e!=104))e++;}
+	static bool dd;if(!dd){dd=true;while(ordE(P[e].e%100)<ordE(DEPART)||(P[e].e>=100&&P[e].e!=104))e++;}
 #endif
-	if(etape>=S_SOUS)while(e<(int)(sizeof P/sizeof*P)&&P[e].e<etape)e++;
+	if(etape>=S_SOUS)while(e<(int)(sizeof P/sizeof*P)&&ordE(P[e].e)<ordE(etape))e++;
 	if(e>=(int)(sizeof P/sizeof*P))return;int c=P[e].e;
 	if(c==102){if(ac[VIDE].z<6.6f||W.i<2){}}
 	if(c==103){if(!(ac[VIDE].z>9.5f)){return;}}
 	if(scene==ETAGE){static float w;w+=1/30.f;                         // l'hôtel : il lit la carte, prend la clé, se cache, puis saute
-		if(Et.scn==4){if(Et.t>4){E.oeil=true;}return;}if(Et.scn>=2)return;if(Sa.cache){if(w>3&&!Et.scn&&(dVide()>10.5f||Et.sait||w>30)){w=0;if(Et.sait||dVide()<10)E.oeil=true;else E.ok=true;}return;}
+		if(Et.scn==4){if(Et.t>4){E.oeil=true;}return;}if(Et.scn>=2)return;if(Sa.cache){if(w>3&&!Et.scn&&(dVide()>10.5f||(dVide()>7&&(ac[VIDE].z-ac[H].z)*(P[e].z-ac[H].z)<0)||Et.sait||w>30)){w=0;if(Et.sait||dVide()<3.9f)E.oeil=true;else E.ok=true;}return;}
+		if(P[e].a==805){chW(cible,3.45f,1.2f,&P[e].x,&P[e].z);P[e].a=T_FOU+1;}if(P[e].a==807){chW(cible,1.0f,.95f,&P[e].x,&P[e].z);P[e].a=T_FOU+1;}
 		if(P[e].a==801){chW(cible,-.45f,-1.5f,&P[e].x,&P[e].z);P[e].z+=chS(cible)*.87f;P[e].a=T_DYN+1;}if(P[e].a==802){chW(cible,2.8f,-1.55f,&P[e].x,&P[e].z);P[e].a=T_CLE+1;}if(P[e].a==803||P[e].a==804){chW(cible,2.6f,1.3f,&P[e].x,&P[e].z);P[e].a=T_DYN+1;}
 		if(!Et.scn){if(Et.mode&&Et.saut<=0&&w>1.2f){w=0;camA=atan2f(ac[H].x-ac[VIDE].x,ac[H].z-ac[VIDE].z);E.oeil=true;}static bool la;if(!la&&dVide()>14&&w>3){la=true;camA=.3f;E.oeil=true;}
-			if(W.on&&!Et.vise&&(dVide()<8||Et.mode)){float x,z,X=0,Z=0,m=1e9,ux,uz;for(int i=0;i<8;i++){chW(i,2.6f,1.3f,&x,&z);float d=hypotf(x-ac[H].x,z-ac[H].z)-.5f*hypotf(x-ac[VIDE].x,z-ac[VIDE].z);if(d<m){m=d;X=x;Z=z;}}if(inter==T_DYN+1&&Et.act==2){E.ok=true;w=0;return;}if(chemin(X,Z,&ux,&uz)){float l=hypotf(ux,uz)+.001f;E.x=ux/l;E.z=uz/l;}return;}}if(Et.vise)return;}
+			if(W.on&&!Et.vise&&((dVide()<9.5f&&((ac[VIDE].z-ac[H].z)*(P[e].z-ac[H].z)>0||dVide()<6))||Et.mode)){float x,z,X=0,Z=0,m=1e9,ux,uz;for(int i=0;i<8;i++){chW(i,2.6f,1.3f,&x,&z);float d=hypotf(x-ac[H].x,z-ac[H].z)-.5f*hypotf(x-ac[VIDE].x,z-ac[VIDE].z)+.75f*fabsf(z-P[e].z);{float u=CHZ[i>>1]-chS(i)*1.5f-ac[H].z,vv=ac[VIDE].z-ac[H].z;if(u*vv>0&&fabsf(u)>fabsf(vv)-3.2f)d+=60;}if(d<m){m=d;X=x;Z=z;}}if(inter==T_DYN+1&&Et.act==2){E.ok=true;w=0;return;}if(chemin(X,Z,&ux,&uz)){float l=hypotf(ux,uz)+.001f;E.x=ux/l;E.z=uz/l;}return;}}if(Et.vise)return;}
 	if(Sa.cache){static float w;if((w+=1/30.f)>5){w=0;E.ok=true;}return;}
 	if(Sa.jadis){static float w;if((w+=1/30.f)>4){w=0;E.oeil=true;e++;}camA+=.02f;return;}
 	if(etape==S_LITS&&(!Sa.parle||Sa.mt<.9f))return;if(etape==S_NIKO)E.court=true;
+#ifdef GLANE
+	if(etape>=F_BATTANT&&etape!=S_NIKO&&etape!=S_AVEUGLE&&etape!=V_FUITE&&etape!=S_CLE){static float w;if(souvP>=0&&inter==G_SOUV+1){E.ok=true;w=0;return;}float m=1e9,X=0,Z=0,ux,uz;for(int i=0;i<NSOUV;i++){float x,z;if(!souvOu(i,&x,&z)||rate_>>i&1)continue;float q=hypotf(x-ac[H].x,z-ac[H].z);if(q<m){m=q;X=x;Z=z;cur_=i;}}
+		if(m<1e8){if((w+=1/30.f)>400){J("chose %d INACCESSIBLE",cur_);rate_|=1<<cur_;w=0;}if(chemin(X,Z,&ux,&uz)){float l=hypotf(ux,uz)+.001f;E.x=ux/l;E.z=uz/l;return;}if(scene<HALL||scene==ETAGE)return;}}
+#endif
 	float dx=P[e].x-ac[H].x,dz=P[e].z-ac[H].z,d=hypotf(dx,dz);if(d<.3f&&P[e].a==900){E.oeil=true;return;}
-	if(d>.25f&&etape>=C_NEF){static float ux,uz;static int c2;static float arr;if(!(c2++%4)){if(d<.8f){ux=dx;uz=dz;}else if(!chemin(P[e].x,P[e].z,&ux,&uz)){ux=uz=0;}}float l=hypotf(ux,uz);if(l>.02f){E.x=ux/l;E.z=uz/l;}
+#ifdef GLANE
+#define PARTOUT (scene==FORET)
+#else
+#define PARTOUT 0
+#endif
+	if(d>.25f&&(etape>=C_NEF||PARTOUT)){static float ux,uz;static int c2;static float arr;if(!(c2++%4)){if(d<.8f){ux=dx;uz=dz;}else if(!chemin(P[e].x,P[e].z,&ux,&uz)){ux=uz=0;}}float l=hypotf(ux,uz);if(l>.02f){E.x=ux/l;E.z=uz/l;}
 		if(etape==V_FUITE){if(dVide()<6){E.x*=.62f;E.z*=.62f;}if(l<.02f&&(arr+=1/30.f)>9){arr=0;camA+=1.6f;E.oeil=true;}}
 		if(fmodf(t,60)<.034f)J("robot vers %d, l %.2f d %.1f",e,l,d);return;}
 	if(d>.25f){E.x=dx/d;E.z=dz/d;E.court=c==103||etape==E_COULOIR;float ux=ac[H].x-ac[VIDE].x,uz=ac[H].z-ac[VIDE].z,u=hypotf(ux,uz);if(scene==FORET&&W.on&&u<2.6f){E.x+=ux/u*1.6f*(2.6f-u);E.z+=uz/u*1.6f*(2.6f-u);float l=hypotf(E.x,E.z);if(l>1){E.x/=l;E.z/=l;}}
 		static float px,pz,bl;if(fabsf(px-ac[H].x)+fabsf(pz-ac[H].z)<.004f)bl+=1/30.f;else bl=0;px=ac[H].x;pz=ac[H].z;if(bl>3){J("BLOQUE %d en %.2f %.2f vers %.1f %.1f",e,px,pz,P[e].x,P[e].z);bl=0;}}
-	else if(!P[e].a)e++;else if(inter==P[e].a){E.ok=true;J("point %d ok t %.1f",e,t);e++;}else{static float q;if((q+=1/30.f)>2){J("PAS D'ACTION %d inter %d voulu %d",e,inter,P[e].a);q=0;static int nb;if(++nb>4)J("FIN atteinte : BLOCAGE");}}
+	else if(!P[e].a)e++;else if(inter==P[e].a){E.ok=true;J("point %d ok t %.1f",e,t);e++;}else{static float q;if((q+=1/30.f)>2){J("PAS D'ACTION %d inter %d voulu %d",e,inter,P[e].a);q=0;if(P[e].a<=NI&&!dispo(P[e].a-1)){e++;return;}static int nb;if(++nb>4)J("FIN atteinte : BLOCAGE");}}
 	if(etape==E_APRES&&e==10&&!oeil)E.oeil=true;}
 #endif
 static void menu(void){micFin();camFin();yeux=false;memset(&Sa,0,sizeof Sa);lampeQ=NIKO;memset(&Et,0,sizeof Et);sourd=oreilles=false;etape=0;clarte=clarteB=0;memset(ac,0,sizeof ac);scene=FORET;charge(1);H=NIKO;suit=lampeN=noir=oeil=false;ouverte=0;barr=0;W.on=false;lumi=lumiB=1;met(VIDE,.5f,13.4f,PI);flamme[0]=flamme[1]=0;va(MENU);}
@@ -1082,7 +1133,7 @@ int main(void){
 	{char p[256];police=C2D_FontLoad(majChemin("pixel.bcfnt",p,sizeof p));titreF=C2D_FontLoad(majChemin("cinzel.bcfnt",p,sizeof p));}tbuf=C2D_TextBufNew(4096);for(int i=0;i<2;i++)dyn[i]=linearAlloc(DYNMAX*sizeof(Som));
 	for(int i=0;i<NA;i++)co[i]=corps(i);mCles=M("cles");mMontre=M("montre");mTorchon=M("torchon");mBatt=M("battant");mBal=M("balancier");mCiel=M("ciel");mDedans=M("dedans");mDrap=M("drap");mLis=M("lisiere");mCuisine=M("cuisine");mAss=M("assiette");mPile=M("pile");mVerre=M("verre");mCouv=M("couvert");mBout=M("bouteille");mLampe=M("lampe");mRepas=M("repas");mTarte=M("tarte");
 	mFo=M("fo0");mBarr=M("barriere");mChap=M("chapelle");mPort=M("portique");mCloche=M("gcloche");mMart=M("marteau");mPorteS=M("porte_seule");mVeil=M("veilleuse");mFlam=M("flamme");mNef=M("nef");mVit=M("vitraux");mClo=M("clochet");mHall[0]=M("hall");mHall[1]=M("hall_p");mDort[0]=M("dort");mDort[1]=M("dort_p");mLitM[0]=M("lit");mLitM[1]=M("lit_p");mCorps[0]=M("corps");mCorps[1]=M("corps_p");mTeteM=M("mtete");mChaise=M("chaise");mSous[0]=M("sous");mSous[1]=M("sous_p");mExam[0]=M("exam");mExam[1]=M("exam_p");mAssis=M("assis_drap");co[VIDE].tete[3]=M("i_tetey");
-	mRecep=M("recep");for(int i=0;i<4;i++){char b[8];snprintf(b,8,"etage%d",i);mEtage[i]=M(b);}mChambre=M("chambre");mArm=M("armoire");mArP[0]=M("arporte");mArP[1]=M("arported");mChariot=M("chariot");mCleA=M("cleasc");mCabine=M("cabine");mAsP=M("asporte");
+	mRecep=M("recep");for(int i=0;i<4;i++){char b[8];snprintf(b,8,"etage%d",i);mEtage[i]=M(b);}mChambre=M("chambre");mArm=M("armoire");mArP[0]=M("arporte");mArP[1]=M("arported");mChariot=M("chariot");mCleA=M("cleasc");mCabine=M("cabine");mChf[0]=M("chf1");mChf[1]=M("chf2");mChf[2]=M("chf3");mAsP=M("asporte");
 	phBuf=malloc(PHW*PHH*2);phVue=malloc(PHW*PHH*2);if(!C3D_TexInit(&photoT,256,256,GPU_RGB565)||!phVue){free(phBuf);phBuf=NULL;}else{C3D_TexSetFilter(&photoT,GPU_LINEAR,GPU_LINEAR);photoVide();}
 	lieux();noeuds(0);sonInit();J("charge, son %d, lineaire libre %lu Ko",sonOK,(unsigned long)linearSpaceFree()/1024);sauvInit();litSauv();menu();
 	u64 av=svcGetSystemTick();float micS=0;int micN=0;
@@ -1101,10 +1152,11 @@ int main(void){
 		lumi+=clampf(lumiB-lumi,-dt*6,dt*2);oeilK+=clampf((oeil?1:0)-oeilK,-dt*4,dt*4);Et.flash=fmaxf(0,Et.flash-dt*3.4f);if(Et.asc!=Et.ascB)Et.asc+=clampf(Et.ascB-Et.asc,-dt*.55f,dt*.55f);if(barr>0&&barr<1)barr=fminf(1,barr+dt*.24f);
 		if(etat!=PAUSE){float a0=porteA;porteA+=clampf(porteB-porteA,-dt*1.6f,dt*.75f);if(a0>0&&porteA<=0)son(S_CLAQUE,.7f);if(scene<FORET){static int tic;int k=(int)temps;if(k!=tic){tic=k;float v=scene==ENTREE?.45f:.12f/(1+cam.z*.45f);sonP(k&1?S_TIC:S_TAC,v,v);}}
 			if(etat!=TIRE&&etape!=V_FUITE){C.v+=(-C.ang*9.5f-C.v*.35f)*dt;C.ang+=C.v*dt;C.corde=fmaxf(0,C.corde-dt*2);}}
-		murMaj(dt);bool mu=etat==FIN||noir||sourd||(etat==PRIS&&tEtat>1);volC[0]=mu?0:scene==CHAPELLE?.22f*(ecouteB>0?.1f:1):scene==FORET?(etat==TITRE?0:.75f)*(ecouteB>0?.06f:1):scene==ENTREE?.45f*clampf(porteA,0,1):0;volC[2]=mu||scene<HALL||etat==TITRE||etat==PASSE?0:Sa.jk>.5f?0:(scene==HALL?.20f:.85f)*Sa.ma;volC[3]=mu||scene<RECEP||Et.ferme||Et.scn||etape==H_CLE||etat==TITRE||etat==PASSE?0:scene==RECEP?.62f:.20f;volC[1]=mu||etat==TITRE?0:scene>=RECEP?.10f:scene>=HALL?.22f:scene>=FORET?0:ecouteB>0?.1f:lumi<.5f?.8f:.42f;if(sonOK)for(int i=0;i<NBCL;i++){volM[i]+=clampf(volC[i]-volM[i],-dt*(etat==PRIS||i==2?4:.8f),dt*(i==2?3:.8f));volume(i,volM[i],volM[i]);}
+		murMaj(dt);bool mu=etat==FIN||noir||sourd||(etat==PRIS&&tEtat>1);volC[0]=mu?0:scene==CHAPELLE?.22f*(ecouteB>0?.1f:1):scene==FORET?(etat==TITRE?0:.75f)*(ecouteB>0?.06f:1):scene==ENTREE?.45f*clampf(porteA,0,1):0;volC[2]=mu||scene<HALL||etat==TITRE||etat==PASSE?0:Sa.jk>.5f?0:(scene==HALL?.20f:.85f)*Sa.ma;volC[3]=mu||scene<RECEP||Et.ferme||Et.scn||etape==H_CLE||etat==TITRE||etat==PASSE?0:scene==RECEP?.62f:Et.niv==1?.36f:Et.niv==2?.28f:.20f;volC[1]=mu||etat==TITRE?0:scene>=RECEP?.10f:scene>=HALL?.22f:scene>=FORET?0:ecouteB>0?.1f:lumi<.5f?.8f:.42f;if(sonOK)for(int i=0;i<NBCL;i++){volM[i]+=clampf(volC[i]-volM[i],-dt*(etat==PRIS||i==2?4:.8f),dt*(i==2?3:.8f));volume(i,volM[i],volM[i]);}
 		u32 kd=hidKeysDown();touchPosition tp;hidTouchRead(&tp);
 		switch(etat){
-		case MENU:if(tEtat>.6f&&((kd&(KEY_A|KEY_START|KEY_X|KEY_TOUCH))||E.ok)){son(S_BIP,.8f);bool nv_=!peutCont()||(kd&KEY_X);
+		case ZONES:if(tEtat>.2f){int m=zmaxS();if(kd&KEY_B){son(S_BIP,.5f);va(MENU);tEtat=2;break;}if(kd&KEY_DOWN&&zSel<m){zSel++;sonT(S_TAC,.35f,1.3f);}if(kd&KEY_UP&&zSel>0){zSel--;sonT(S_TAC,.35f,1.3f);}bool go=kd&(KEY_A|KEY_START);if(kd&KEY_TOUCH&&tp.py>=30&&tp.py<190){int k=(tp.py-30)/40;if(k<=m){zSel=k;go=true;}}if(go){son(S_BIP,.8f);commence(zSel);}}break;
+		case MENU:if(tEtat>.6f&&(kd&KEY_Y)&&peutCont()&&zmaxS()>0){son(S_BIP,.8f);zSel=zmaxS();va(ZONES);break;}if(tEtat>.6f&&((kd&(KEY_A|KEY_START|KEY_X|KEY_TOUCH))||E.ok)){son(S_BIP,.8f);bool nv_=!peutCont()||(kd&KEY_X);
 #ifdef AUTOTEST
 				nv_=true;
 #endif
